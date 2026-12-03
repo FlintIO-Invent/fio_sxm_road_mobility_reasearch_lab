@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
-import pandas as pd
 import streamlit as st
 from apps.components import make_network_figure
 from apps.executive import (
@@ -13,48 +10,42 @@ from apps.executive import (
     format_analysis_date,
     screening_notice,
 )
-
-from sxm_mobility.experiments.run_manager import (
-    base_dir,
-    bottleneck_bypass_edge_experiment_path,
-    bottleneck_bypass_experiment_path,
-    list_runs,
-    read_manifest,
+from apps.research import (
+    comparison_caption,
+    current_reference,
+    eligible_bypass,
+    matching_bypass,
+    reference_caption,
 )
+
+from sxm_mobility.experiments.artifact_schema import BYPASS_GEOMETRY
 
 st.set_page_config(page_title="Network Improvements | SXM Mobility", page_icon="◈", layout="wide")
 apply_executive_style()
 
 
-@st.cache_data
-def read_parquet_cached(path_str: str, mtime: float) -> pd.DataFrame:
-    return pd.read_parquet(path_str)
-
-
-def load_parquet(path: Path | None) -> pd.DataFrame:
-    if path is None or not path.exists():
-        return pd.DataFrame()
-    return read_parquet_cached(str(path), path.stat().st_mtime)
-
-
-runs = list_runs("bottleneck_bypass")
-if not runs:
+view = current_reference()
+run, all_cases = matching_bypass(view)
+if run is None:
     executive_header(
         eyebrow="Strategic option · Network improvements",
-        title="The network improvement assessment is not yet available",
-        deck="Complete the comparison to assess distinct concepts for relieving network pressure.",
+        title="No matched network improvement assessment is available",
+        deck="Publish a bypass experiment for the selected validated baseline.",
+    )
+    reference_caption(view)
+    st.stop()
+
+manifest = run.manifest.model_dump(mode="json")
+results = eligible_bypass(all_cases)
+if results.empty:
+    reference_caption(view)
+    comparison_caption(run, all_cases)
+    st.info(
+        "This matched assessment has no comparable connector results with a defined delay percentage."
     )
     st.stop()
-
-run = runs[0]
-manifest = read_manifest(run)
-results = load_parquet(bottleneck_bypass_experiment_path(run))
-connector_edges = load_parquet(bottleneck_bypass_edge_experiment_path(run))
-edges = load_parquet(base_dir() / "edges.parquet")
-
-if results.empty or connector_edges.empty or edges.empty:
-    st.error("The latest network improvement assessment is incomplete.")
-    st.stop()
+connector_edges = view.table(BYPASS_GEOMETRY, run)
+edges = view.edges()
 
 unique_results = deduplicate_connectors(results).reset_index(drop=True)
 unique_results["Candidate"] = [f"Concept {index + 1}" for index in range(len(unique_results))]
@@ -70,20 +61,21 @@ best_corridor = str(best["Nearby source labels"])
 
 executive_header(
     eyebrow=f"Strategic option · Network improvements · {format_analysis_date(manifest.get('created_at'))}",
-    title="One connectivity concept shows a meaningful potential network benefit",
+    title="Modeled delay changes for matched network concepts",
     deck=(
-        f"A schematic connection of approximately {best_length:.0f} metres between assessment points near {best_corridor} is associated with an estimated {best_improvement:.0f}% reduction in network delay. "
+        f"A schematic connection of approximately {best_length:.0f} metres between assessment points near {best_corridor} has a modeled network delay reduction of {best_improvement:+.0f}%. "
         f"This type of result identifies a concept for feasibility assessment."
-        
     ),
 )
+reference_caption(view)
+comparison_caption(run, all_cases)
 screening_notice(
     "Decision-use note — These analyses are designed to guide planning decisions by identifying the areas and strategies that warrant further investigation. They are not intended to represent a final investment ranking"
 )
 
 metric_columns = st.columns(4)
 metric_columns[0].metric("CONNECTION CONCEPTS ASSESSED", f"{len(unique_results)}")
-metric_columns[1].metric("LEADING ESTIMATED IMPROVEMENT", f"{best_improvement:.1f}%")
+metric_columns[1].metric("LEADING ESTIMATED DELAY REDUCTION", f"{best_improvement:.1f}%")
 metric_columns[2].metric("CONNECTION DISTANCE", f"{best_length:.0f} m")
 metric_columns[3].metric("Next review stage", "Feasibility")
 
@@ -97,7 +89,9 @@ decision_callout(
 )
 
 st.subheader("Leading connectivity concepts")
-st.caption("The concepts below show where additional network connections produced the strongest estimated improvements in the planning model.")
+st.caption(
+    "The concepts below show where additional network connections produced the strongest estimated improvements in the planning model."
+)
 shortlist = unique_results.head(5).copy()
 shortlist["Planning concept"] = shortlist["Candidate"]
 shortlist["Nearby corridors"] = shortlist["Nearby source labels"]
@@ -121,7 +115,7 @@ st.dataframe(
 )
 
 st.subheader("Explore the concepts on the network")
-st.caption("The highlighted thick line on a the map can easily be interpreted as “this is where you are proposing a road.")
+st.caption("The highlighted line connects modeled endpoints. It marks no surveyed alignment.")
 selector_options = {
     f"{row['Candidate']} · {row['Nearby source labels']} · {row['improve_delay_pct']:.1f}%": str(
         row["scenario_id"]
@@ -134,9 +128,7 @@ selected_label = st.selectbox(
     label_visibility="collapsed",
 )
 selected_scenario = selector_options[selected_label]
-selected_edge = connector_edges.loc[
-    connector_edges["scenario_id"].astype(str) == selected_scenario
-]
+selected_edge = connector_edges.loc[connector_edges["scenario_id"].astype(str) == selected_scenario]
 
 figure = make_network_figure(
     edges=edges,
@@ -150,9 +142,9 @@ st.caption("")
 with st.expander("Supporting analysis and data notes"):
     st.markdown(
         f"""
-        - **Data version:** `{run.name}`
+        - **Data version:** `{run.run_id}`
         - **Analysis date:** {format_analysis_date(manifest.get("created_at"))}
-        - **Original comparison records:** {len(results)}
+        - **Original comparison records:** {len(all_cases)}
         - **Distinct connection concepts shown:** {len(unique_results)}
 
         Multiple original rows can describe the same physical endpoint pair under different nearby-road labels.

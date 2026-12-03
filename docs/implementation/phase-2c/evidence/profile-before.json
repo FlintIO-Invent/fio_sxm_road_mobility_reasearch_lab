@@ -1,0 +1,543 @@
+{
+  "operating_system": "macOS-12.7.6-x86_64-i386-64bit",
+  "python": "3.12.16",
+  "versions": {
+    "networkx": "3.6.1",
+    "osmnx": "2.0.7",
+    "pyarrow": "22.0.0",
+    "pandas": "2.3.3",
+    "shapely": "2.1.2",
+    "streamlit": "1.53.0",
+    "plotly": "6.5.2"
+  },
+  "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+  "nodes": 1961,
+  "directed_edges": 4419,
+  "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+  "OD_rows": 250,
+  "unique_pairs": 250,
+  "unique_origins": 229,
+  "requested_demand_vph": 25000.0,
+  "configuration": {
+    "max_iterations": 30,
+    "alpha": 0.15,
+    "beta": 4.0,
+    "tolerance": 0.01
+  },
+  "baseline": {
+    "iterations": 29,
+    "status": "converged",
+    "converged": true,
+    "relative_gap": 0.009484165483528977,
+    "system_cost_veh_seconds_per_hour": 30403548.255885333,
+    "shortest_path_cost_veh_seconds_per_hour": 30115195.972940058,
+    "max_node_residual_vph": 2.5437429940211587e-12,
+    "balance_tolerance_vph": 2.5e-06
+  },
+  "scenario_count": 4,
+  "scenario_outcomes": {
+    "capacity fixed 5 assignment": {
+      "iterations": 5,
+      "status": "fixed_iterations",
+      "gap": 0.13116033629367208,
+      "unserved_vph": 0.0
+    },
+    "closure fixed 5 assignment": {
+      "iterations": 5,
+      "status": "fixed_iterations",
+      "gap": 0.08336326168784296,
+      "unserved_vph": 5397.745477740397
+    },
+    "demand fixed 5 assignment": {
+      "iterations": 5,
+      "status": "fixed_iterations",
+      "gap": 0.07109624338490954,
+      "unserved_vph": 0.0
+    },
+    "bypass fixed 5 assignment": {
+      "iterations": 5,
+      "status": "fixed_iterations",
+      "gap": 0.11442610747585877,
+      "unserved_vph": 0.0
+    }
+  },
+  "measurements": {
+    "cached OSM build": [
+      {
+        "wall_s": 6.201206202000321,
+        "cpu_s": 5.3948480000000005,
+        "process_peak_rss_bytes": 365223936
+      },
+      {
+        "wall_s": 6.056537617994763,
+        "cpu_s": 5.982628,
+        "process_peak_rss_bytes": 382386176,
+        "profile": [
+          {
+            "function": "rename",
+            "calls": 2,
+            "self_s": 6.664e-06,
+            "inclusive_s": 9.8102e-05
+          },
+          {
+            "function": "add_freeflow_time_and_capacity",
+            "calls": 1,
+            "self_s": 0.043508547,
+            "inclusive_s": 0.168753865
+          },
+          {
+            "function": "build_reference_graph",
+            "calls": 1,
+            "self_s": 0.00031854,
+            "inclusive_s": 6.0529931900000005
+          }
+        ]
+      }
+    ],
+    "canonical bundle write and verify": [
+      {
+        "wall_s": 3.8624875569948927,
+        "cpu_s": 3.494282,
+        "process_peak_rss_bytes": 375963648
+      },
+      {
+        "wall_s": 6.157757150998805,
+        "cpu_s": 6.077522000000002,
+        "process_peak_rss_bytes": 383275008,
+        "profile": [
+          {
+            "function": "rename",
+            "calls": 5,
+            "self_s": 1.4015e-05,
+            "inclusive_s": 0.00113598
+          },
+          {
+            "function": "sha256_file",
+            "calls": 8,
+            "self_s": 9.995e-05,
+            "inclusive_s": 0.033032542000000005
+          },
+          {
+            "function": "_model_id",
+            "calls": 2,
+            "self_s": 0.00024956500000000004,
+            "inclusive_s": 0.08618294500000001
+          },
+          {
+            "function": "read_table",
+            "calls": 2,
+            "self_s": 3.4795e-05,
+            "inclusive_s": 0.006111676000000001
+          },
+          {
+            "function": "_validate_bundle",
+            "calls": 1,
+            "self_s": 0.013773182,
+            "inclusive_s": 2.582062036
+          },
+          {
+            "function": "canonicalize_graph",
+            "calls": 1,
+            "self_s": 0.11282554700000001,
+            "inclusive_s": 1.471899161
+          }
+        ]
+      }
+    ],
+    "bundle load validate": [
+      {
+        "wall_s": 0.9290438039970468,
+        "cpu_s": 0.9106829999999988,
+        "process_peak_rss_bytes": 391389184
+      },
+      {
+        "wall_s": 0.9673058030020911,
+        "cpu_s": 0.9419719999999998,
+        "process_peak_rss_bytes": 401678336
+      },
+      {
+        "wall_s": 1.0849294799991185,
+        "cpu_s": 1.0756789999999974,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "generate OD": [
+      {
+        "wall_s": 0.03846562899707351,
+        "cpu_s": 0.03813599999999795,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.037792622002598364,
+        "cpu_s": 0.0370999999999988,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.03717603800032521,
+        "cpu_s": 0.036929000000000656,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "validate OD": [
+      {
+        "wall_s": 0.0012195649978821166,
+        "cpu_s": 0.0012199999999999989,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.001225184001668822,
+        "cpu_s": 0.001220999999997474,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.0012015880056424066,
+        "cpu_s": 0.0012019999999992592,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "copy graph": [
+      {
+        "wall_s": 0.02034350999747403,
+        "cpu_s": 0.020181000000000893,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.02362226299737813,
+        "cpu_s": 0.023432000000003228,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.0235982439990039,
+        "cpu_s": 0.023475000000001245,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "read graph nodes": [
+      {
+        "wall_s": 1.0251050660008332,
+        "cpu_s": 1.0156690000000026,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.9404811770000379,
+        "cpu_s": 0.9302949999999974,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.9290343840038986,
+        "cpu_s": 0.9203389999999985,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "read graph edges": [
+      {
+        "wall_s": 1.0910051790051511,
+        "cpu_s": 1.0859400000000008,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.9035484389969497,
+        "cpu_s": 0.9022509999999997,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 1.0615056629976607,
+        "cpu_s": 1.0548130000000029,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "read result table": [
+      {
+        "wall_s": 0.0034467490040697157,
+        "cpu_s": 0.004199999999997317,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.0037251899993862025,
+        "cpu_s": 0.004111999999999227,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.003119338995020371,
+        "cpu_s": 0.003799000000000774,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "capacity mutation": [
+      {
+        "wall_s": 0.022179979001521133,
+        "cpu_s": 0.021669000000002825,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.024764305002463516,
+        "cpu_s": 0.024314000000003944,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.02587177099485416,
+        "cpu_s": 0.02542200000000605,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "capacity fixed 5 assignment": [
+      {
+        "wall_s": 2.9571016789996065,
+        "cpu_s": 2.9272050000000007,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "closure mutation": [
+      {
+        "wall_s": 0.019770060993323568,
+        "cpu_s": 0.019700999999997748,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.024037445000431035,
+        "cpu_s": 0.023834999999998274,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.1544327220035484,
+        "cpu_s": 0.152083999999995,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "closure fixed 5 assignment": [
+      {
+        "wall_s": 2.121494339000492,
+        "cpu_s": 2.0850359999999952,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "demand scaling": [
+      {
+        "wall_s": 7.160899986047298e-05,
+        "cpu_s": 7.199999999585316e-05,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 6.391300121322274e-05,
+        "cpu_s": 6.300000000436512e-05,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 4.185100260656327e-05,
+        "cpu_s": 4.100000000306636e-05,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "demand fixed 5 assignment": [
+      {
+        "wall_s": 3.0826269340032013,
+        "cpu_s": 3.0427779999999984,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "bypass candidate search": [
+      {
+        "wall_s": 0.3802006620026077,
+        "cpu_s": 0.37448599999999743,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.371701017000305,
+        "cpu_s": 0.36901799999999696,
+        "process_peak_rss_bytes": 403185664
+      },
+      {
+        "wall_s": 0.3722136659998796,
+        "cpu_s": 0.3689469999999986,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "bypass mutation": [
+      {
+        "wall_s": 5.3324998589232564e-05,
+        "cpu_s": 5.200000000371574e-05,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "bypass fixed 5 assignment": [
+      {
+        "wall_s": 3.2275897699946654,
+        "cpu_s": 3.181305000000002,
+        "process_peak_rss_bytes": 403185664
+      }
+    ],
+    "artifact discovery": [
+      {
+        "wall_s": 7.9994400779978605,
+        "cpu_s": 7.958427,
+        "process_peak_rss_bytes": 407752704
+      },
+      {
+        "wall_s": 8.021286671995767,
+        "cpu_s": 7.986202000000006,
+        "process_peak_rss_bytes": 410775552
+      },
+      {
+        "wall_s": 8.220642382999358,
+        "cpu_s": 8.182017000000002,
+        "process_peak_rss_bytes": 410775552
+      }
+    ],
+    "related experiment lookup": [
+      {
+        "wall_s": 0.9226970930030802,
+        "cpu_s": 0.9220540000000028,
+        "process_peak_rss_bytes": 410775552
+      },
+      {
+        "wall_s": 1.4497396100050537,
+        "cpu_s": 1.1445619999999934,
+        "process_peak_rss_bytes": 410775552
+      },
+      {
+        "wall_s": 1.1497636609929032,
+        "cpu_s": 0.971738000000002,
+        "process_peak_rss_bytes": 410775552
+      }
+    ],
+    "corridor dataframe join": [
+      {
+        "wall_s": 0.01084948700008681,
+        "cpu_s": 0.006921000000005506,
+        "process_peak_rss_bytes": 410775552
+      },
+      {
+        "wall_s": 0.0035353790008230135,
+        "cpu_s": 0.003535999999996875,
+        "process_peak_rss_bytes": 410775552
+      },
+      {
+        "wall_s": 0.0038273370009846985,
+        "cpu_s": 0.0037840000000102236,
+        "process_peak_rss_bytes": 410775552
+      }
+    ],
+    "prepare figure": [
+      {
+        "wall_s": 0.4618598960005329,
+        "cpu_s": 0.447180000000003,
+        "process_peak_rss_bytes": 415612928
+      },
+      {
+        "wall_s": 0.37991221400443465,
+        "cpu_s": 0.37671100000000024,
+        "process_peak_rss_bytes": 415612928
+      },
+      {
+        "wall_s": 0.3809021630004281,
+        "cpu_s": 0.377555000000001,
+        "process_peak_rss_bytes": 415612928
+      }
+    ],
+    "profiled representative baseline": [
+      {
+        "wall_s": 48.93164893700305,
+        "cpu_s": 45.41279999999999,
+        "process_peak_rss_bytes": 419168256,
+        "profile": [
+          {
+            "function": "rename",
+            "calls": 1,
+            "self_s": 8.614000000000001e-06,
+            "inclusive_s": 0.000357238
+          },
+          {
+            "function": "replace",
+            "calls": 4,
+            "self_s": 1.5724e-05,
+            "inclusive_s": 0.001101341
+          },
+          {
+            "function": "_set_route_costs",
+            "calls": 30,
+            "self_s": 0.20407897200000003,
+            "inclusive_s": 0.685114815
+          },
+          {
+            "function": "relative_gap",
+            "calls": 29,
+            "self_s": 0.000178743,
+            "inclusive_s": 0.000976128
+          },
+          {
+            "function": "sha256_file",
+            "calls": 29,
+            "self_s": 0.000519117,
+            "inclusive_s": 0.074034651
+          },
+          {
+            "function": "travel_time",
+            "calls": 128151,
+            "self_s": 0.06826820800000001,
+            "inclusive_s": 0.092504126
+          },
+          {
+            "function": "_model_id",
+            "calls": 2,
+            "self_s": 0.000397376,
+            "inclusive_s": 0.08788625600000001
+          },
+          {
+            "function": "validate_staged",
+            "calls": 1,
+            "self_s": 0.00021106,
+            "inclusive_s": 1.731632542
+          },
+          {
+            "function": "bidirectional_dijkstra",
+            "calls": 7500,
+            "self_s": 23.977783276,
+            "inclusive_s": 41.871019335
+          },
+          {
+            "function": "validate_baseline",
+            "calls": 1,
+            "self_s": 0.0031994780000000004,
+            "inclusive_s": 0.033356145000000004
+          },
+          {
+            "function": "_load_shortest_paths",
+            "calls": 30,
+            "self_s": 0.5994285380000001,
+            "inclusive_s": 43.573186573
+          },
+          {
+            "function": "_check_flow_balance",
+            "calls": 1,
+            "self_s": 0.004375312,
+            "inclusive_s": 0.010394962
+          },
+          {
+            "function": "read_table",
+            "calls": 8,
+            "self_s": 0.00015692,
+            "inclusive_s": 0.02330695
+          },
+          {
+            "function": "read_table",
+            "calls": 3,
+            "self_s": 0.0006412970000000001,
+            "inclusive_s": 0.009187368000000001
+          },
+          {
+            "function": "account_demand",
+            "calls": 1,
+            "self_s": 0.00023981500000000002,
+            "inclusive_s": 0.03014553
+          },
+          {
+            "function": "_validate_bundle",
+            "calls": 2,
+            "self_s": 0.016517138,
+            "inclusive_s": 3.353193027
+          }
+        ]
+      }
+    ]
+  }
+}

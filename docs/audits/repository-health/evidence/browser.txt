@@ -1,0 +1,8 @@
+executive-summary 200 http://127.0.0.1:18676/ heading How Sint Maarten moves, where pressure builds, and where action can have the greatest impact metrics 4 charts 1 exceptions 0 ready 146.376 map canvas 0 issues {}
+network-performance 200 http://127.0.0.1:18676/island_traffic_stress_test heading A small number of corridors account for most of the estimated network delay metrics 4 charts 1 exceptions 0 ready 7.451 map canvas 1 issues {('127.0.0.1', 404): 2}
+peak-hour-demand 200 http://127.0.0.1:18676/run_demand_reduction heading Reducing peak-hour demand could significantly improve network performance metrics 4 charts 1 exceptions 0 ready 2.141 map canvas 0 issues {('127.0.0.1', 404): 2}
+network-improvements 200 http://127.0.0.1:18676/run_bottleneck_bypass heading One connectivity concept shows a meaningful potential network benefit metrics 4 charts 1 exceptions 0 ready 5.315 map canvas 1 issues {('127.0.0.1', 404): 2}
+connector choice changed True chart present 1
+evidence-and-limitations 200 http://127.0.0.1:18676/design heading A structured basis for prioritisation and strategic planning metrics 0 charts 0 exceptions 0 ready 2.773 map canvas 0 issues {('127.0.0.1', 404): 2}
+mobile viewport and body scroll width [390, 390] menu toggles 0
+mobile visible nav toggle 0 main width [390, 390]

@@ -1,0 +1,17 @@
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/pages/experiments/1_run_demand_reduction.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/pages/experiments/2_run_bottleneck_bypass.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/apps/components.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/streamlit_app.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/pages/home/1_overview.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/pages/home/2_design.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/config.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/experiments/run_manager.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/demand/od_generation.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/demand/contract.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/helpers.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/tests/test_demand_reduction.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/network/attributes.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/scenarios/catalog.py
+
+Oh no! 💥 💔 💥
+14 files would be reformatted, 39 files would be left unchanged.

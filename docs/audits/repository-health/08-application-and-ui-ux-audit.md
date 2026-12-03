@@ -1,0 +1,27 @@
+# Application and UI/UX
+
+The current application is a five-page Streamlit strategy brief for viewing saved outputs. All five pages rendered from the tracked artifacts in local headless Chrome 150 at 1440 × 1050. Executive Summary also rendered at 390 × 844. The connector selector changed the selected concept and retained a rendered Plotly chart. No Streamlit exceptions were visible during those normal page checks.
+
+| Page | Observed workflow | Screenshot |
+| --- | --- | --- |
+| Executive Summary | Sidebar groups give a direct path to performance, strategy options, and evidence. The overview shows four metrics, a demand and connector summary, and a corridor chart. Current results displayed 25,000 modeled trips, 18.2 min travel time, 9.3 min delay and a 64% top-three estimate. The percentage is computed from names grouped within the top 50 directional edges. | [Desktop](evidence/executive-summary.png) · [mobile](evidence/executive-summary-mobile.png) |
+| Network Performance | KPI tiles, prioritized corridors, map, and secondary data notes. Base network and red corridor lines drew. CARTO served watermarked background tiles reading “API KEY REQUIRED”. | [Desktop](evidence/network-performance.png) · [map](evidence/network-performance-map.png) |
+| Peak-Hour Demand | Shows the fixed 20% case, a Plotly demand curve and illustrative policy measures. It reconstructs the reference delay from the stored sweep and reads precomputed rows. The 20% case is hard-coded. | [Desktop](evidence/peak-hour-demand.png) |
+| Network Improvements | Shortlist and dropdown over precomputed connectors, with a road network overlay and highlighted indicative link. The selector worked and the CARTO watermark persisted. | [Desktop](evidence/network-improvements.png) · [map](evidence/network-improvements-map.png) |
+| Evidence & Limitations | Explains the three-step method, uncertainty and intended use, with a provenance table in an expander. | [Desktop](evidence/evidence-and-limitations.png) |
+
+[Router source](../../../scripts/streamlit_app.py#L9) · [Browser capture log](evidence/browser.txt)
+
+## Usability and accessibility
+
+- Sidebar groups, type scale and repeated hero, screening note and KPI patterns give the brief a consistent reading order. The mobile screenshot shows a collapsed navigation affordance and no document or main width overflow. At that width, the long title and notice occupy nearly the first screen, leaving KPIs below most of the initial viewport. Mobile maps and tables, other browsers, screen-reader output, full keyboard operation and a WCAG review were outside the verified coverage.
+- KPI tiles are prominent, but labels like “CHOSEN TRIP ESTIMATE” and “TOP-3 ESTIMATE” require surrounding context. Summary copy presents planning effects even though the baseline, reduction and bypass pages select separate dated artifacts. Supporting evidence is less prominent than the headline claim. The Network Improvements callout rates candidates by modeled delay reduction, and its captions and straight-line geometry require careful interpretation as exploratory concepts. [Overview](../../../scripts/pages/home/1_overview.py#L137) · [bypass page](../../../scripts/pages/experiments/2_run_bottleneck_bypass.py#L66)
+- The two maps overlay distinct line colors and widths and provide adjacent listings. The baseline lines use a single red highlight with hover disabled. The connector map uses one hover string per input row against many coordinate slots, so per-vertex hover alignment is fragile. Neither map has an explicit keyboard-equivalent feature-level interaction. The center uses the first 200 geometries and zoom is fixed, affecting discoverability beyond the initial extent. [Map overview and overlays](../../../scripts/apps/components.py#L35)
+- Missing whole run families have readable messaging in the pages. A newly created incomplete run directory can fail before the user-oriented check if the manifest is absent; malformed Parquet can also surface an exception. The healthy browser runs returned HTTP 200. Some subpage sessions logged two loopback resource 404s without preventing page content or charts. [Executive error paths](../../../scripts/pages/home/1_overview.py#L40) · [Failure probe results](06-testing-and-functional-health.md)
+- UI code calls data loaders and performs KPI and display calculations but does not call the assignment engine. Users can browse predefined results and select a connector to display. Run selection, scenario configuration, analytical comparison of arbitrary baseline and candidate runs, and launching a batch analysis are absent. [Demand page](../../../scripts/pages/experiments/1_run_demand_reduction.py#L36) · [Bypass page](../../../scripts/pages/experiments/2_run_bottleneck_bypass.py#L123)
+
+## Map service availability
+
+The overlays were functional and the external basemap was broken in both verified map views. The code selects the `carto-positron` style with no project key or fallback. CARTO documents its key requirement and corresponding watermark. The current rendering path also depends on the deprecated Plotly Mapbox traces. Address the service and provenance problems with the current UI before a broader redesign. [Map style](../../../scripts/apps/components.py#L157) · [CARTO key and watermark](https://carto.com/basemaps/apikey/) · [Plotly migration](https://plotly.com/python/v7-migration/)
+
+See [UI-01 through UI-03 and ARCH-01](10-technical-health-scorecard.md).

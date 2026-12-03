@@ -1,0 +1,18 @@
+cache-build-root 1965 4423 WCC/SCC 1 1
+internal bundle key sets match True True
+matches tracked pickle keys False False
+matches tracked Parquet keys True True
+distribution of common edge differences 4423 {'length': 5.684341886080802e-14, 'speed_kph': 0.0, 'capacity': 1400.0, 't0': 7.105427357601002e-15}
+cache-build-notebook 1961 4419 WCC/SCC 1 1
+internal bundle key sets match True True
+matches tracked pickle keys True True
+matches tracked Parquet keys False False
+distribution of common edge differences 4381 {'length': 251.33533653076026, 'speed_kph': 20.0, 'capacity': 1400.0, 't0': 30.172236841406924}
+compared with tracked pickle model attributes {'length': (np.int64(46), np.float64(5.684341886080802e-14)), 'speed_kph': (2, 0.29436441829068727), 'capacity': (2, 300.0), 't0': (45, 0.2012022387450756)}
+same root-cache replay, keys match True
+same root-cache replay length changed rows 0
+same root-cache replay speed_kph changed rows 2
+same root-cache replay capacity changed rows 5
+same root-cache replay t0 changed rows 2
+same root-cache replay highway changed rows 2
+same root-cache replay lanes changed rows 3

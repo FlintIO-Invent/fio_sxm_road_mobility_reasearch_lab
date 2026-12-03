@@ -1,0 +1,6 @@
+Executive Summary selected baseline__20261203T225437636035Z_e9dc62c66b474ea9be9d45f3cc57ca73 charts 1
+Network Performance selected baseline__20261203T225437636035Z_e9dc62c66b474ea9be9d45f3cc57ca73 charts 1
+Peak-Hour Demand selected baseline__20261203T225437636035Z_e9dc62c66b474ea9be9d45f3cc57ca73 charts 1
+Network Improvements selected baseline__20261203T225437636035Z_e9dc62c66b474ea9be9d45f3cc57ca73 charts 1
+Evidence & Limitations selected baseline__20261203T225437636035Z_e9dc62c66b474ea9be9d45f3cc57ca73 charts 0
+No cross-baseline fallback; matching selection persisted across all five pages.

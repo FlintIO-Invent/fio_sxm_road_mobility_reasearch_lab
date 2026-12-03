@@ -1,0 +1,5 @@
+7	I001	[*] unsorted-imports
+4	E402	[ ] module-import-not-at-top-of-file
+1	B905	[ ] zip-without-explicit-strict
+Found 12 errors.
+[*] 7 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

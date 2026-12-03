@@ -91,11 +91,21 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]
 
-[tool.black]
-line-length = 100
+[tool.mypy]
+python_version = "3.12"
+mypy_path = ["$MYPY_CONFIG_FILE_DIR/src", "$MYPY_CONFIG_FILE_DIR/scripts"]
+explicit_package_bases = true
+files = ["src/sxm_mobility", "scripts"]
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["networkx", "networkx.*", "osmnx", "osmnx.*", "pandas", "pandas.*", "pyarrow", "pyarrow.*", "plotly", "plotly.*", "shapely", "shapely.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
+markers = ["extended: offline integration using the pinned July 2026 OSM cache"]
 addopts = "-q"
 
 [build-system]
@@ -107,7 +117,3 @@ packages = ["src/sxm_mobility"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/sxm_mobility", "README.md", "pyproject.toml"]
-
-[browser]
-gatherUsageStats = false
-

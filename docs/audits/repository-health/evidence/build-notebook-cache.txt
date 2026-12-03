@@ -1,0 +1,62 @@
+Matplotlib is building the font cache; this may take a moment.
+2026-12-03 15:15:20.152 | INFO     | __main__:main:32 - Downloading + building graph for: Sint Maarten
+2026-12-03 15:15:20 Retrieved response from cache file '/private/tmp/mobility-audit.gLlyv4/notebooks/cache/2bea6e32b2153b4b162dfca3b5ab0378f3aa32d6.json'
+2026-12-03 15:15:20 Created GeoDataFrame with 1 rows from 1 queries
+2026-12-03 15:15:20 Constructed place geometry polygon(s) to query Overpass
+2026-12-03 15:15:20 Projected GeoDataFrame to 'EPSG:32620 / WGS 84 / UTM zone 20N'
+2026-12-03 15:15:20 Projected GeoDataFrame to 'EPSG:4326 / WGS 84'
+2026-12-03 15:15:21 Projected GeoDataFrame to 'EPSG:32620 / WGS 84 / UTM zone 20N'
+2026-12-03 15:15:21 Projected GeoDataFrame to 'EPSG:4326 / WGS 84'
+2026-12-03 15:15:21 Requesting data from API in 1 request(s)
+2026-12-03 15:15:21 Retrieved response from cache file '/private/tmp/mobility-audit.gLlyv4/notebooks/cache/f3b8109c188590149f1fd25923fb7022512e9ac6.json'
+2026-12-03 15:15:21 Retrieved all data from API in 1 request(s)
+2026-12-03 15:15:21 Creating graph from 12,208 OSM nodes and 2,106 OSM ways...
+2026-12-03 15:15:22 Created graph with 12,208 nodes and 23,978 edges
+2026-12-03 15:15:22 Added length attributes to graph edges
+2026-12-03 15:15:22 Identifying all nodes that lie outside the polygon...
+2026-12-03 15:15:22 Created nodes GeoDataFrame from graph
+2026-12-03 15:15:22 Built r-tree spatial index for 12,208 geometries
+2026-12-03 15:15:22 Accelerating r-tree with 12 quadrats
+2026-12-03 15:15:22 Identified 12,002 geometries inside polygon
+2026-12-03 15:15:23 Removed 206 nodes outside polygon
+2026-12-03 15:15:23 Truncated graph by polygon
+2026-12-03 15:15:23 Got largest weakly connected component (11,964 of 12,002 total nodes)
+2026-12-03 15:15:23 Begin topologically simplifying the graph...
+2026-12-03 15:15:23 Identified 2,014 edge endpoints
+2026-12-03 15:15:25 Simplified graph: 11,964 to 2,014 nodes, 23,494 to 4,533 edges
+2026-12-03 15:15:25 Identifying all nodes that lie outside the polygon...
+2026-12-03 15:15:25 Created nodes GeoDataFrame from graph
+2026-12-03 15:15:25 Built r-tree spatial index for 2,014 geometries
+2026-12-03 15:15:26 Accelerating r-tree with 12 quadrats
+2026-12-03 15:15:26 Identified 1,961 geometries inside polygon
+2026-12-03 15:15:26 Removed 53 nodes outside polygon
+2026-12-03 15:15:26 Truncated graph by polygon
+2026-12-03 15:15:26 Counted undirected street segments incident on each node
+2026-12-03 15:15:26 graph_from_polygon returned graph with 1,961 nodes and 4,419 edges
+2026-12-03 15:15:26 graph_from_place returned graph with 1,961 nodes and 4,419 edges
+2026-12-03 15:15:26 Created edges GeoDataFrame from graph
+2026-12-03 15:15:26 Created edges GeoDataFrame from graph
+2026-12-03 15:15:26.598 | INFO     | __main__:main:37 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-notebook/processed/base/graph.gpickle
+2026-12-03 15:15:28.643 | INFO     | __main__:main:41 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-notebook/processed/base/graph.graphml
+2026-12-03 15:15:28 Created nodes GeoDataFrame from graph
+2026-12-03 15:15:28 Created edges GeoDataFrame from graph
+2026-12-03 15:15:37.277 | INFO     | __main__:main:46 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-notebook/processed/base/nodes.parquet
+2026-12-03 15:15:37.277 | INFO     | __main__:main:47 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-notebook/processed/base/edges.parquet
+      232.05 real        30.68 user         4.17 sys
+           293834752  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              189469  page reclaims
+                1140  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   6  messages sent
+                   8  messages received
+                   0  signals received
+                2957  voluntary context switches
+               97136  involuntary context switches
+         63836842013  instructions retired
+         70428428606  cycles elapsed
+           266383360  peak memory footprint

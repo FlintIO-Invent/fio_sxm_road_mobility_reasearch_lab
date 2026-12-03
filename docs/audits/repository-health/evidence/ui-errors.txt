@@ -1,0 +1,4 @@
+no runs ['The network performance results are not yet available.'] exceptions 0
+run missing manifest ["[Errno 2] No such file or directory: '/var/folders/g7/lbz_bjrd683dflss0lnstqz40000gp/T/tmp3xkfor68/processed/runs/baseline__audit/manifest.json'"]
+empty manifest and missing KPI ['The latest network performance update is incomplete, so the headline measures cannot be shown.'] exceptions 0
+run invalid parquet ["Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file."]

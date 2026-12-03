@@ -9,8 +9,7 @@ from apps.executive import (
     option_card,
     screening_notice,
 )
-
-from sxm_mobility.experiments.run_manager import list_runs, read_manifest
+from apps.research import current_reference, reference_caption
 
 st.set_page_config(page_title="Evidence & Limitations | SXM Mobility", page_icon="◈", layout="wide")
 apply_executive_style()
@@ -26,9 +25,9 @@ executive_header(
     ),
 )
 screening_notice(
-    "Transparency note — Travel demand, speeds, and road capacity are currently " \
-    "based on planning estimates. Local measurements and technical validation are " \
-    "required " \
+    "Transparency note — Travel demand, speeds, and road capacity are currently "
+    "based on planning estimates. Local measurements and technical validation are "
+    "required "
     "before detailed design, funding decisions, or firm delivery commitments."
 )
 
@@ -58,13 +57,19 @@ st.subheader("How the assessment is structured")
 steps = st.columns(3, gap="large")
 with steps[0]:
     st.markdown("#### 01 · Network foundation")
-    st.write("Roads and junctions are represented as a connected digital network with estimated travel speeds, capacity, and routing characteristics.")
+    st.write(
+        "Roads and junctions are represented as a connected digital network with estimated travel speeds, capacity, and routing characteristics."
+    )
 with steps[1]:
     st.markdown("#### 02 · Peak-hour performance")
-    st.write("Estimated peak-hour trips are assigned across the network to identify where congestion forms and how it affects journey times, delay, and route choice.")
+    st.write(
+        "Estimated peak-hour trips are assigned across the network to identify where congestion forms and how it affects journey times, delay, and route choice."
+    )
 with steps[2]:
     st.markdown("#### 03 · Strategic comparison")
-    st.write("Demand and connectivity scenarios are tested against the same baseline to show how network performance could respond under different planning conditions.")
+    st.write(
+        "Demand and connectivity scenarios are tested against the same baseline to show how network performance could respond under different planning conditions."
+    )
 
 st.subheader("What remains to be confirmed")
 limits = pd.DataFrame(
@@ -100,30 +105,32 @@ st.info(
     "promise a travel-time outcome."
 )
 
+view = current_reference()
+reference_caption(view)
 with st.expander("Analysis provenance"):
-    provenance_rows: list[dict[str, object]] = []
-    for experiment, label in [
-        ("baseline", "Network performance"),
-        ("demand_reduction", "Peak-hour demand"),
-        ("bottleneck_bypass", "Network improvements"),
-    ]:
-        runs = list_runs(experiment)
-        if not runs:
-            continue
-        run = runs[0]
-        manifest = read_manifest(run)
-        provenance_rows.append(
-            {
-                "Analysis": label,
-                "Data version": run.name,
-                "Date": format_analysis_date(manifest.get("created_at")),
-                "Calculation iterations": manifest.get("msa_iters"),
-            }
-        )
-
-    if provenance_rows:
+    if view.baseline is None:
+        st.info("Select a validated baseline to see linked research results.")
+    else:
+        provenance_rows = []
+        for record, label in [
+            (view.baseline, "Network performance"),
+            (view.related("scenarios"), "Generic scenarios"),
+            (view.related("demand_reduction"), "Peak-hour demand"),
+            (view.related("bottleneck_bypass"), "Network improvements"),
+        ]:
+            provenance_rows.append(
+                {
+                    "Analysis": label,
+                    "Data version": record.run_id if record else "No matched run",
+                    "Date": (
+                        format_analysis_date(record.manifest.created_at.isoformat())
+                        if record
+                        else "—"
+                    ),
+                    "Maximum iterations": record.manifest.msa_iters if record else None,
+                }
+            )
         st.dataframe(pd.DataFrame(provenance_rows), width="stretch", hide_index=True)
-    st.caption(
-        "The performance and strategy comparisons were prepared as separate planning analyses. The executive "
-        "summary does not present them as one fully integrated investment ranking."
-    )
+        st.caption(
+            "Each listed experiment is linked to the selected baseline, graph and reference OD."
+        )

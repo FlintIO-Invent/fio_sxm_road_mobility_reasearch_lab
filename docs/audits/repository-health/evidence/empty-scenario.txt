@@ -1,0 +1,16 @@
+2026-12-03 15:06:39.292 | INFO     | sxm_mobility.experiments.run_scenarios:main:54 - Scenario run folder: /private/tmp/mobility-audit.gLlyv4/failure/processed/runs/scenarios__20261203_1506
+2026-12-03 15:06:39.346 | INFO     | sxm_mobility.experiments.run_scenarios:main:67 - Generated OD (fallback)
+2026-12-03 15:06:39.384 | INFO     | sxm_mobility.experiments.run_scenarios:main:72 - Computing baseline inside scenarios (for deltas)
+2026-12-03 15:06:39.479 | INFO     | sxm_mobility.assignment.msa:msa_traffic_assignment:133 - Assigned OD (endpoints found): 2, Failed OD (missing endpoints): 0
+Traceback (most recent call last):
+  File "/private/tmp/mobility-audit.gLlyv4/scripts/run_scenarios.py", line 9, in <module>
+    main()
+  File "/private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_scenarios.py", line 168, in main
+    df_results = pd.DataFrame(results_rows).sort_values("delay_improvement", ascending=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/mobility-audit.gLlyv4/runtime/lib/python3.12/site-packages/pandas/core/frame.py", line 7211, in sort_values
+    k = self._get_label_or_level_values(by[0], axis=axis)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/mobility-audit.gLlyv4/runtime/lib/python3.12/site-packages/pandas/core/generic.py", line 1914, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'delay_improvement'

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/mobility-audit.gLlyv4/scripts/run_demand_reduction.py", line 9, in <module>
+    main()
+  File "/private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_demand_reduction.py", line 36, in main
+    od_base = load_od_parquet(od_path(baseline_run))
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_manager.py", line 88, in od_path
+    return run_path / "od.parquet"
+           ~~~~~~~~~^~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'NoneType' and 'str'

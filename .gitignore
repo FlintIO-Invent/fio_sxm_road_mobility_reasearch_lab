@@ -22,3 +22,25 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local environments and development outputs
+.env
+.env.*
+!.env.example
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Local graph builds, publications and private lifecycle diagnostics.
+# Already tracked research and notebook cache fixtures remain tracked.
+/data/processed/base/
+/data/processed/runs/
+/cache/

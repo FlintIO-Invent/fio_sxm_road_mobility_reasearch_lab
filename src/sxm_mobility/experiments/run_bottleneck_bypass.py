@@ -1,26 +1,32 @@
 from __future__ import annotations
 
-from datetime import datetime
+from dataclasses import asdict
+from functools import partial
+
+import networkx as nx
 import pandas as pd
 from loguru import logger
 
 from sxm_mobility.config import settings
-from sxm_mobility.io.osm_ingest import load_gpickle
-from sxm_mobility.demand.od_generation import load_od_parquet
-from sxm_mobility.assignment.msa import msa_traffic_assignment
-from sxm_mobility.assignment.metrics import total_delay, total_system_travel_time
-from sxm_mobility.scenarios.catalog import propose_connector_near_edge, apply_connector
-from sxm_mobility.experiments.run_manager import (
-    base_dir,
-    create_run_dir,
-    write_manifest,
-    RunManifest,
-    list_runs,
-    od_path,
-    baseline_bottlenecks_path,
-    bottleneck_bypass_experiment_path,
-    bottleneck_bypass_edge_experiment_path,
+from sxm_mobility.experiments.artifact_schema import BOTTLENECKS, write_table
+from sxm_mobility.experiments.publication import RunPublication
+from sxm_mobility.experiments.reference import (
+    BaselineReference,
+    load_baseline_reference,
+    publish_manifest,
+    solver_from_settings,
 )
+from sxm_mobility.experiments.repository import ArtifactRepository
+from sxm_mobility.experiments.run_manager import (
+    bottleneck_bypass_edge_experiment_path,
+    bottleneck_bypass_experiment_path,
+)
+from sxm_mobility.scenarios.catalog import (
+    ConnectorSpec,
+    apply_connector,
+    propose_connector_near_edge,
+)
+from sxm_mobility.scenarios.runner import compare_case, comparison_frame, encode_json
 
 
 def _build_node_lookup(nodes: pd.DataFrame) -> dict[str, tuple[float, float]]:
@@ -31,7 +37,7 @@ def _build_node_lookup(nodes: pd.DataFrame) -> dict[str, tuple[float, float]]:
 
     out: dict[str, tuple[float, float]] = {}
     for r in nodes.itertuples(index=False):
-        out[str(getattr(r, "osmid"))] = (float(getattr(r, "x")), float(getattr(r, "y")))
+        out[str(r.osmid)] = (float(r.x), float(r.y))
     return out
 
 
@@ -80,7 +86,8 @@ def _connector_edges_row(
     capacity: float,
     t0: float,
     status: str,
-    improve_delay_veh_hours: float,
+    connector_key: int,
+    improve_delay_veh_hours: float | None,
     improve_delay_pct: float | None,
 ) -> dict:
     lon1, lat1 = node_lookup[str(a)]
@@ -93,9 +100,9 @@ def _connector_edges_row(
         "baseline_bottleneck_v": base_v,
         "u": a,
         "v": b,
-        "key": 0,
-        "name": connector_name,                 # <-- used on map hover
-        "connector_name": connector_name,       # <-- used in table/choices
+        "key": connector_key,
+        "name": connector_name,  # <-- used on map hover
+        "connector_name": connector_name,  # <-- used in table/choices
         "baseline_edge_name": baseline_edge_name,
         "highway": "proposed_connector",
         "geometry_wkt": wkt,
@@ -106,191 +113,204 @@ def _connector_edges_row(
         "t0": float(t0),
         "time": float(t0),
         "status": status,
-        "improve_delay_veh_hours": float(improve_delay_veh_hours),
+        "improve_delay_veh_hours": improve_delay_veh_hours,
         "improve_delay_pct": None if improve_delay_pct is None else float(improve_delay_pct),
     }
 
 
-def main() -> None:
-    graph_path = base_dir() / "graph.gpickle"
-    nodes_path = base_dir() / "nodes.parquet"
-    edges_path = base_dir() / "edges.parquet"
+BYPASS_FIELDS = [
+    "scenario_id",
+    "status",
+    "baseline_edge_name",
+    "baseline_bottleneck_u",
+    "baseline_bottleneck_v",
+    "connector_a",
+    "connector_b",
+    "connector_name",
+    "connector_length_m",
+    "connector_speed_kph",
+    "connector_lanes",
+    "baseline_tstt_veh_hours",
+    "baseline_delay_veh_hours",
+    "scenario_tstt_veh_hours",
+    "scenario_delay_veh_hours",
+    "delta_tstt_veh_hours",
+    "delta_delay_veh_hours",
+    "improve_delay_veh_hours",
+    "improve_delay_pct",
+]
+GEOMETRY_FIELDS = [
+    "scenario_id",
+    "baseline_bottleneck_u",
+    "baseline_bottleneck_v",
+    "u",
+    "v",
+    "key",
+    "name",
+    "connector_name",
+    "baseline_edge_name",
+    "highway",
+    "geometry_wkt",
+    "length",
+    "lanes",
+    "maxspeed",
+    "capacity",
+    "t0",
+    "time",
+    "status",
+    "improve_delay_veh_hours",
+    "improve_delay_pct",
+]
 
-    if not graph_path.exists():
-        raise FileNotFoundError(f"Missing base graph: {graph_path}. Run scripts/build_graph.py first.")
-    if not nodes_path.exists():
-        raise FileNotFoundError(f"Missing base nodes: {nodes_path}. Run scripts/build_graph.py first.")
-    if not edges_path.exists():
-        raise FileNotFoundError(f"Missing base edges: {edges_path}. Run scripts/build_graph.py first.")
 
-    baseline_runs = list_runs("baseline")
-    baseline_run = baseline_runs[0] if baseline_runs else None
-    if baseline_run is None:
-        raise FileNotFoundError("No baseline runs found. Run scripts/run_baseline.py first.")
+def _prepare(reference: BaselineReference, spec: ConnectorSpec):
+    graph = reference.bundle.graph.copy()
+    apply_connector(graph, spec)
+    return graph, reference.od, None
 
-    run_path = create_run_dir("bottleneck_bypass")
-    logger.info("Bottleneck bypass sweep run folder: {}", run_path)
 
-    G = load_gpickle(graph_path)
-    nodes = pd.read_parquet(nodes_path)
-    edges_df = pd.read_parquet(edges_path)
+def _run(publication: RunPublication) -> None:
+    reference = load_baseline_reference(
+        None, solver_from_settings(), repository=publication.repository
+    )
+    bundle = reference.bundle
+    if settings.max_to_test < 0:
+        raise ValueError("SXM_MAX_TO_TEST must be nonnegative")
+    nodes = publication.repository.graph_nodes(reference.record)
+    edges = publication.repository.graph_edges(reference.record)
+    lookup = _build_node_lookup(nodes)
+    bottlenecks = publication.repository.table(reference.record, BOTTLENECKS)
 
-    node_lookup = _build_node_lookup(nodes)
-
-    od = load_od_parquet(od_path(baseline_run))
-    btn = pd.read_parquet(baseline_bottlenecks_path(baseline_run))
-
-    # normalize types for joins/labels
-    for df in (btn, edges_df):
-        for c in ["u", "v", "key"]:
-            if c in df.columns:
-                df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
-
-    # sort worst first
-    sort_cols = [c for c in ["delay", "v_c"] if c in btn.columns]
-    if sort_cols:
-        btn = btn.sort_values(sort_cols, ascending=False)
-    
-    btn_iter = btn
-
-    # baseline assignment ONCE
-    G0 = G.copy()
-    G0 = msa_traffic_assignment(G0, od=od, iters=settings.msa_iters, alpha=settings.bpr_alpha, beta=settings.bpr_beta)
-    base_tstt = float(total_system_travel_time(G0))
-    base_delay = float(total_delay(G0))
-
-    results_rows: list[dict] = []
-    connector_rows: list[dict] = []
-
-    tested = 0
-    proposed = 0
-
-    for i, r in enumerate(btn_iter.itertuples(index=False), start=1):
-        u_val = getattr(r, "u", None)
-        v_val = getattr(r, "v", None)
-        k_val = getattr(r, "key", 0)
-
-        if pd.isna(u_val) or pd.isna(v_val):
-            continue
-
-        u = int(u_val)
-        v = int(v_val)
-        key = int(k_val) if pd.notna(k_val) else 0
-
-        tested += 1
-        baseline_edge_name = _edge_label(edges_df, u=u, v=v, key=key)
-
-        # propose connector near this bottleneck
-        try:
-            spec = propose_connector_near_edge(
-                G,
-                nodes_df=nodes,
-                u=u,
-                v=v,
-                k_hops=6,              # broaden search a bit
-                max_straight_m=1200.0, # allow longer bypasses
-            )
-        except Exception as e:
-            logger.warning("No connector proposed for bottleneck {}->{}: {}", u, v, e)
-            continue
-
-        a, b = int(spec.a), int(spec.b)
-        if str(a) not in node_lookup or str(b) not in node_lookup:
-            continue
-
-        proposed += 1
-
-        speed_kph = float(spec.speed_kph)
-        lanes = float(spec.lanes)
-        length_m = float(spec.length_m)
-
-        speed_mps = speed_kph * 1000.0 / 3600.0
-        t0 = length_m / max(1.0, speed_mps)
-        capacity = 900.0 * lanes
-
-        scenario_id = f"bb_{proposed:04d}_u{u}_v{v}_a{a}_b{b}"
-        connector_name = f"Bypass near {baseline_edge_name}"
-
-        # apply + assign
-        G1 = G.copy()
-        apply_connector(G1, spec)
-        G1 = msa_traffic_assignment(G1, od=od, iters=settings.msa_iters, alpha=settings.bpr_alpha, beta=settings.bpr_beta)
-
-        scen_tstt = float(total_system_travel_time(G1))
-        scen_delay = float(total_delay(G1))
-
-        improve_delay = base_delay - scen_delay
-        improve_pct = (improve_delay / base_delay * 100.0) if base_delay > 0 else None
-        status = "Improves" if improve_delay > 0 else ("Worsens" if improve_delay < 0 else "No change")
-
-        results_rows.append({
-            "scenario_id": scenario_id,
-            "status": status,
-            "baseline_edge_name": baseline_edge_name,
+    k_hops, max_straight_m = 6, 1200.0
+    rows = []
+    geometry = []
+    for index, bottleneck in enumerate(
+        bottlenecks.head(settings.max_to_test).itertuples(index=False), 1
+    ):
+        u, v, key = map(int, (bottleneck.u, bottleneck.v, bottleneck.key))
+        name = _edge_label(edges, u, v, key)
+        case_id = f"bb_{index:04d}_u{u}_v{v}"
+        connector_name = f"Bypass near {name}"
+        definition = {
+            "type": "BottleneckBypass",
+            "bottleneck": [u, v, key],
+            "k_hops": k_hops,
+            "max_straight_m": max_straight_m,
+        }
+        row = {
+            "scenario_id": case_id,
+            "baseline_edge_name": name,
             "baseline_bottleneck_u": u,
             "baseline_bottleneck_v": v,
-            "connector_a": a,
-            "connector_b": b,
             "connector_name": connector_name,
-            "connector_length_m": length_m,
-            "connector_speed_kph": speed_kph,
-            "connector_lanes": lanes,
-            "baseline_tstt_veh_hours": base_tstt,
-            "baseline_delay_veh_hours": base_delay,
-            "scenario_tstt_veh_hours": scen_tstt,
-            "scenario_delay_veh_hours": scen_delay,
-            "delta_tstt_veh_hours": scen_tstt - base_tstt,
-            "delta_delay_veh_hours": scen_delay - base_delay,
-            "improve_delay_veh_hours": improve_delay,
-            "improve_delay_pct": improve_pct,
-        })
-
-        connector_rows.append(
-            _connector_edges_row(
-                node_lookup,
-                a, b,
-                scenario_id=scenario_id,
-                base_u=u,
-                base_v=v,
-                connector_name=connector_name,
-                baseline_edge_name=baseline_edge_name,
-                length_m=length_m,
-                speed_kph=speed_kph,
-                lanes=lanes,
-                capacity=float(capacity),
-                t0=float(t0),
-                status=status,
-                improve_delay_veh_hours=float(improve_delay),
-                improve_delay_pct=improve_pct,
+            "baseline_tstt_veh_hours": reference.kpis["tstt"],
+            "baseline_delay_veh_hours": reference.kpis["delay"],
+        }
+        try:
+            spec = propose_connector_near_edge(
+                bundle.graph, nodes, u, v, k_hops=k_hops, max_straight_m=max_straight_m
             )
+        except (ValueError, TypeError, KeyError, ArithmeticError, nx.NetworkXException) as error:
+            rows.append(
+                {
+                    **row,
+                    **reference.back_reference,
+                    "status": "Failed",
+                    "comparison_status": "failed",
+                    "error": str(error),
+                    "warnings_json": "[]",
+                    "scenario_definition_json": encode_json(definition),
+                    "solver_config_json": encode_json(asdict(reference.solver)),
+                }
+            )
+            continue
+
+        result = compare_case(
+            reference, {**definition, "connector": asdict(spec)}, partial(_prepare, reference, spec)
         )
+        improvement = result.get("delay_improvement")
+        status = "Failed" if result["comparison_status"] == "failed" else "Non-comparable"
+        if improvement is not None:
+            status = (
+                "Improves delay"
+                if improvement > 0
+                else ("Worsens delay" if improvement < 0 else "No delay change")
+            )
+        rows.append(
+            {
+                **row,
+                **result,
+                "status": status,
+                "connector_a": spec.a,
+                "connector_b": spec.b,
+                "connector_length_m": spec.length_m,
+                "connector_speed_kph": spec.speed_kph,
+                "connector_lanes": spec.lanes,
+                "scenario_tstt_veh_hours": result.get("tstt"),
+                "scenario_delay_veh_hours": result.get("delay"),
+                "delta_tstt_veh_hours": result.get("delta_tstt"),
+                "delta_delay_veh_hours": result.get("delta_delay"),
+                "improve_delay_veh_hours": improvement,
+                "improve_delay_pct": result.get("delay_improvement_pct"),
+            }
+        )
+        if result["comparison_status"] != "failed":
+            geometry.append(
+                _connector_edges_row(
+                    lookup,
+                    spec.a,
+                    spec.b,
+                    scenario_id=case_id,
+                    base_u=u,
+                    base_v=v,
+                    connector_name=connector_name,
+                    baseline_edge_name=name,
+                    length_m=spec.length_m,
+                    speed_kph=spec.speed_kph,
+                    lanes=spec.lanes,
+                    capacity=900.0 * spec.lanes,
+                    t0=spec.length_m * 3.6 / spec.speed_kph,
+                    status=status,
+                    connector_key=bundle.graph.new_edge_key(spec.a, spec.b),
+                    improve_delay_veh_hours=improvement,
+                    improve_delay_pct=result.get("delay_improvement_pct"),
+                )
+            )
 
-    results = pd.DataFrame(results_rows)
-    connector_edges = pd.DataFrame(connector_rows)
-
-    connector_edges.to_parquet(bottleneck_bypass_edge_experiment_path(run_path), index=False)
-    results.to_parquet(bottleneck_bypass_experiment_path(run_path), index=False)
-
-    manifest = RunManifest(
-        run_name=run_path.name,
-        experiment="bottleneck_bypass",
-        created_at=datetime.now().isoformat(timespec="seconds"),
-        place_query=settings.place_query,
-        network_type=settings.network_type,
-        od_mode="from_baseline_run",
-        total_demand_vph=float(sum(d for _, _, d in od)),
-        n_pairs=len(od),
-        msa_iters=settings.msa_iters,
-        bpr_alpha=settings.bpr_alpha,
-        bpr_beta=settings.bpr_beta,
-        notes=f"One connector per bottleneck row. Tested={tested}, Proposed={proposed}.",
+    run = publication.work
+    results = comparison_frame(rows, BYPASS_FIELDS)
+    write_table(bottleneck_bypass_experiment_path(run), results)
+    write_table(
+        bottleneck_bypass_edge_experiment_path(run), pd.DataFrame(geometry, columns=GEOMETRY_FIELDS)
     )
-    write_manifest(run_path, manifest)
+    record = publish_manifest(
+        publication,
+        bundle,
+        reference.solver,
+        requested_demand_vph=reference.kpis["requested_demand_vph"],
+        requested_rows=len(reference.od),
+        reference=reference,
+        analysis={
+            **reference.back_reference,
+            "status": "completed" if rows else "empty_configuration",
+            "cases": len(rows),
+            "experiment_parameters": {
+                "max_to_test": settings.max_to_test,
+                "k_hops": k_hops,
+                "max_straight_m": max_straight_m,
+            },
+            "case_status_counts": results["comparison_status"].value_counts().to_dict(),
+        },
+    )
+    logger.info("Saved {} bypass cases to {}", len(rows), record.path)
 
-    logger.info("Done. Tested bottlenecks: {}", tested)
-    logger.info("Proposed connectors: {}", proposed)
-    logger.info("Saved results rows: {}", len(results))
-    logger.info("Saved connector edges rows: {}", len(connector_edges))
+
+def main() -> None:
+    repository = ArtifactRepository(settings.data_dir)
+    with RunPublication(
+        repository, "bottleneck_bypass", project_root=settings.project_root
+    ) as publication:
+        _run(publication)
 
 
 if __name__ == "__main__":

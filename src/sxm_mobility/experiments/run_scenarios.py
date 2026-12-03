@@ -1,193 +1,143 @@
 from __future__ import annotations
+
 import json
-from datetime import datetime
-from pathlib import Path
-import pandas as pd
+from dataclasses import asdict
+from functools import partial
+
 from loguru import logger
-from sxm_mobility.assignment.msa import msa_traffic_assignment
+
 from sxm_mobility.config import settings
-from sxm_mobility.io.osm_ingest import load_gpickle
-from sxm_mobility.scenarios.catalog import AddConnector, Closure, IncreaseCapacity
-from sxm_mobility.scenarios.runner import run_scenario
-from sxm_mobility.scenarios.evaluator import score_graph
-from sxm_mobility.demand.od_generation import load_od_parquet, save_od_parquet
-from sxm_mobility.demand.od_generation import generate_od_weighted_total
-from sxm_mobility.experiments.run_manager import (
-    base_dir,
-    create_run_dir,
-    write_manifest,
-    RunManifest,
-    list_runs,
-    od_path,
-    scenarios_path,
-    scenario_details_path,
-    baseline_kpi_path,
+from sxm_mobility.demand.contract import write_bound_od
+from sxm_mobility.experiments.artifact_schema import BOTTLENECKS, write_table
+from sxm_mobility.experiments.publication import RunPublication
+from sxm_mobility.experiments.reference import (
+    BaselineReference,
+    load_baseline_reference,
+    publish_manifest,
+    solver_from_settings,
 )
+from sxm_mobility.experiments.repository import ArtifactRepository
+from sxm_mobility.experiments.run_manager import (
+    od_path,
+    scenario_details_path,
+    scenarios_path,
+)
+from sxm_mobility.scenarios.catalog import AddConnector, Closure, IncreaseCapacity
+from sxm_mobility.scenarios.runner import PreparedCase, compare_case, comparison_frame
+
+SCENARIO_TYPES = {
+    "IncreaseCapacity": IncreaseCapacity,
+    "Closure": Closure,
+    "AddConnector": AddConnector,
+}
 
 
-def _as_json(x: object) -> str:
-    return json.dumps(x, ensure_ascii=False, sort_keys=True)
-
-
-def main() -> None:
-    graph_path = base_dir() / "graph.gpickle"
-    if not graph_path.exists():
-        raise FileNotFoundError(f"Missing base graph: {graph_path}. Run scripts/build_graph.py first.")
-    base_G = load_gpickle(graph_path)
-
-    baseline_runs = list_runs("baseline")
-    baseline_run = baseline_runs[0] if baseline_runs else None
-
-    baseline_delay = 0.0
-    baseline_tstt = 0.0
-    if baseline_run:
-        try:
-            kpi = pd.read_parquet(baseline_kpi_path(baseline_run))
-            baseline_delay = float(kpi.iloc[0].get("delay", 0.0))
-            baseline_tstt = float(kpi.iloc[0].get("tstt", 0.0))
-            logger.info("Using baseline run for deltas: {}", baseline_run.name)
-        except Exception as e:
-            logger.warning("Could not read baseline KPI (will compute baseline inside scenarios): {}", e)
-            baseline_run = None
-
-    run_path = create_run_dir("scenarios")
-    logger.info("Scenario run folder: {}", run_path)
-
-    if baseline_run and (od_path(baseline_run)).exists():
-        od = load_od_parquet(od_path(baseline_run))
-        logger.info("Loaded OD from baseline run: {}", baseline_run.name)
-    else:
-        od = generate_od_weighted_total(
-            base_G,
-            n_pairs=settings.od_n_pairs,
-            total_demand_vph=settings.od_total_demand_vph,
-            seed=settings.od_seed,
-        )
-
-        logger.info("Generated OD (fallback)")
-
-    save_od_parquet(od, od_path(run_path))
-
-    if not baseline_run:
-        logger.info("Computing baseline inside scenarios (for deltas)")
-        baseline_G = msa_traffic_assignment(
-            base_G.copy(),
-            od=od,
-            iters=settings.msa_iters,
-            alpha=settings.bpr_alpha,
-            beta=settings.bpr_beta,
-        )
-        baseline_scores = score_graph(baseline_G)
-        baseline_tstt = float(baseline_scores.get("tstt", 0.0))
-        baseline_delay = float(baseline_scores.get("delay", 0.0))
-
-    edges = list(base_G.edges(keys=True))
-    scenarios = []
-
-    for i, (u, v, k) in enumerate(edges[: settings.scenarios_cap_top_k]):
-        scenarios.append(
-            IncreaseCapacity(
-                name=f"Increase capacity {i+1}",
-                description="Increase capacity on a selected edge",
-                u=int(u), v=int(v), key=int(k),
-                pct=settings.scenarios_cap_pct,
-            )
-        )
-
-    if settings.scenarios_do_closure and edges:
-        u, v, k = edges[0]
-        scenarios.append(
-            Closure(
-                name="Closure test (first edge)",
-                description="Remove one edge to test fragility",
-                u=int(u), v=int(v), key=int(k),
-            )
-        )
-
-    if settings.scenarios_do_connector:
-        nodes = list(base_G.nodes())
-        if len(nodes) >= 2:
-            scenarios.append(
-                AddConnector(
-                    name="Add connector (prototype)",
-                    description="Add a hypothetical connector edge",
-                    u=int(nodes[0]),
-                    v=int(nodes[-1]),
-                    length_m=settings.connector_length_m,
-                    speed_kph=settings.connector_speed_kph,
-                    capacity_vph=settings.connector_capacity_vph,
-                )
-            )
-
-    results_rows = []
-    details_rows = []
-
-    for s in scenarios:
-        res = run_scenario(
-        base_graph=base_G.copy(),
-        od=od,
-        scenario=s,
-        iters=settings.msa_iters,
-        alpha=settings.bpr_alpha,
-        beta=settings.bpr_beta,
-    )
-
-        scores = res["scores"]
-        scenario_dict = res["scenario"]
-
-        tstt = float(scores.get("tstt", 0.0))
-        delay = float(scores.get("delay", 0.0))
-
-        row = {
-            "scenario_name": scenario_dict.get("name"),
-            "scenario_type": s.__class__.__name__,
-            "tstt": tstt,
-            "delay": delay,
-            "baseline_tstt": baseline_tstt,
-            "baseline_delay": baseline_delay,
-            "delta_tstt": tstt - baseline_tstt,
-            "delta_delay": delay - baseline_delay,
-            "delay_improvement": -(delay - baseline_delay),
-            "delay_improvement_pct": (100.0 * (-(delay - baseline_delay) / baseline_delay)) if baseline_delay else 0.0,
-            "od_pairs": len(od),
-            "msa_iters": settings.msa_iters,
-            "bpr_alpha": settings.bpr_alpha,
-            "bpr_beta": settings.bpr_beta,
+def scenario_definitions(
+    reference: BaselineReference, repository: ArtifactRepository
+) -> list[object]:
+    if not settings.scenarios_enabled:
+        return []
+    if settings.scenarios_json is not None:
+        definitions = json.loads(settings.scenarios_json)
+        if not isinstance(definitions, list):
+            raise ValueError("SXM_SCENARIOS_JSON must contain a JSON array")
+        return definitions
+    if settings.scenarios_cap_top_k < 0:
+        raise ValueError("SXM_SCENARIOS_CAP_TOP_K must be nonnegative")
+    bottlenecks = repository.table(reference.record, BOTTLENECKS)
+    edges = bottlenecks[["u", "v", "key"]].to_dict("records")
+    results = [
+        {
+            "type": "IncreaseCapacity",
+            "name": f"Capacity increase at ranked edge {i}",
+            "pct": settings.scenarios_cap_pct,
+            **keys,
         }
-        results_rows.append(row)
+        for i, keys in enumerate(edges[: settings.scenarios_cap_top_k], start=1)
+    ]
+    if settings.scenarios_do_closure and edges:
+        results.append({"type": "Closure", "name": "Closure at highest ranked edge", **edges[0]})
+    return list(results)
 
-        details_rows.append(
+
+def _prepare(reference: BaselineReference, definition: object, label: str) -> PreparedCase:
+    if not isinstance(definition, dict) or not isinstance(definition.get("type"), str):
+        raise ValueError("A scenario definition must be an object with a string type")
+    kind = definition["type"]
+    if kind not in SCENARIO_TYPES:
+        raise ValueError(f"Unknown scenario type: {kind}")
+    fields = {key: value for key, value in definition.items() if key != "type"}
+    fields.setdefault("name", label)
+    fields.setdefault("description", "")
+    if not isinstance(fields["name"], str) or not isinstance(fields["description"], str):
+        raise ValueError("Scenario name and description must be strings")
+    scenario = SCENARIO_TYPES[kind](**fields)
+    return scenario.apply(reference.bundle.graph), reference.od, {"type": kind, **asdict(scenario)}
+
+
+def _run(publication: RunPublication) -> None:
+    reference = load_baseline_reference(
+        None, solver_from_settings(), repository=publication.repository
+    )
+    bundle = reference.bundle
+    rows = []
+    for index, definition in enumerate(scenario_definitions(reference, publication.repository), 1):
+        label = f"Scenario {index}"
+        name = definition.get("name", label) if isinstance(definition, dict) else label
+        kind = definition.get("type", "invalid") if isinstance(definition, dict) else "invalid"
+        row = compare_case(reference, definition, partial(_prepare, reference, definition, label))
+        rows.append(
             {
-                "scenario_name": scenario_dict.get("name"),
-                "scenario_type": s.__class__.__name__,
-                "description": scenario_dict.get("description"),
-                "params_json": _as_json({k: v for k, v in scenario_dict.items() if k not in {"name", "description"}}),
+                "scenario_name": name if isinstance(name, str) else label,
+                "scenario_type": kind if isinstance(kind, str) else "invalid",
+                **row,
             }
         )
 
-    df_results = pd.DataFrame(results_rows).sort_values("delay_improvement", ascending=False)
-    df_details = pd.DataFrame(details_rows)
-
-    df_results.to_parquet(scenarios_path(run_path), index=False)
-    df_details.to_parquet(scenario_details_path(run_path), index=False)
-
-    manifest = RunManifest(
-        run_name=run_path.name,
-        experiment="scenarios",
-        created_at=datetime.now().isoformat(timespec="seconds"),
-        place_query=settings.place_query,
-        network_type=settings.network_type,
-        od_mode="from_baseline_run" if baseline_run else "generated_fallback",
-        total_demand_vph=float(sum(d for _, _, d in od)),
-        n_pairs=len(od),
-        msa_iters=settings.msa_iters,
-        bpr_alpha=settings.bpr_alpha,
-        bpr_beta=settings.bpr_beta,
-        notes=f"Compared against baseline run: {baseline_run.name if baseline_run else 'computed inside scenarios'}",
+    run = publication.work
+    results = comparison_frame(rows, ["scenario_name", "scenario_type"])
+    write_table(scenarios_path(run), results)
+    details = results[
+        ["scenario_name", "scenario_type", "scenario_definition_json", "comparison_status", "error"]
+    ].rename(columns={"scenario_definition_json": "params_json"})
+    write_table(scenario_details_path(run), details)
+    write_bound_od(od_path(run), bundle.graph, bundle.graph_id, reference.od)
+    record = publish_manifest(
+        publication,
+        bundle,
+        reference.solver,
+        requested_demand_vph=reference.kpis["requested_demand_vph"],
+        requested_rows=len(reference.od),
+        reference=reference,
+        analysis={
+            **reference.back_reference,
+            "status": "completed" if rows else "empty_configuration",
+            "cases": len(rows),
+            "experiment_parameters": {
+                "enabled": settings.scenarios_enabled,
+                "selection": (
+                    "explicit" if settings.scenarios_json is not None else "ranked_bottlenecks"
+                ),
+                **(
+                    {
+                        "capacity_top_k": settings.scenarios_cap_top_k,
+                        "capacity_fraction": settings.scenarios_cap_pct,
+                        "close_top_edge": settings.scenarios_do_closure,
+                    }
+                    if settings.scenarios_enabled and settings.scenarios_json is None
+                    else {}
+                ),
+            },
+            "case_status_counts": results["comparison_status"].value_counts().to_dict(),
+        },
     )
-    write_manifest(run_path, manifest)
+    logger.info("Saved {} matched network cases to {}", len(rows), record.path)
 
-    logger.info("Saved scenario run outputs to {}", run_path)
+
+def main() -> None:
+    repository = ArtifactRepository(settings.data_dir)
+    with RunPublication(repository, "scenarios", project_root=settings.project_root) as publication:
+        _run(publication)
 
 
 if __name__ == "__main__":

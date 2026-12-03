@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from html import escape
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -28,7 +30,7 @@ def build_network_trace(edges_df: pd.DataFrame, max_edges: int | None = None) ->
         mode="lines",
         line=dict(width=1, color="#85899f"),
         hoverinfo="skip",
-        name="Road network",        
+        name="Road network",
     )
 
 
@@ -76,10 +78,7 @@ def make_network_figure(
     if bottlenecks is not None and not bottlenecks.empty:
         b = _normalize_join_keys(bottlenecks)
 
-        merged = (
-            b.merge(edges, on=["u", "v", "key"], how="left")
-             .dropna(subset=["geometry_wkt"])
-        )
+        merged = b.merge(edges, on=["u", "v", "key"], how="left").dropna(subset=["geometry_wkt"])
 
         metric_col = "delay" if "delay" in merged.columns else None
         if metric_col:
@@ -134,7 +133,7 @@ def make_network_figure(
                 length_m = row.get("length", None)
                 imp_pct = row.get("improve_delay_pct", None)
 
-                bits = [f"<b>{name}</b>"]
+                bits = [f"<b>{escape(name)}</b>"]
                 if imp_pct is not None and pd.notna(imp_pct):
                     bits.append(f"Estimated delay reduction: {float(imp_pct):.1f}%")
                 if length_m is not None and pd.notna(length_m):
@@ -167,7 +166,9 @@ def make_network_figure(
     return fig
 
 
-def show_column_help(df: pd.DataFrame, help_map: dict[str, str], *, title: str = "ℹ️ Column definitions") -> None:
+def show_column_help(
+    df: pd.DataFrame, help_map: dict[str, str], *, title: str = "ℹ️ Column definitions"
+) -> None:
     """
     Streamlit Option A:
     Expander right above the table, listing definitions for ALL columns in df.

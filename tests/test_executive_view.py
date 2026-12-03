@@ -1,6 +1,5 @@
 import pandas as pd
-
-from scripts.apps.executive import baseline_delay_from_sweep, deduplicate_connectors
+from apps.executive import baseline_delay_from_sweep, deduplicate_connectors
 
 
 def test_baseline_delay_is_reconstructed_from_scenario_delta() -> None:

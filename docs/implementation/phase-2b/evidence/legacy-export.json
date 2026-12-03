@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "classification": "legacy_export",
+  "source": "data/processed/base/graph.gpickle",
+  "source_sha256": "792676f342714a17f70a3c2d857d851d1d3fa18e8fcbfc5c03b4286088129267",
+  "graphml_sha256": "190fe813a0bcc9f42a631db7116148f37844d054b2eb03bf508622d2a455b94d",
+  "graph_provenance": "historical only; no canonical graph or run identities inferred",
+  "crs": "epsg:4326",
+  "nodes": 1961,
+  "directed_edges": 4419,
+  "geometries_verified": 3048
+}

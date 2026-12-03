@@ -1,5 +1,7 @@
 import json
+
 import pandas as pd
+
 
 def clean_osm_value(x) -> str | None:
     """Turn messy OSMnx-exported values into a readable string (handles JSON/list-like strings)."""

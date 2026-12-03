@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /private/tmp/mobility-phase2a.rkqv9D/before
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.12.1, cov-7.0.0
+collected 9 items
+
+tests/test_bpr.py .                                                      [ 11%]
+tests/test_demand_reduction.py ..                                        [ 33%]
+tests/test_executive_view.py ..                                          [ 55%]
+tests/test_metrics.py .                                                  [ 66%]
+tests/test_pipeline_sanity.py ...                                        [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+scripts/apps/__init__.py                       0      0   100%
+scripts/apps/components.py                    90     90     0%   1-181
+scripts/apps/executive.py                     78     43    45%   317, 321, 338, 350, 363-364, 377-385, 390, 392, 395, 399-405, 411, 423-436, 446-485, 489-512
+src/sxm_mobility/__init__.py                   1      0   100%
+src/sxm_mobility/api/__init__.py               0      0   100%
+src/sxm_mobility/api/app.py                    6      6     0%   1-10
+src/sxm_mobility/assignment/__init__.py        0      0   100%
+src/sxm_mobility/assignment/bpr.py             6      1    83%   7
+src/sxm_mobility/assignment/metrics.py        21     13    38%   76-101
+src/sxm_mobility/assignment/msa.py            46      4    91%   69, 123, 130-131
+src/sxm_mobility/config.py                    48     48     0%   1-245
+src/sxm_mobility/demand/__init__.py            0      0   100%
+src/sxm_mobility/demand/od_generation.py      65     15    77%   21, 28, 64, 66, 69, 87, 103-107, 117-121
+src/sxm_mobility/helpers.py                   47     47     0%   1-82
+src/sxm_mobility/io/__init__.py                0      0   100%
+src/sxm_mobility/io/osm_ingest.py            106    106     0%   1-297
+src/sxm_mobility/network/__init__.py           0      0   100%
+src/sxm_mobility/network/attributes.py        79     36    54%   64, 69, 77, 84, 97-102, 108-123, 132-140, 144-151
+src/sxm_mobility/network/build_graph.py       17     17     0%   1-35
+src/sxm_mobility/network/simplify.py           7      7     0%   1-12
+src/sxm_mobility/scenarios/__init__.py         0      0   100%
+src/sxm_mobility/scenarios/catalog.py        233    233     0%   1-419
+src/sxm_mobility/scenarios/evaluator.py        5      5     0%   1-9
+src/sxm_mobility/scenarios/runner.py          11     11     0%   1-23
+src/sxm_mobility/viz/__init__.py               0      0   100%
+src/sxm_mobility/viz/maps.py                   6      6     0%   1-10
+------------------------------------------------------------------------
+TOTAL                                        872    688    21%
+============================== 9 passed in 3.66s ===============================

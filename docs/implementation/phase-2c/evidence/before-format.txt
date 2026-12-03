@@ -1,0 +1,9 @@
+Would reformat: scripts/apps/components.py
+Would reformat: src/sxm_mobility/config.py
+Would reformat: src/sxm_mobility/demand/contract.py
+Would reformat: src/sxm_mobility/demand/od_generation.py
+Would reformat: src/sxm_mobility/helpers.py
+Would reformat: src/sxm_mobility/network/attributes.py
+Would reformat: src/sxm_mobility/scenarios/catalog.py
+Would reformat: tests/test_demand_reduction.py
+8 files would be reformatted, 53 files already formatted

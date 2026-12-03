@@ -1,0 +1,61 @@
+2026-12-03 15:16:05.544 | INFO     | __main__:main:32 - Downloading + building graph for: Sint Maarten
+2026-12-03 15:16:05 Retrieved response from cache file '/private/tmp/mobility-audit.gLlyv4/cache/2bea6e32b2153b4b162dfca3b5ab0378f3aa32d6.json'
+2026-12-03 15:16:05 Created GeoDataFrame with 1 rows from 1 queries
+2026-12-03 15:16:05 Constructed place geometry polygon(s) to query Overpass
+2026-12-03 15:16:05 Projected GeoDataFrame to 'EPSG:32620 / WGS 84 / UTM zone 20N'
+2026-12-03 15:16:05 Projected GeoDataFrame to 'EPSG:4326 / WGS 84'
+2026-12-03 15:16:06 Projected GeoDataFrame to 'EPSG:32620 / WGS 84 / UTM zone 20N'
+2026-12-03 15:16:06 Projected GeoDataFrame to 'EPSG:4326 / WGS 84'
+2026-12-03 15:16:06 Requesting data from API in 1 request(s)
+2026-12-03 15:16:06 Retrieved response from cache file '/private/tmp/mobility-audit.gLlyv4/cache/34e1d70fe603dc3f491b6a4e9c9a71ba7559ede7.json'
+2026-12-03 15:16:06 Retrieved all data from API in 1 request(s)
+2026-12-03 15:16:06 Creating graph from 12,052 OSM nodes and 2,144 OSM ways...
+2026-12-03 15:16:06 Created graph with 12,052 nodes and 23,665 edges
+2026-12-03 15:16:07 Added length attributes to graph edges
+2026-12-03 15:16:07 Identifying all nodes that lie outside the polygon...
+2026-12-03 15:16:07 Created nodes GeoDataFrame from graph
+2026-12-03 15:16:07 Built r-tree spatial index for 12,052 geometries
+2026-12-03 15:16:07 Accelerating r-tree with 12 quadrats
+2026-12-03 15:16:07 Identified 11,964 geometries inside polygon
+2026-12-03 15:16:07 Removed 88 nodes outside polygon
+2026-12-03 15:16:07 Truncated graph by polygon
+2026-12-03 15:16:08 Got largest weakly connected component (11,917 of 11,964 total nodes)
+2026-12-03 15:16:08 Begin topologically simplifying the graph...
+2026-12-03 15:16:08 Identified 2,008 edge endpoints
+2026-12-03 15:16:10 Simplified graph: 11,917 to 2,008 nodes, 23,399 to 4,517 edges
+2026-12-03 15:16:10 Identifying all nodes that lie outside the polygon...
+2026-12-03 15:16:10 Created nodes GeoDataFrame from graph
+2026-12-03 15:16:10 Built r-tree spatial index for 2,008 geometries
+2026-12-03 15:16:10 Accelerating r-tree with 12 quadrats
+2026-12-03 15:16:10 Identified 1,965 geometries inside polygon
+2026-12-03 15:16:10 Removed 43 nodes outside polygon
+2026-12-03 15:16:10 Truncated graph by polygon
+2026-12-03 15:16:10 Counted undirected street segments incident on each node
+2026-12-03 15:16:10 graph_from_polygon returned graph with 1,965 nodes and 4,423 edges
+2026-12-03 15:16:10 graph_from_place returned graph with 1,965 nodes and 4,423 edges
+2026-12-03 15:16:10 Created edges GeoDataFrame from graph
+2026-12-03 15:16:10 Created edges GeoDataFrame from graph
+2026-12-03 15:16:10.650 | INFO     | __main__:main:37 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-warm/processed/base/graph.gpickle
+2026-12-03 15:16:11.617 | INFO     | __main__:main:41 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-warm/processed/base/graph.graphml
+2026-12-03 15:16:11 Created nodes GeoDataFrame from graph
+2026-12-03 15:16:11 Created edges GeoDataFrame from graph
+2026-12-03 15:16:11.927 | INFO     | __main__:main:46 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-warm/processed/base/nodes.parquet
+2026-12-03 15:16:11.927 | INFO     | __main__:main:47 - Saved: /private/tmp/mobility-audit.gLlyv4/cache-build-warm/processed/base/edges.parquet
+       16.83 real         9.52 user         1.13 sys
+           285601792  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               87101  page reclaims
+                  28  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   6  messages sent
+                   8  messages received
+                   0  signals received
+                2228  voluntary context switches
+               29609  involuntary context switches
+         30934574483  instructions retired
+         32754439716  cycles elapsed
+           240939008  peak memory footprint

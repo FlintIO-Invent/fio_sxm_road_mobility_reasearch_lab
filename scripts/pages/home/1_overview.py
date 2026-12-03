@@ -1,75 +1,48 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import streamlit as st
 from apps.executive import (
     apply_executive_style,
-    baseline_delay_from_sweep,
     decision_callout,
     deduplicate_connectors,
     executive_header,
-    format_analysis_date,
     make_corridor_chart,
     option_card,
     screening_notice,
-    select_reduction_case,
+)
+from apps.research import (
+    current_reference,
+    eligible_bypass,
+    eligible_demand,
+    matching_bypass,
+    matching_demand,
+    reference_caption,
 )
 
-from sxm_mobility.experiments.run_manager import (
-    base_dir,
-    baseline_bottlenecks_path,
-    baseline_kpi_path,
-    bottleneck_bypass_experiment_path,
-    list_runs,
-    read_manifest,
-    solution_experiment_path,
-)
+from sxm_mobility.experiments.artifact_schema import BASELINE_KPI, BOTTLENECKS
 from sxm_mobility.helpers import clean_osm_value
 
 st.set_page_config(page_title="SXM Mobility Strategy Brief", page_icon="◈", layout="wide")
 apply_executive_style()
 
 
-@st.cache_data
-def load_parquet(path_str: str, mtime: float) -> pd.DataFrame:
-    return pd.read_parquet(path_str)
-
-
-def read_if_present(path: Path | None) -> pd.DataFrame:
-    if path is None or not path.exists():
-        return pd.DataFrame()
-    return load_parquet(str(path), path.stat().st_mtime)
-
-
-baseline_runs = list_runs("baseline")
-if not baseline_runs:
+view = current_reference()
+if view.baseline is None:
     executive_header(
         eyebrow="Sint Maarten mobility strategy",
-        title="The executive summary is awaiting the latest data update",
-        deck="Complete the network performance assessment to populate the headline findings and priority corridors.",
+        title="The executive summary is awaiting a validated baseline",
+        deck="Publish a baseline or select an available reference in the sidebar.",
     )
-    st.info("The network performance results are not yet available.")
     st.stop()
 
-baseline_run = baseline_runs[0]
-baseline_manifest = read_manifest(baseline_run)
-baseline_kpi = read_if_present(baseline_kpi_path(baseline_run))
-baseline_bottlenecks = read_if_present(baseline_bottlenecks_path(baseline_run))
-
-if baseline_kpi.empty:
-    st.error("The latest network performance update is incomplete, so the headline measures cannot be shown.")
-    st.stop()
-
-kpi = baseline_kpi.iloc[0]
-modeled_demand = float(kpi.get("total_demand_vph", 0))
-avg_trip = float(kpi.get("avg_travel_time_min", 0))
-avg_delay = float(kpi.get("avg_delay_min", 0))
-island_delay = float(kpi.get("delay", 0))
-
-edges_path = base_dir() / "edges.parquet"
-edges = read_if_present(edges_path)
+kpi = view.table(BASELINE_KPI).iloc[0]
+baseline_bottlenecks = view.table(BOTTLENECKS)
+edges = view.edges()
+modeled_demand = float(kpi["served_demand_vph"])
+avg_trip = kpi["avg_travel_time_min"]
+avg_delay = kpi["avg_delay_min"]
+island_delay = float(kpi["delay"])
 corridors = pd.DataFrame()
 if not baseline_bottlenecks.empty and not edges.empty:
     join_keys = ["u", "v", "key"]
@@ -93,29 +66,30 @@ if not baseline_bottlenecks.empty and not edges.empty:
         .sort_values("delay", ascending=False)
     )
     denominator = island_delay if island_delay > 0 else float(corridors["delay"].sum())
-    corridors["Share of island delay"] = corridors["delay"] / denominator * 100
+    corridors["Share of island delay"] = (
+        corridors["delay"] / denominator * 100 if denominator else 0.0
+    )
 
-top_three_share = float(corridors.head(3)["Share of island delay"].sum()) if not corridors.empty else 0
+top_three_share = (
+    float(corridors.head(3)["Share of island delay"].sum()) if not corridors.empty else 0
+)
 top_corridor_names = corridors.head(3)["Corridor"].tolist()
 
-demand_runs = list_runs("demand_reduction")
-demand_run = demand_runs[0] if demand_runs else None
-demand_manifest = read_manifest(demand_run) if demand_run else {}
-demand_results = read_if_present(solution_experiment_path(demand_run) if demand_run else None)
+demand_run, demand_results = matching_demand(view)
 demand_improvement = None
 demand_case_delay = None
-if not demand_results.empty:
-    demand_baseline = baseline_delay_from_sweep(demand_results)
-    demand_case = select_reduction_case(demand_results, 20)
-    demand_case_delay = float(demand_case["avg_delay_min"])
-    demand_improvement = (demand_baseline - demand_case_delay) / demand_baseline * 100
+demand_level = None
+if demand_run is not None:
+    available = eligible_demand(demand_results)
+    if not available.empty and pd.notna(avg_delay) and avg_delay > 0:
+        chosen = available.loc[(available["reduction_pct"] - 20).abs().idxmin()]
+        demand_level = float(chosen["reduction_pct"])
+        demand_case_delay = float(chosen["avg_delay_min"])
+        demand_improvement = (avg_delay - demand_case_delay) / avg_delay * 100
 
-connector_runs = list_runs("bottleneck_bypass")
-connector_run = connector_runs[0] if connector_runs else None
-connector_manifest = read_manifest(connector_run) if connector_run else {}
-connector_results = read_if_present(
-    bottleneck_bypass_experiment_path(connector_run) if connector_run else None
-)
+connector_run, connector_results = matching_bypass(view)
+if connector_run is not None:
+    connector_results = eligible_bypass(connector_results)
 unique_connectors = deduplicate_connectors(connector_results)
 best_connector = unique_connectors.iloc[0] if not unique_connectors.empty else None
 connector_improvement = (
@@ -138,19 +112,28 @@ executive_header(
     eyebrow="Sint Maarten mobility strategy · Executive summary",
     title="How Sint Maarten moves, where pressure builds, and where action can have the greatest impact",
     deck=(
-        f"The assessment represents {modeled_demand:,.0f} vehicle trips during the peak hour. "
-        f"An average journey is estimated at {avg_trip:.1f} minutes, including {avg_delay:.1f} minutes "
-        "of congestion-related delay. Most of that pressure is concentrated along a small number of corridors."
+        f"The selected synthetic baseline served {modeled_demand:,.0f} trips per modeled hour."
+        + (
+            f" Average travel time was {avg_trip:.1f} minutes, including {avg_delay:.1f} minutes of delay."
+            if pd.notna(avg_trip) and pd.notna(avg_delay)
+            else " No average is available without served demand."
+        )
     ),
 )
+reference_caption(view)
+
 screening_notice(
     "Decision-use note — These analyses are designed to guide planning decisions by identifying the areas and strategies that warrant further investigation. They are not intended to represent a final investment ranking."
 )
 
 metric_columns = st.columns(4)
 metric_columns[0].metric("Chosen trip estimate", f"{modeled_demand:,.0f}")
-metric_columns[1].metric("Chosen journey estimate", f"{avg_trip:.1f} min")
-metric_columns[2].metric("Chosen delay estimate", f"{avg_delay:.1f} min")
+metric_columns[1].metric(
+    "Chosen journey estimate", f"{avg_trip:.1f} min" if pd.notna(avg_trip) else "—"
+)
+metric_columns[2].metric(
+    "Chosen delay estimate", f"{avg_delay:.1f} min" if pd.notna(avg_delay) else "—"
+)
 metric_columns[3].metric(
     "Top-3 estimate",
     f"{top_three_share:.0f}%" if top_three_share else "—",
@@ -164,7 +147,7 @@ else:
 decision_callout(
     title="Confirm the priority corridors and develop a balanced response.",
     body=(
-        f"Focus data collection and junction reviews on A.J.C. Brouwersweg, G. A. Arnell Boulevard, and the Indigo Bay Roundabout. Treat the 10%–20% demand scenarios as planning bounds, and advance the strongest network concepts for further land, safety, cost, and constructability assessment."
+        f"Focus data collection and junction reviews on {corridor_phrase}. Review matched strategy results alongside their assumptions."
     ),
 )
 
@@ -174,16 +157,16 @@ with left:
     if demand_improvement is not None and demand_case_delay is not None:
         option_card(
             label="Operational strategy · Peak-hour demand",
-            title=f"20% planning scenario → estimated average delay reduced by {demand_improvement:.0f}%",
+            title=f"{demand_level:g}% fewer trips · {demand_improvement:+.0f}% estimated delay reduction",
             body=(
-                f"Under the 20% demand-reduction scenario, average delay falls to approximately {demand_case_delay:.1f} minutes per vehicle. This provides a useful planning benchmark for understanding how demand-management measures could improve network performance."
+                f"The matched case estimates {demand_case_delay:.1f} minutes of delay per served vehicle."
             ),
         )
     else:
         option_card(
             label="Operational strategy · Peak-hour demand",
             title="Comparison results pending",
-            body="Complete the demand assessment to compare practical peak-hour planning cases.",
+            body="No comparable demand result is available for the selected baseline.",
         )
     st.page_link(
         "pages/experiments/1_run_demand_reduction.py",
@@ -195,9 +178,9 @@ with right:
     if connector_improvement is not None:
         option_card(
             label="Infrastructure strategy · Network improvement",
-            title=f"Strongest concept → estimated {connector_improvement:.0f}% performance improvement",
+            title=f"Leading concept · {connector_improvement:+.0f}% estimated delay reduction",
             body=(
-                f"The strongest tested infrastructure concept improves network performance by approximately 17%, with the most promising opportunity identified near {connector_area}. The concept should now be assessed for feasibility, safety, land requirements, cost, and constructability."
+                f"The leading matched concept is near {connector_area}. "
                 "It warrants professional feasibility review before any route or alignment is considered."
             ),
             accent="violet",
@@ -206,7 +189,7 @@ with right:
         option_card(
             label="Infrastructure strategy · Network improvement",
             title="Concept comparison pending",
-            body="Complete the network improvement assessment to compare distinct relief concepts.",
+            body="No comparable network improvement result is available for the selected baseline.",
             accent="violet",
         )
     st.page_link(

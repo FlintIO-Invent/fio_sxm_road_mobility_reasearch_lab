@@ -1,0 +1,124 @@
+E402 Module level import not at top of file
+ --> scripts/run_baseline.py:9:1
+  |
+7 | """
+8 |
+9 | from sxm_mobility.experiments.run_baseline import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/run_baseline.py:9:1
+  |
+7 | """
+8 |
+9 | from sxm_mobility.experiments.run_baseline import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: Organize imports
+
+E402 Module level import not at top of file
+ --> scripts/run_bottleneck_bypass.py:9:1
+  |
+7 | """
+8 |
+9 | from sxm_mobility.experiments.run_bottleneck_bypass import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/run_bottleneck_bypass.py:9:1
+  |
+7 | """
+8 |
+9 | from sxm_mobility.experiments.run_bottleneck_bypass import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: Organize imports
+
+E402 Module level import not at top of file
+ --> scripts/run_demand_reduction.py:5:1
+  |
+3 | """Convenience entry-point for the scenario experiment suite."""
+4 |
+5 | from sxm_mobility.experiments.run_demand_reduction import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/run_demand_reduction.py:5:1
+  |
+3 | """Convenience entry-point for the scenario experiment suite."""
+4 |
+5 | from sxm_mobility.experiments.run_demand_reduction import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: Organize imports
+
+E402 Module level import not at top of file
+ --> scripts/run_scenarios.py:5:1
+  |
+3 | """Convenience entry-point for the scenario experiment suite."""
+4 |
+5 | from sxm_mobility.experiments.run_scenarios import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/run_scenarios.py:5:1
+  |
+3 | """Convenience entry-point for the scenario experiment suite."""
+4 |
+5 | from sxm_mobility.experiments.run_scenarios import main
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: Organize imports
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/sxm_mobility/helpers.py:1:1
+  |
+1 | / import json
+2 | | import pandas as pd
+  | |___________________^
+3 |
+4 |   def clean_osm_value(x) -> str | None:
+  |
+help: Organize imports
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> src/sxm_mobility/scenarios/catalog.py:154:19
+    |
+152 |     """Sum of best edge travel times along a node-path."""
+153 |     tt = 0.0
+154 |     for uu, vv in zip(path_nodes[:-1], path_nodes[1:]):
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |         tt += _best_edge_attr(G, uu, vv, "time", 1.0)
+156 |     return tt
+    |
+help: Add explicit value for parameter `strict=`
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_demand_reduction.py:1:1
+  |
+1 | from sxm_mobility.demand.od_generation import scale_od
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 |
+3 | def test_scale_od_scales_total():
+  |
+help: Organize imports
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_pipeline_sanity.py:1:1
+  |
+1 | / import networkx as nx
+2 | |
+3 | | from sxm_mobility.network.attributes import add_freeflow_time_and_capacity
+4 | | from sxm_mobility.demand.od_generation import generate_od_weighted_total
+5 | | from sxm_mobility.assignment.msa import msa_traffic_assignment
+6 | | from sxm_mobility.assignment.metrics import total_delay, total_system_travel_time
+  | |_________________________________________________________________________________^
+  |
+help: Organize imports
+
+Found 12 errors.
+[*] 7 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

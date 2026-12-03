@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import streamlit as st
 from apps.components import make_network_figure
@@ -12,29 +10,13 @@ from apps.executive import (
     format_analysis_date,
     screening_notice,
 )
+from apps.research import current_reference, reference_caption
 
-from sxm_mobility.experiments.run_manager import (
-    base_dir,
-    baseline_bottlenecks_path,
-    baseline_kpi_path,
-    list_runs,
-    read_manifest,
-)
+from sxm_mobility.experiments.artifact_schema import BASELINE_KPI, BOTTLENECKS
 from sxm_mobility.helpers import clean_osm_value
 
 st.set_page_config(page_title="Network Performance | SXM Mobility", page_icon="◈", layout="wide")
 apply_executive_style()
-
-
-@st.cache_data
-def read_parquet_cached(path_str: str, mtime: float) -> pd.DataFrame:
-    return pd.read_parquet(path_str)
-
-
-def load_parquet(path: Path) -> pd.DataFrame:
-    if not path.exists():
-        return pd.DataFrame()
-    return read_parquet_cached(str(path), path.stat().st_mtime)
 
 
 def pressure_label(value: float) -> str:
@@ -47,23 +29,24 @@ def pressure_label(value: float) -> str:
     return "Moderate"
 
 
-baseline_runs = list_runs("baseline")
-if not baseline_runs:
+view = current_reference()
+if view.baseline is None:
     executive_header(
         eyebrow="Current performance",
-        title="The network performance update is not yet available",
-        deck="Complete the latest assessment to populate the corridor and journey findings.",
+        title="The network performance update needs a validated baseline",
+        deck="Select a published reference to see corridor and journey findings.",
     )
     st.stop()
 
-baseline_run = baseline_runs[0]
-manifest = read_manifest(baseline_run)
-kpi = load_parquet(baseline_kpi_path(baseline_run))
-bottlenecks = load_parquet(baseline_bottlenecks_path(baseline_run))
-edges = load_parquet(base_dir() / "edges.parquet")
+baseline_run = view.baseline
+manifest = baseline_run.manifest.model_dump(mode="json")
+kpi = view.table(BASELINE_KPI)
+bottlenecks = view.table(BOTTLENECKS)
+edges = view.edges()
 
-if kpi.empty or bottlenecks.empty or edges.empty:
-    st.error("The latest network performance update is incomplete.")
+if bottlenecks.empty:
+    reference_caption(view)
+    st.info("This validated baseline has no ranked bottlenecks.")
     st.stop()
 
 for column in ["u", "v", "key"]:
@@ -72,9 +55,9 @@ for column in ["u", "v", "key"]:
 
 snapshot = kpi.iloc[0]
 island_delay = float(snapshot.get("delay", 0))
-avg_trip = float(snapshot.get("avg_travel_time_min", 0))
-avg_delay = float(snapshot.get("avg_delay_min", 0))
-modeled_demand = float(snapshot.get("total_demand_vph", 0))
+avg_trip = snapshot["avg_travel_time_min"]
+avg_delay = snapshot["avg_delay_min"]
+modeled_demand = float(snapshot["served_demand_vph"])
 
 segments = bottlenecks.merge(edges, on=["u", "v", "key"], how="left", suffixes=("", "_road"))
 segments["Corridor"] = segments.get("name", pd.Series(index=segments.index, dtype=object)).map(
@@ -95,7 +78,7 @@ corridors = (
     .sort_values("modeled_delay", ascending=False)
 )
 denominator = island_delay if island_delay > 0 else float(corridors["modeled_delay"].sum())
-corridors["share"] = corridors["modeled_delay"] / denominator * 100
+corridors["share"] = corridors["modeled_delay"] / denominator * 100 if denominator else 0.0
 corridors["pressure"] = corridors["peak_pressure"].map(pressure_label)
 
 top_corridor = str(corridors.iloc[0]["Corridor"])
@@ -110,12 +93,17 @@ executive_header(
         f"Together, the three leading corridors represent approximately {top_three_share:.0f}%, highlighting where targeted investigation could have the greatest value."
     ),
 )
+reference_caption(view)
 screening_notice()
 
 metric_columns = st.columns(4)
 metric_columns[0].metric("Chosen trip estimate", f"{modeled_demand:,.0f}")
-metric_columns[1].metric("Chosen journey estimate", f"{avg_trip:.1f} min")
-metric_columns[2].metric("Chosen delay estimate", f"{avg_delay:.1f} min")
+metric_columns[1].metric(
+    "Chosen journey estimate", f"{avg_trip:.1f} min" if pd.notna(avg_trip) else "—"
+)
+metric_columns[2].metric(
+    "Chosen delay estimate", f"{avg_delay:.1f} min" if pd.notna(avg_delay) else "—"
+)
 metric_columns[3].metric("Top-3 estimate", f"{top_three_share:.0f}%")
 
 decision_callout(
@@ -150,7 +138,7 @@ st.plotly_chart(figure, width="stretch")
 with st.expander("Supporting analysis and data notes"):
     st.markdown(
         f"""
-        - **Data version:** `{baseline_run.name}`
+        - **Data version:** `{baseline_run.run_id}`
         - **Analysis date:** {format_analysis_date(manifest.get("created_at"))}
         - **Study area:** {manifest.get("place_query", "Sint Maarten")}
         - **Peak-hour trips represented:** {modeled_demand:,.0f}

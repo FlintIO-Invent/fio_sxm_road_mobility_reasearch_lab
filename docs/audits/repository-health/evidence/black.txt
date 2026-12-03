@@ -1,0 +1,23 @@
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/build_graph.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/apps/components.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/pages/experiments/1_run_demand_reduction.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/pages/experiments/2_run_bottleneck_bypass.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/streamlit_app.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/assignment/bpr.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/pages/home/2_design.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/assignment/metrics.py
+would reformat /private/tmp/mobility-audit.gLlyv4/scripts/pages/home/1_overview.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/assignment/msa.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_baseline.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/demand/od_generation.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/config.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_manager.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_demand_reduction.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/helpers.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_scenarios.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/experiments/run_bottleneck_bypass.py
+would reformat /private/tmp/mobility-audit.gLlyv4/tests/test_demand_reduction.py
+would reformat /private/tmp/mobility-audit.gLlyv4/src/sxm_mobility/network/attributes.py
+
+Oh no! 💥 💔 💥
+20 files would be reformatted, 27 files would be left unchanged.

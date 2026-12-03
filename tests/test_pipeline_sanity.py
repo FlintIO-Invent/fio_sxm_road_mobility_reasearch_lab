@@ -1,9 +1,9 @@
 import networkx as nx
 
-from sxm_mobility.network.attributes import add_freeflow_time_and_capacity
-from sxm_mobility.demand.od_generation import generate_od_weighted_total
-from sxm_mobility.assignment.msa import msa_traffic_assignment
 from sxm_mobility.assignment.metrics import total_delay, total_system_travel_time
+from sxm_mobility.assignment.msa import msa_traffic_assignment
+from sxm_mobility.demand.od_generation import generate_od_weighted_total
+from sxm_mobility.network.attributes import add_freeflow_time_and_capacity
 
 
 def _toy_graph() -> nx.MultiDiGraph:

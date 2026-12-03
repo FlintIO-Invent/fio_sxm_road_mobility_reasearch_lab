@@ -26,7 +26,7 @@ SXM Mobility Graph Lab is a Python project that turns Sint Maarten’s road netw
 - **geo** → osmnx, geopandas, shapely, pyproj *(OSM network + spatial)*
 - **viz** → plotly, folium *(maps/plots)*
 - **dashboard** → streamlit *(UI)*
-- **api** → fastapi, uvicorn *(scenario API)*
+- **api** → fastapi, uvicorn *(health endpoint)*
 - **jobs** → celery, redis *(async runs later)*
 - **db** → sqlalchemy, psycopg *(Postgres/PostGIS later)*
 - **dev** → ruff, black, pytest, pre-commit, mypy *(tooling)*
@@ -59,32 +59,46 @@ SXM Mobility Graph Lab is a Python project that turns Sint Maarten’s road netw
 
 ## Quick start (uv)
 
+Phase 2A uses the July 2026 checked-in OSM cache to build a canonical graph with a reproducible synthetic reference baseline. Use a fresh data root to keep it separate from the historical dashboard artifacts.
+
 ```bash
-# 1) Create venv + install core + dev tools
-uv sync --extra dev --extra geo --extra viz --extra dashboard --extra api
-uv sync --extra geo --extra io --extra viz --extra dashboard --extra api --extra jobs --extra db --extra dev
-
-# 4) Run Graph Baselines for various experimentrs
-uv run python scripts/build_graph.py
-uv run python scripts/run_baseline.py
-uv run python scripts/run_demand_reduction.py
-uv run python scripts/run_bottleneck_bypass.py
-
-# run vizualizer
-uv run streamlit run scripts/streamlit_app.py
-
-# 4) Run Experiments
-
-
-# 4) (Optional) Run API
-uv run uvicorn sxm_mobility.api.app:app --reload
+uv sync --locked --extra dev --extra geo --extra dashboard --extra api
+export SXM_DATA_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mobility-2a.XXXXXX")"
+uv run --no-sync python scripts/build_graph.py
+uv run --no-sync python scripts/run_baseline.py
+uv run --no-sync python scripts/run_scenarios.py
+SXM_DEMAND_REDUCTIONS='[0.2]' uv run --no-sync python scripts/run_demand_reduction.py
+SXM_MAX_TO_TEST=1 uv run --no-sync python scripts/run_bottleneck_bypass.py
+uv run --no-sync python -m pytest
 ```
+
+Set `SXM_BASELINE_RUN` to a specific baseline folder name for comparisons. Build and baseline defaults use the existing Sint Maarten driving boundary and synthetic demand of 25,000 vehicles per hour across 250 rows (seed 42). Keep the same solver settings when invoking a scenario. Review the [graph and configuration contract](docs/implementation/phase-2a/01-canonical-graph-contract.md) and the [scenario result contract](docs/implementation/phase-2a/04-kpi-and-comparison-contract.md).
+
+Open the existing Streamlit brief with `uv run --no-sync streamlit run scripts/streamlit_app.py --server.address 127.0.0.1` and the same `SXM_DATA_DIR`. Select a validated baseline in the sidebar to view related results across all five pages. Historic and Phase 2A outputs are preserved as legacy research. The dashboard labels them in the default repository data root and requires a sealed Phase 2B baseline for interactive results.
+
+Use the [Phase 2B artifact reader and CLI guide](docs/implementation/phase-2b/04-shared-artifact-reader.md) for validated discovery, and the [legacy guide](docs/implementation/phase-2b/05-legacy-compatibility-and-migration.md) for the explicit trusted GraphML export.
+
+### Development and verification
+
+The supported verification environment uses CPython 3.12 and the checked-in uv lock. The [environment guide](docs/implementation/phase-2c/04-environment-and-dependencies.md) covers the core, geo, dashboard, API, developer and notebook profiles.
+
+```bash
+uv sync --locked --python 3.12.16 --extra dev --extra dashboard --extra api
+uv pip check --python .venv/bin/python
+uv run --no-sync ruff check src scripts tests
+uv run --no-sync ruff format --check src scripts tests
+uv run --no-sync mypy
+uv run --no-sync pytest -m 'not extended' --cov=sxm_mobility --cov=scripts/apps
+uv run --no-sync python scripts/ci_smoke.py
+```
+
+Use [runtime configuration](docs/implementation/phase-2c/03-configuration-management.md) for the `SXM_*` settings and the [security assessment](docs/implementation/phase-2c/05-security-and-advisory-triage.md) for current exposure and deployment restrictions. For local use, bind both the dashboard and API to `127.0.0.1` and use a trusted research data root. The full test suite adds an offline replay of the pinned July OSM fixture. See the [implementation summary](docs/implementation/phase-2c/12-implementation-summary.md) for the verification record.
 
 
 Install extras via:
 
 ```bash
-uv sync --extra geo --extra viz --extra dev
+uv sync --locked --extra geo --extra viz --extra dev
 ```
 
 ## Repo layout
@@ -205,7 +219,7 @@ uv run python scripts/run_scenarios.py
 ### Step 4 — Visualize results in Streamlit (maps + charts)
 **Run**
 ```bash
-uv run streamlit run scripts/streamlit_app.py
+uv run --no-sync streamlit run scripts/streamlit_app.py --server.address 127.0.0.1
 ```
 
 **What happens**
@@ -686,4 +700,6 @@ If you tell me whether you’re using **Folium** or **Plotly**, I’ll give you 
 
 ## License
 
-MIT (adjust as needed).
+The Python package metadata declares MIT. Standalone repository code licensing and ownership are pending confirmation.
+
+Road network data © OpenStreetMap contributors is available under the Open Database License. Preserve attribution when sharing maps or derived data, and review the database license before distribution. [OpenStreetMap copyright and licensing](https://www.openstreetmap.org/copyright)

@@ -1,0 +1,41 @@
+read gpickle 0.358s
+read GraphML 2.264s
+read edge parquet 0.238s
+requested/served OD 250 248 25000.0 24891.498818321386
+MSA 1 5.129s
+1 gap 0.7603657368797433 TSTT 31209.189700255865 delay 27333.352907328965 ratio max 5.959414599865255
+node balance max abs vph 1.9753088054130785e-12
+MSA 5 24.245s
+5 gap 0.12910207758810147 TSTT 8890.310876930276 delay 4608.401152482973 ratio max 4.411622982038676
+node balance max abs vph 1.3642420526593924e-12
+MSA 30 76.920s
+30 gap 0.008889073809058505 TSTT 8257.974765611561 delay 4141.751853602844 ratio max 4.406218691342088
+node balance max abs vph 2.7284841053187847e-12
+MSA 100 134.058s
+100 gap 0.002451565457975155 TSTT 8218.95289145756 delay 4139.4129576812975 ratio max 4.405462090644566
+node balance max abs vph 3.232969447708456e-12
+write gpickle 0.099s
+write GraphML 1.010s
+write edge parquet 0.062s
+network figure 0.547s
+figure.to_json 0.119s
+figure json bytes 626024 network coordinate slots 31644
+peak RSS host rusage units 165552128
+      266.90 real       166.25 user         2.79 sys
+           165552128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               89547  page reclaims
+                   3  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 714  voluntary context switches
+              281249  involuntary context switches
+        677526800519  instructions retired
+        521482608290  cycles elapsed
+           139370496  peak memory footprint

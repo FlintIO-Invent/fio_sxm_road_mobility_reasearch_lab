@@ -1,0 +1,118 @@
++zsh:16> uv lock --check
+Resolved 138 packages in 35ms
++zsh:17> uv sync --locked --python 3.12.16 --extra dev --extra dashboard --extra api
+Resolved 138 packages in 8ms
+Checked 116 packages in 35ms
++zsh:18> uv pip check --python <phase-2c>/env-ci/bin/python
+Using Python 3.12.16 environment at: <phase-2c>/env-ci
+Checked 116 packages in 6ms
+All installed packages are compatible
++zsh:19> uv run --no-sync ruff check src scripts tests
+All checks passed!
++zsh:20> uv run --no-sync ruff format --check src scripts tests
+64 files already formatted
++zsh:21> uv run --no-sync mypy
+Success: no issues found in 54 source files
++zsh:22> uv run --no-sync mypy src scripts tests
+Success: no issues found in 64 source files
++zsh:23> <phase-2c>/tools/actionlint .github/workflows/ci.yml
++zsh:24> uv run --no-sync pytest -m 'not extended' '--basetemp=<phase-2c>/pytest-fast' '--cov=sxm_mobility' '--cov=scripts/apps' '--cov-report=term-missing' -o 'addopts='
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.12.1, cov-7.0.0
+collected 94 items / 1 deselected / 93 selected
+
+tests/test_artifact_repository.py ......................                 [ 23%]
+tests/test_assignment_contract.py ...........................            [ 52%]
+tests/test_bpr.py .                                                      [ 53%]
+tests/test_demand_reduction.py ..                                        [ 55%]
+tests/test_executive_view.py ..                                          [ 58%]
+tests/test_graph_bundle.py ............                                  [ 70%]
+tests/test_matched_experiments.py ......                                 [ 77%]
+tests/test_metrics.py .                                                  [ 78%]
+tests/test_pipeline_sanity.py ...                                        [ 81%]
+tests/test_settings.py .................                                 [100%]
+
+=============================== warnings summary ===============================
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+  <repo>/scripts/apps/components.py:27: DeprecationWarning:
+  
+  *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
+
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+  <phase-2c>/env-ci/lib/python3.12/site-packages/_plotly_utils/basevalidators.py:2669: DeprecationWarning:
+  
+  *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
+
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+  <repo>/scripts/apps/components.py:99: DeprecationWarning:
+  
+  *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
+
+tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
+  <repo>/scripts/apps/components.py:145: DeprecationWarning:
+  
+  *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                                    Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------------------
+scripts/apps/__init__.py                                    0      0   100%
+scripts/apps/components.py                                 91     11    88%   47, 93, 114, 119, 125, 176-182
+scripts/apps/executive.py                                  78     17    78%   382, 385, 388-389, 394, 396, 399, 403-409, 437-440
+scripts/apps/research.py                                  106     20    81%   31, 34-36, 40, 43-45, 49, 52-54, 70, 79, 106-107, 113, 119, 141-142
+src/sxm_mobility/__init__.py                                1      0   100%
+src/sxm_mobility/api/__init__.py                            0      0   100%
+src/sxm_mobility/api/app.py                                 6      6     0%   1-10
+src/sxm_mobility/assignment/__init__.py                     0      0   100%
+src/sxm_mobility/assignment/bpr.py                         24      3    88%   24-25, 29
+src/sxm_mobility/assignment/metrics.py                     39      1    97%   69
+src/sxm_mobility/assignment/msa.py                        153      4    97%   64, 70, 73, 152
+src/sxm_mobility/config.py                                 53      0   100%
+src/sxm_mobility/demand/__init__.py                         0      0   100%
+src/sxm_mobility/demand/contract.py                       115      7    94%   72-75, 97-98, 147, 183, 189
+src/sxm_mobility/demand/od_generation.py                   73     19    74%   29, 36, 67, 69, 77, 86, 94, 105-111, 126-130, 140-144
+src/sxm_mobility/experiments/artifact_schema.py           133      7    95%   124, 127, 130, 252, 261, 264, 269
+src/sxm_mobility/experiments/artifact_validation.py       142      1    99%   89
+src/sxm_mobility/experiments/publication.py               133     15    89%   46, 71-72, 109, 158-159, 165-167, 172, 207, 212-214, 226-228
+src/sxm_mobility/experiments/reference.py                  56      3    95%   39, 113, 128
+src/sxm_mobility/experiments/repository.py                264     20    92%   104, 111, 151-152, 203, 244, 288, 349, 352, 355, 359, 366, 381, 384, 419-420, 428, 432, 439-440
+src/sxm_mobility/experiments/run_baseline.py               39      2    95%   32, 101
+src/sxm_mobility/experiments/run_bottleneck_bypass.py     100     12    88%   36, 46, 50, 58, 60, 67, 70, 178, 213-226, 317
+src/sxm_mobility/experiments/run_demand_reduction.py       50      2    96%   34, 126
+src/sxm_mobility/experiments/run_manager.py                36      2    94%   25, 33
+src/sxm_mobility/experiments/run_scenarios.py              68      7    90%   39, 43, 46, 65, 68, 73, 144
+src/sxm_mobility/helpers.py                                47     33    30%   9, 17-21, 27, 39-84
+src/sxm_mobility/io/__init__.py                             0      0   100%
+src/sxm_mobility/io/local_files.py                         21      0   100%
+src/sxm_mobility/io/osm_ingest.py                         106     62    42%   23-32, 47, 61-65, 125, 168, 187-199, 226-297
+src/sxm_mobility/network/__init__.py                        0      0   100%
+src/sxm_mobility/network/attributes.py                    106     35    67%   49-50, 58, 61-62, 121-126, 132-153, 162-170, 174-181
+src/sxm_mobility/network/build_graph.py                    41     41     0%   1-111
+src/sxm_mobility/network/bundle.py                        184     17    91%   68, 77, 80, 93, 96, 111, 113, 122, 132, 206, 213, 217, 230, 254, 256, 259, 267
+src/sxm_mobility/network/legacy.py                         55      5    91%   30, 33, 38, 41, 52
+src/sxm_mobility/network/simplify.py                        7      7     0%   1-12
+src/sxm_mobility/scenarios/__init__.py                      0      0   100%
+src/sxm_mobility/scenarios/catalog.py                     245    167    32%   51, 53, 94, 96, 115-132, 144-156, 161-164, 169-173, 184-201, 223-294, 322-402, 420
+src/sxm_mobility/scenarios/evaluator.py                     5      5     0%   1-9
+src/sxm_mobility/scenarios/runner.py                       83      5    94%   153, 157, 161, 243-246
+src/sxm_mobility/viz/__init__.py                            0      0   100%
+src/sxm_mobility/viz/maps.py                                6      6     0%   1-10
+-------------------------------------------------------------------------------------
+TOTAL                                                    2666    542    80%
+=========== 93 passed, 1 deselected, 8 warnings in 175.98s (0:02:55) ===========
++zsh:25> uv run --no-sync python scripts/ci_smoke.py
+2026-12-03 19:27:32.705 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261203T232732329491Z_c79aa9687bbc444383c7504d83312344 graph f83487deb29ed7447174369e46548cdb8e4916e2facf47fd62ae197abb4144c9 status converged gap 0
+2026-12-03 19:27:35.558 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 1 matched network cases to <temp>/sxm-ci-m_rgrsp9/processed/runs/scenarios__20261203T232735069234Z_d00f302ff28f4445a801fd96da1d004b
+2026-12-03 19:28:13.056 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Passed CLI, publication, API and dashboard smoke checks.

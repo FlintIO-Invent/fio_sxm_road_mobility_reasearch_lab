@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any
 
-import math
 import networkx as nx
 import pandas as pd
+
+from sxm_mobility.assignment.bpr import finite_value
 
 
 # ----------------------------
@@ -45,10 +47,16 @@ class IncreaseCapacity(Scenario):
     pct: float = 0.25
 
     def apply(self, G: nx.MultiDiGraph) -> nx.MultiDiGraph:
+        if not all(type(value) is int for value in (self.u, self.v, self.key)):
+            raise ValueError("Scenario edge identity must use integer node IDs and key")
+        if not G.has_edge(self.u, self.v, self.key):
+            raise ValueError(f"Capacity scenario edge does not exist: {(self.u, self.v, self.key)}")
+        percent = finite_value(self.pct, "capacity increase fraction")
         H = G.copy()
-        if H.has_edge(self.u, self.v, self.key):
-            cap = float(H[self.u][self.v][self.key].get("capacity", 0.0))
-            H[self.u][self.v][self.key]["capacity"] = cap * (1.0 + self.pct)
+        edge = H[self.u][self.v][self.key]
+        edge["capacity"] = finite_value(
+            edge["capacity"] * (1.0 + percent), "new capacity", positive=True
+        )
         return H
 
 
@@ -62,17 +70,15 @@ class AddConnector(Scenario):
 
     def apply(self, G: nx.MultiDiGraph) -> nx.MultiDiGraph:
         H = G.copy()
-        speed_mps = max(1.0, self.speed_kph * 1000.0 / 3600.0)
-        t0 = float(self.length_m) / speed_mps
-        H.add_edge(
+        _add_connector_edges(
+            H,
             self.u,
             self.v,
-            length=float(self.length_m),
-            t0=float(t0),
-            time=float(t0),
-            capacity=float(self.capacity_vph),
-            flow=0.0,
-            scenario_edge=True,
+            self.length_m,
+            self.speed_kph,
+            self.capacity_vph,
+            name=self.name,
+            two_way=False,
         )
         return H
 
@@ -84,9 +90,12 @@ class Closure(Scenario):
     key: int
 
     def apply(self, G: nx.MultiDiGraph) -> nx.MultiDiGraph:
+        if not all(type(value) is int for value in (self.u, self.v, self.key)):
+            raise ValueError("Scenario edge identity must use integer node IDs and key")
+        if not G.has_edge(self.u, self.v, self.key):
+            raise ValueError(f"Closure scenario edge does not exist: {(self.u, self.v, self.key)}")
         H = G.copy()
-        if H.has_edge(self.u, self.v, self.key):
-            H.remove_edge(self.u, self.v, self.key)
+        H[self.u][self.v][self.key]["closed"] = True
         return H
 
 
@@ -150,7 +159,7 @@ def _best_edge_attr(G: nx.MultiDiGraph, u: Any, v: Any, attr: str, default: floa
 def _subpath_time_seconds(G: nx.MultiDiGraph, path_nodes: list[Any]) -> float:
     """Sum of best edge travel times along a node-path."""
     tt = 0.0
-    for uu, vv in zip(path_nodes[:-1], path_nodes[1:]):
+    for uu, vv in zip(path_nodes[:-1], path_nodes[1:], strict=False):
         tt += _best_edge_attr(G, uu, vv, "time", 1.0)
     return tt
 
@@ -396,24 +405,48 @@ def shortest_path_relief_connectors(
 # ----------------------------
 # Apply connector to graph
 # ----------------------------
-def apply_connector(G: nx.MultiDiGraph, spec: ConnectorSpec, *, two_way: bool = True) -> None:
-    """Add proposed connector edge(s) with required attributes for assignment."""
-    speed_mps = max(1.0, float(spec.speed_kph) * 1000.0 / 3600.0)
-    t0 = float(spec.length_m) / speed_mps
-    capacity = 900.0 * float(spec.lanes)
-
+def _add_connector_edges(
+    graph: nx.MultiDiGraph,
+    a: int,
+    b: int,
+    length: float,
+    speed: float,
+    capacity: float,
+    *,
+    name: str,
+    two_way: bool,
+) -> None:
+    if type(a) is not int or type(b) is not int or a == b or a not in graph or b not in graph:
+        raise ValueError("Connector endpoints must be distinct existing integer node IDs")
+    length = finite_value(length, "connector length", positive=True)
+    speed = finite_value(speed, "connector speed", positive=True)
+    capacity = finite_value(capacity, "connector capacity", positive=True)
+    t0 = finite_value(length * 3.6 / speed, "connector free-flow time", positive=True)
     attrs = {
-        "length": float(spec.length_m),
-        "lanes": float(spec.lanes),
-        "maxspeed": float(spec.speed_kph),
-        "capacity": float(capacity),
-        "t0": float(t0),
-        "time": float(t0),
-        "flow": 0.0,
-        "name": spec.name,
+        "length": length,
+        "speed_kph": speed,
+        "capacity": capacity,
+        "t0": t0,
+        "name": name,
         "highway": "proposed_connector",
+        "oneway": not two_way,
+        "scenario_edge": True,
     }
+    graph.add_edge(a, b, **attrs)
+    if two_way:
+        graph.add_edge(b, a, **attrs)
 
-    G.add_edge(int(spec.a), int(spec.b), **attrs)
-    if two_way and not spec.oneway:
-        G.add_edge(int(spec.b), int(spec.a), **attrs)
+
+def apply_connector(G: nx.MultiDiGraph, spec: ConnectorSpec, *, two_way: bool = True) -> None:
+    """Add one or two directed links with validated BPR inputs."""
+    lanes = finite_value(spec.lanes, "connector lanes", positive=True)
+    _add_connector_edges(
+        G,
+        spec.a,
+        spec.b,
+        spec.length_m,
+        spec.speed_kph,
+        900.0 * lanes,
+        name=spec.name,
+        two_way=two_way and not spec.oneway,
+    )

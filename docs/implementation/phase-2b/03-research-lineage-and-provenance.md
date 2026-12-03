@@ -1,0 +1,11 @@
+# Research lineage and provenance
+
+DATA-03 and ARCH-01 previously relied on experiment names and the active data root. A new baseline captures and solves against its own validated graph snapshot. The manifest records the graph fingerprint and graph manifest SHA-256, the pinned OSM metadata and source checksums, CRS and effective graph construction settings. Restoring or replacing the workspace base bundle does not change which graph a published reference uses.
+
+The baseline manifest records its graph-bound synthetic OD ID, generation seed, target rate and row count, requested/served/unserved demand, effective solver parameters, convergence status, cost diagnostics and KPIs. Comparisons also bind to the exact parent baseline manifest digest. They inherit the parent's graph and OD and record declared case edits, the affected graph or demand fingerprints, and the outcome and demand counts for each case. The reader checks equality of shared inputs and rederives scaled case OD fingerprints from the baseline and the declared factors.
+
+A baseline with a different OD seed can share the graph identity and still have a distinct OD ID and run ID. Comparison discovery requires the exact parent run ID, then independently checks the parent manifest digest and relationships. Filenames, timestamps and matching row counts are insufficient evidence. A failed or non-comparable case remains in the sealed batch with demand accounting and its diagnostic.
+
+When executing from a Git checkout, the publisher captures HEAD and dirty status at stage start. It also captures Python/platform, installed model package versions and lockfile hash when present. Missing Git or lockfile provenance is explicit null. This identifies the checkout and runtime observed at start. It does not capture a reconstructible diff for dirty code or provide authenticated artifact signatures.
+
+Creation and completion timestamps, UUID, runtime and publication metadata are outside the canonical graph and OD hashes. They do not change identities shared by repeated equivalent data inputs. [Reference writer](../../../src/sxm_mobility/experiments/reference.py) · [Code provenance](../../../src/sxm_mobility/experiments/publication.py) · [Readback](evidence/publication-readback.json)

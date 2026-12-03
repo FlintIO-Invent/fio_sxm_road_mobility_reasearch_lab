@@ -56,6 +56,10 @@ EXECUTIVE_CSS = """
         color: #f3f6ff;
     }
 
+    [data-testid="stSidebar"] [data-baseweb="select"] * {
+        color: #0b0f19 !important;
+    }
+
     [data-testid="stSidebarNav"] span,
     [data-testid="stSidebarNav"] a {
         font-size: 0.94rem;

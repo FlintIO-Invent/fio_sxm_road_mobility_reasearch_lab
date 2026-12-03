@@ -1,0 +1,11 @@
+would reformat <phase-2b-copy>/scripts/apps/components.py
+would reformat <phase-2b-copy>/src/sxm_mobility/config.py
+would reformat <phase-2b-copy>/src/sxm_mobility/demand/od_generation.py
+would reformat <phase-2b-copy>/src/sxm_mobility/demand/contract.py
+would reformat <phase-2b-copy>/src/sxm_mobility/helpers.py
+would reformat <phase-2b-copy>/src/sxm_mobility/network/attributes.py
+would reformat <phase-2b-copy>/tests/test_demand_reduction.py
+would reformat <phase-2b-copy>/src/sxm_mobility/scenarios/catalog.py
+
+Oh no! 💥 💔 💥
+8 files would be reformatted, 53 files would be left unchanged.

@@ -1,0 +1,11 @@
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/config.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/scripts/apps/components.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/demand/contract.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/demand/od_generation.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/tests/test_demand_reduction.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/helpers.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/network/attributes.py
+would reformat /Users/FIO/Documents/fio-sxm-library/fio_sxm_road_mobility_reasearch_lab/src/sxm_mobility/scenarios/catalog.py
+
+Oh no! 💥 💔 💥
+8 files would be reformatted, 53 files would be left unchanged.

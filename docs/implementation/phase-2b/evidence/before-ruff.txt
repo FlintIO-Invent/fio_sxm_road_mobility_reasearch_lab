@@ -1,0 +1,7 @@
+8	I001	[*] unsorted-imports
+4	E402	[ ] module-import-not-at-top-of-file
+1	B905	[ ] zip-without-explicit-strict
+1	F401	[*] unused-import
+1	F541	[*] f-string-missing-placeholders
+Found 15 errors.
+[*] 10 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

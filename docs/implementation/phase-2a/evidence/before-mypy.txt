@@ -1,0 +1,39 @@
+src/sxm_mobility/assignment/metrics.py:5: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/assignment/metrics.py:5: note: Hint: "python3 -m pip install types-networkx"
+src/sxm_mobility/assignment/metrics.py:5: note: (or run "mypy --install-types" to install all missing stub packages)
+src/sxm_mobility/assignment/metrics.py:5: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+src/sxm_mobility/assignment/msa.py:7: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/demand/od_generation.py:5: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/demand/od_generation.py:6: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/demand/od_generation.py:6: note: Hint: "python3 -m pip install pandas-stubs"
+src/sxm_mobility/experiments/run_baseline.py:4: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/experiments/run_bottleneck_bypass.py:4: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/experiments/run_demand_reduction.py:4: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/experiments/run_scenarios.py:5: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/io/osm_ingest.py:8: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/io/osm_ingest.py:9: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/network/attributes.py:4: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/network/attributes.py:5: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/network/build_graph.py:2: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/network/simplify.py:3: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/scenarios/catalog.py:7: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/scenarios/catalog.py:8: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/scenarios/evaluator.py:3: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/scenarios/runner.py:6: error: Library stubs not installed for "networkx"  [import-untyped]
+src/sxm_mobility/viz/maps.py:5: error: Library stubs not installed for "pandas"  [import-untyped]
+src/sxm_mobility/helpers.py:2: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/apps/components.py:3: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/apps/components.py:4: error: Skipping analyzing "plotly.graph_objects": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+scripts/apps/components.py:4: error: Skipping analyzing "plotly": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+scripts/apps/components.py:6: error: Library stubs not installed for "shapely"  [import-untyped]
+scripts/apps/components.py:6: note: Hint: "python3 -m pip install types-shapely"
+scripts/apps/executive.py:6: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/apps/executive.py:7: error: Skipping analyzing "plotly.graph_objects": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+scripts/apps/executive.py:7: error: Skipping analyzing "plotly": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+scripts/pages/baseline/1_island_traffic_stress_test.py:5: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/pages/experiments/1_run_demand_reduction.py:3: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/pages/experiments/2_run_bottleneck_bypass.py:5: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/pages/home/1_overview.py:5: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/pages/home/2_design.py:3: error: Library stubs not installed for "pandas"  [import-untyped]
+scripts/apps/executive.py: error: Source file found twice under different module names: "apps.executive" and "scripts.apps.executive"
+Found 33 errors in 23 files (errors prevented further checking)

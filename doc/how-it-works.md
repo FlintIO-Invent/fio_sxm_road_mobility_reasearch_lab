@@ -1,5 +1,7 @@
 # How SXM Mobility Graph Lab Works
 
+> The pipeline below documents the audited, historical workflow. See [Phase 2A](../docs/implementation/phase-2a/07-implementation-summary.md) for the analytical contracts and [Phase 2B](../docs/implementation/phase-2b/09-implementation-summary.md) for the current publication and dashboard workflow.
+
 All paths in this document are relative to `mobility_graph_lab/`.
 
 ## Purpose
@@ -36,8 +38,8 @@ uv run python scripts/run_baseline.py
 uv run python scripts/run_scenarios.py
 uv run python scripts/run_demand_reduction.py
 uv run python scripts/run_bottleneck_bypass.py
-uv run streamlit run scripts/streamlit_app.py
-uv run uvicorn sxm_mobility.api.app:app --reload
+uv run --no-sync streamlit run scripts/streamlit_app.py --server.address 127.0.0.1
+uv run --no-sync uvicorn sxm_mobility.api.app:app --host 127.0.0.1 --reload
 uv run --extra dev pytest
 ```
 
@@ -568,7 +570,7 @@ data/processed/runs/bottleneck_bypass__.../
 Command:
 
 ```bash
-uv run streamlit run scripts/streamlit_app.py
+uv run --no-sync streamlit run scripts/streamlit_app.py --server.address 127.0.0.1
 ```
 
 The Streamlit app is a multipage app defined in `scripts/streamlit_app.py`.
@@ -618,7 +620,7 @@ Map rendering:
 Command:
 
 ```bash
-uv run uvicorn sxm_mobility.api.app:app --reload
+uv run --no-sync uvicorn sxm_mobility.api.app:app --host 127.0.0.1 --reload
 ```
 
 The API is currently only a scaffold:
@@ -654,3 +656,9 @@ uv run --extra dev pytest
 - `all_or_nothing_assignment` skips missing OD endpoints but does not catch all no-path routing failures.
 - Some configured settings are declared but not currently used by runners.
 - The API and future jobs/database dependencies are scaffolds, not implemented platform features.
+
+## Engineering and reproducibility checks
+
+Experiment settings come from the process environment. The [runtime settings inventory](../docs/implementation/phase-2c/03-configuration-management.md) maps each supported field to its consumer and records which values enter sealed manifests. Baselines and matched experiments should run in a fresh data root.
+
+The [CI guide](../docs/implementation/phase-2c/07-continuous-integration.md) describes the deterministic fixture, the complete offline regression suite, and local verification commands. The [retention policy](../docs/implementation/phase-2c/10-repository-hygiene-and-standards.md) covers historical data, new research outputs and private diagnostics.

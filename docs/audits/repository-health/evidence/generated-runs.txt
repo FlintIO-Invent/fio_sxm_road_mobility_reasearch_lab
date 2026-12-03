@@ -1,0 +1,42 @@
+fresh {'run_name': 'baseline__20261203_1506', 'experiment': 'baseline', 'created_at': '2026-12-03T15:08:28', 'place_query': 'Sint Maarten', 'network_type': 'drive', 'od_mode': 'weighted_total', 'total_demand_vph': 25000.0, 'n_pairs': 250, 'msa_iters': 30, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'notes': 'Baseline run using saved OD and artifacts for reproducibility.'}
+baseline_bottlenecks (50, 7)
+od (250, 3)
+results_baseline (1, 13)
+ place_query network_type  total_demand_vph  msa_iters  bpr_alpha  bpr_beta  od_pairs  nodes  edges        tstt       delay  avg_travel_time_min  avg_delay_min
+Sint Maarten        drive           25000.0         30       0.15       4.0       250   1961   4419 8247.462264 3880.028939            19.793909       9.312069
+scenario-data {'run_name': 'baseline__20261203_1507', 'experiment': 'baseline', 'created_at': '2026-12-03T15:08:14', 'place_query': 'Sint Maarten', 'network_type': 'drive', 'od_mode': 'weighted_total', 'total_demand_vph': 25000.0, 'n_pairs': 250, 'msa_iters': 5, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'notes': 'Baseline run using saved OD and artifacts for reproducibility.'}
+baseline_bottlenecks (50, 7)
+od (250, 3)
+results_baseline (1, 13)
+ place_query network_type  total_demand_vph  msa_iters  bpr_alpha  bpr_beta  od_pairs  nodes  edges        tstt       delay  avg_travel_time_min  avg_delay_min
+Sint Maarten        drive           25000.0          5       0.15       4.0       250   1961   4419 8937.766717 4362.123849             21.45064      10.469097
+scenario-data {'run_name': 'scenarios__20261203_1508', 'experiment': 'scenarios', 'created_at': '2026-12-03T15:10:00', 'place_query': 'Sint Maarten', 'network_type': 'drive', 'od_mode': 'from_baseline_run', 'total_demand_vph': 25000.0, 'n_pairs': 250, 'msa_iters': 5, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'notes': 'Compared against baseline run: baseline__20261203_1507'}
+od (250, 3)
+results_scenarios (7, 14)
+            scenario_name    scenario_type        tstt       delay  baseline_tstt  baseline_delay    delta_tstt   delta_delay  delay_improvement  delay_improvement_pct  od_pairs  msa_iters  bpr_alpha  bpr_beta
+      Increase capacity 1 IncreaseCapacity 8937.563547 4361.920679    8937.766717     4362.123849 -2.031696e-01 -2.031696e-01       2.031696e-01           4.657585e-03       250          5       0.15       4.0
+      Increase capacity 3 IncreaseCapacity 8937.677194 4362.034326    8937.766717     4362.123849 -8.952232e-02 -8.952232e-02       8.952232e-02           2.052265e-03       250          5       0.15       4.0
+      Increase capacity 4 IncreaseCapacity 8937.693111 4362.050243    8937.766717     4362.123849 -7.360580e-02 -7.360580e-02       7.360580e-02           1.687385e-03       250          5       0.15       4.0
+      Increase capacity 2 IncreaseCapacity 8937.766717 4362.123849    8937.766717     4362.123849 -5.711627e-10 -5.702532e-10       5.702532e-10           1.307283e-11       250          5       0.15       4.0
+      Increase capacity 5 IncreaseCapacity 8937.766717 4362.123849    8937.766717     4362.123849  0.000000e+00  0.000000e+00      -0.000000e+00          -0.000000e+00       250          5       0.15       4.0
+Add connector (prototype)     AddConnector 8910.311931 4379.637378    8937.766717     4362.123849 -2.745479e+01  1.751353e+01      -1.751353e+01          -4.014909e-01       250          5       0.15       4.0
+Closure test (first edge)          Closure 9050.830321 4439.216878    8937.766717     4362.123849  1.130636e+02  7.709303e+01      -7.709303e+01          -1.767328e+00       250          5       0.15       4.0
+scenario_details (7, 4)
+demand-data {'run_name': 'demand_reduction__20261203_1507', 'experiment': 'demand_reduction', 'created_at': '2026-12-03T15:10:01', 'place_query': 'Sint Maarten', 'network_type': 'drive', 'od_mode': 'from_baseline_run', 'total_demand_vph': 12500.0, 'n_pairs': 250, 'msa_iters': 5, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'notes': 'Compared against baseline run: baseline__20260718_0143'}
+results_solution_experiment_path (8, 9)
+ reduction_pct  factor  total_demand_vph  tstt_veh_hours  delay_veh_hours  avg_travel_time_min  avg_delay_min  delta_delay_veh_hours  delta_avg_delay_min
+             5    0.95           23750.0     7632.133382      3594.459427            19.281179       9.080740           -1013.941726            -1.979423
+            10    0.90           22500.0     6508.855309      2724.399509            17.356947       7.265065           -1884.001644            -3.795097
+            15    0.85           21250.0     5624.643632      2081.222920            15.881347       5.876394           -2527.178232            -5.183769
+            20    0.80           20000.0     4883.676151      1580.112307            14.651028       4.740337           -3028.288845            -6.319826
+            25    0.75           18750.0     4274.838986      1194.544276            13.679485       3.822542           -3413.856876            -7.237621
+            30    0.70           17500.0     3683.389229       849.007378            12.628763       2.910882           -3759.393774            -8.149280
+            40    0.60           15000.0     2834.311259       436.332094            11.337245       1.745328           -4172.069058            -9.314834
+            50    0.50           12500.0     2201.485312       223.864630            10.567129       1.074550           -4384.536522            -9.985613
+bypass-data {'run_name': 'bottleneck_bypass__20261203_1507', 'experiment': 'bottleneck_bypass', 'created_at': '2026-12-03T15:09:23', 'place_query': 'Sint Maarten', 'network_type': 'drive', 'od_mode': 'from_baseline_run', 'total_demand_vph': 25000.0, 'n_pairs': 250, 'msa_iters': 5, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'notes': 'One connector per bottleneck row. Tested=3, Proposed=3.'}
+bottleneck_bypass_edge_experiment_path (3, 20)
+bottleneck_bypass_experiment_path (3, 19)
+                                          scenario_id   status     baseline_edge_name  baseline_bottleneck_u  baseline_bottleneck_v  connector_a  connector_b                     connector_name  connector_length_m  connector_speed_kph  connector_lanes  baseline_tstt_veh_hours  baseline_delay_veh_hours  scenario_tstt_veh_hours  scenario_delay_veh_hours  delta_tstt_veh_hours  delta_delay_veh_hours  improve_delay_veh_hours  improve_delay_pct
+ bb_0001_u1033359915_v271812481_a303291328_b271823368 Improves     A.J.C. Brouwersweg             1033359915              271812481    303291328    271823368     Bypass near A.J.C. Brouwersweg          137.042671                 40.0              1.0              8890.310877               4608.401152              8829.835547               4551.782101            -60.475330             -56.619051                56.619051           1.228605
+ bb_0002_u271823298_v271823349_a271812481_b1760729802 Improves     A.J.C. Brouwersweg              271823298              271823349    271812481   1760729802     Bypass near A.J.C. Brouwersweg           29.329381                 40.0              1.0              8890.310877               4608.401152              8619.189246               4335.833960           -271.121631            -272.567192               272.567192           5.914572
+bb_0003_u271986480_v5292575723_a303291325_b3833307959 Improves G. A. Arnell Boulevard              271986480             5292575723    303291325   3833307959 Bypass near G. A. Arnell Boulevard          109.819834                 40.0              1.0              8890.310877               4608.401152              8839.905852               4561.091193            -50.405025             -47.309959                47.309959           1.026602

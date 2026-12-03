@@ -1,0 +1,211 @@
+{
+  "baseline": {
+    "run": "baseline__20261203_221911_779814",
+    "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+    "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+    "canonical_nodes": 1961,
+    "directed_edges": 4419,
+    "bundle_artifacts": {
+      "graph.gpickle": "134f7f9b57a6287a0cf9bad3e6b4e8959e5adb519b9735b4cfffe60da08a6159",
+      "graph.graphml": "ffeace34d850866c5af1e644584efabb41b55879106c3416e33fb98c55cdc1f1",
+      "nodes.parquet": "ab550b3068e5bb3822a88c9818da3ab8feb3bf50a695181a1c72401c9133f0f0",
+      "edges.parquet": "842dfb570f319b4e0fa326f4c7472f890242a0ebf5deaf0f5ba7d29dc8beeb55"
+    },
+    "demand": {
+      "requested_rows": 250,
+      "served_rows": 250,
+      "unserved_rows": 0,
+      "zero_demand_rows": 0,
+      "same_node_rows": 0,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "unserved": []
+    },
+    "solver": {
+      "iterations": 29,
+      "status": "converged",
+      "converged": true,
+      "relative_gap": 0.009484165483528977,
+      "system_cost_veh_seconds_per_hour": 30403548.255885333,
+      "shortest_path_cost_veh_seconds_per_hour": 30115195.972940058,
+      "max_node_residual_vph": 2.5437429940211587e-12,
+      "balance_tolerance_vph": 2.5e-06
+    },
+    "kpis": {
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "tstt": 8445.43007107926,
+      "delay": 3977.222848839288,
+      "avg_travel_time_min": 20.269032170590226,
+      "avg_delay_min": 9.545334837214291,
+      "average_population": "served_demand"
+    },
+    "unserved_and_link_checks": "verified"
+  },
+  "repeat_baseline": "baseline__20261203_222533_338702",
+  "identical_graph_artifacts": true,
+  "incompatible_graph_and_solver_rejected": true,
+  "scenario_results": [
+    {
+      "experiment": "scenarios",
+      "status": "empty_configuration"
+    },
+    {
+      "experiment": "scenarios",
+      "status": "failed",
+      "error": "capacity increase fraction must be finite and nonnegative, got -1"
+    },
+    {
+      "experiment": "scenarios",
+      "status": "comparable",
+      "scenario_name": "First ranked capacity link",
+      "reduction_pct": null,
+      "solver_status": "converged",
+      "iterations": 29,
+      "relative_gap": 0.009832747518219071,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 8146.0300109683985,
+      "delay": 3677.822788728427,
+      "avg_travel_time_min": 19.550472026324154,
+      "avg_delay_min": 8.826774692948225,
+      "delta_tstt": -299.400060110861,
+      "delta_delay": -299.400060110861,
+      "warnings": []
+    },
+    {
+      "experiment": "scenarios",
+      "status": "non_comparable_unserved",
+      "scenario_name": "Only incoming link to a requested destination",
+      "reduction_pct": null,
+      "solver_status": "converged",
+      "iterations": 30,
+      "relative_gap": 0.0095301838719699,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 24803.516370763813,
+      "unserved_demand_vph": 196.48362923618822,
+      "unserved_rows": 1,
+      "tstt": 8286.178450090638,
+      "delay": 3862.693469895598,
+      "avg_travel_time_min": 20.044363854451664,
+      "avg_delay_min": 9.34390127308384,
+      "delta_tstt": null,
+      "delta_delay": null,
+      "warnings": [
+        "Scenario lost mobility. Lower congestion is not an unqualified improvement.",
+        "Served demand differs. System totals reflect a different trip population."
+      ]
+    },
+    {
+      "experiment": "scenarios",
+      "status": "comparable",
+      "scenario_name": "Synthetic directed connector",
+      "reduction_pct": null,
+      "solver_status": "converged",
+      "iterations": 28,
+      "relative_gap": 0.009814710494797487,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 8452.665660583985,
+      "delay": 3983.6633638369,
+      "avg_travel_time_min": 20.286397585401566,
+      "avg_delay_min": 9.56079207320856,
+      "delta_tstt": 7.2355895047257945,
+      "delta_delay": 6.440514997611899,
+      "warnings": []
+    },
+    {
+      "experiment": "demand_reduction",
+      "status": "comparable_with_demand_change",
+      "scenario_name": null,
+      "reduction_pct": 20.0,
+      "solver_status": "converged",
+      "iterations": 18,
+      "relative_gap": 0.00953313106435513,
+      "requested_demand_vph": 20000.0,
+      "served_demand_vph": 20000.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 5004.598504144269,
+      "delay": 1504.7143278528858,
+      "avg_travel_time_min": 15.013795512432806,
+      "avg_delay_min": 4.514142983558657,
+      "delta_tstt": -3440.8315669349904,
+      "delta_delay": -2472.508520986402,
+      "warnings": [
+        "Served demand differs. System totals reflect a different trip population."
+      ]
+    },
+    {
+      "experiment": "demand_reduction",
+      "status": "comparable_with_demand_change",
+      "scenario_name": null,
+      "reduction_pct": 27.0,
+      "solver_status": "converged",
+      "iterations": 12,
+      "relative_gap": 0.009276347893017397,
+      "requested_demand_vph": 18250.0,
+      "served_demand_vph": 18250.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 4202.23375277034,
+      "delay": 1032.2502919484652,
+      "avg_travel_time_min": 13.815563022806598,
+      "avg_delay_min": 3.393699589967557,
+      "delta_tstt": -4243.196318308919,
+      "delta_delay": -2944.9725568908225,
+      "warnings": [
+        "Served demand differs. System totals reflect a different trip population."
+      ]
+    },
+    {
+      "experiment": "demand_reduction",
+      "status": "non_comparable_no_served_demand",
+      "scenario_name": null,
+      "reduction_pct": 100.0,
+      "solver_status": "no_served_demand",
+      "iterations": 0,
+      "relative_gap": 0.0,
+      "requested_demand_vph": 0.0,
+      "served_demand_vph": 0.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 0.0,
+      "delay": 0.0,
+      "avg_travel_time_min": null,
+      "avg_delay_min": null,
+      "delta_tstt": null,
+      "delta_delay": null,
+      "warnings": [
+        "Convergence not established for both runs (converged, no_served_demand).",
+        "Served demand differs. System totals reflect a different trip population."
+      ]
+    },
+    {
+      "experiment": "bottleneck_bypass",
+      "status": "comparable",
+      "scenario_name": null,
+      "reduction_pct": null,
+      "solver_status": "converged",
+      "iterations": 30,
+      "relative_gap": 0.0099541578902488,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "unserved_rows": 0,
+      "tstt": 8377.779389368638,
+      "delay": 3910.9388009123954,
+      "avg_travel_time_min": 20.10667053448473,
+      "avg_delay_min": 9.386253122189748,
+      "delta_tstt": -67.65068171062194,
+      "delta_delay": -66.28404792689253,
+      "warnings": []
+    }
+  ]
+}

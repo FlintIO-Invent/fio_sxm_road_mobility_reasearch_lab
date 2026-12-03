@@ -1,12 +1,13 @@
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.2
+  - repo: local
     hooks:
       - id: ruff
-        args: [--fix]
+        name: Ruff lint (locked environment)
+        entry: uv run --no-sync ruff check
+        language: system
+        types: [python]
       - id: ruff-format
-
-  - repo: https://github.com/psf/black
-    rev: 24.8.0
-    hooks:
-      - id: black
+        name: Ruff format check (locked environment)
+        entry: uv run --no-sync ruff format --check
+        language: system
+        types: [python]

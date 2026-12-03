@@ -1,0 +1,46 @@
+graph {'created_date': '2026-07-18 03:48:04', 'created_with': 'OSMnx 2.0.7', 'crs': 'epsg:4326', 'simplified': True} MultiDiGraph 1961 4419 WCC/SCC 1 1
+graph bounds {'x': -63.1369193, 'y': 18.0065908} {'x': -63.0141218, 'y': 18.0599733}
+parquet (1965, 7) (4423, 21) key nulls {'u': 0, 'v': 0, 'key': 0} metadata [b'ARROW:schema', b'pandas']
+ids match False False duplicate rows 0
+oneway flags {False: 4118, True: 305} parallel node pairs 77
+highway {'residential': 3241, 'tertiary': 491, 'primary': 410, 'secondary': 174, 'unclassified': 91, 'living_street': 10, 'secondary_link': 3, '["residential", "living_street"]': 2, 'tertiary_link': 1}
+null attributes {'maxspeed': 0, 'lanes': 0, 'highway': 0, 'name': 0, 'length': 0, 'speed_kph': 0, 'travel_time': 0, 'capacity': 0, 't0': 0, 'geometry_wkt': 0}
+nonpositive or nonfinite {'length': 0, 'speed_kph': 0, 'travel_time': 0, 'capacity': 0, 't0': 0}
+value ranges {'length': {'min': 1.6027365397677302, 'median': 76.55930542330394, 'max': 1653.1393103152966}, 'speed_kph': {'min': 15.0, 'median': 30.414937759336098, 'max': 50.0}, 'capacity': {'min': 600.0, 'median': 600.0, 'max': 4200.0}, 't0': {'min': 0.1783408658796093, 'median': 8.740777541948274, 'max': 183.9493196205385}}
+max t0 vs length / speed delta (sec) 2.842170943040401e-14
+valid geometry 4423 types Counter({'LineString': 4423})
+epsg4326 WKT bounds [-63.136919, 18.006591, -63.014122, 18.059973]
+raw speed/lane list counts {'maxspeed': 7, 'lanes': 13, 'highway': 2}
+GraphML MultiDiGraph 1965 4423 str edge key set matches True
+baseline__20260210_1955 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+baseline__20260210_2122 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+baseline__20260212_0138 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+baseline__20260212_2354 OD 250 total 25000.0 distinct 250 missing 2 missing vph 108.501
+baseline__20260215_0153 OD 250 total 25000.0 distinct 250 missing 2 missing vph 108.501
+baseline__20260718_0143 OD 250 total 25000.0 distinct 250 missing 2 missing vph 108.501
+bottleneck_bypass__20260214_2151 rows 1 IDs joined True
+bottleneck_bypass__20260214_2212 rows 8 IDs joined True
+bottleneck_bypass__20260214_2339 rows 8 IDs joined True
+bottleneck_bypass__20260214_2351 rows 8 IDs joined True
+bottleneck_bypass__20260215_0158 rows 12 IDs joined True
+bottleneck_bypass__20260215_0214 rows 12 IDs joined True
+bottleneck_bypass__20260215_0217 rows 12 IDs joined True
+bottleneck_bypass__20260215_0256 rows 0 IDs joined True
+bottleneck_bypass__20260215_0434 rows 0 IDs joined True
+bottleneck_bypass__20260215_0444 rows 50 IDs joined True
+scenarios__20260210_1956 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+scenarios__20260210_2123 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+scenarios__20260212_0138 OD 250 total 8000.0 distinct 250 missing 2 missing vph 34.72
+scenarios__20260212_2358 OD 250 total 25000.0 distinct 250 missing 2 missing vph 108.501
+table schema variants Counter({'bottleneck_bypass': 7, 'baseline': 3, 'demand_reduction': 1, 'scenarios': 1})
+baseline__20260718_0143 baseline_bottlenecks.parquet sha256 prefix 7f06dde042cf7fec
+baseline__20260718_0143 od.parquet sha256 prefix f12afd36e78b7d42
+baseline__20260718_0143 results_baseline.parquet sha256 prefix de556aeaf383c44f
+baseline__20260215_0153 baseline_bottlenecks.parquet sha256 prefix 7f06dde042cf7fec
+baseline__20260215_0153 od.parquet sha256 prefix f12afd36e78b7d42
+baseline__20260215_0153 results_baseline.parquet sha256 prefix 0c4dbd355079aa35
+bottleneck_bypass__20260215_0444 bottleneck_bypass_edge_experiment_path.parquet sha256 prefix 8c4a1ed9a5752c77
+bottleneck_bypass__20260215_0444 bottleneck_bypass_experiment_path.parquet sha256 prefix 51116d9ce9ef05c6
+current and old baseline KPIs {'baseline__20260718_0143': {'place_query': 'Sint Maarten', 'network_type': 'drive', 'total_demand_vph': 25000.0, 'msa_iters': 30, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'od_pairs': 250, 'nodes': 1965, 'edges': 4423, 'tstt': 7589.972210864339, 'delay': 3864.6715808951835, 'avg_travel_time_min': 18.21593330607441, 'avg_delay_min': 9.27521179414844}, 'baseline__20260215_0153': {'place_query': 'Sint Maarten', 'network_type': 'drive', 'total_demand_vph': 25000.0, 'msa_iters': 30, 'bpr_alpha': 0.15, 'bpr_beta': 4.0, 'od_pairs': 250, 'nodes': 1965, 'edges': 4423, 'tstt': 7590.223386862373, 'delay': 3864.940616027736, 'tstt_vh_per_h': 7590.223386862373, 'delay_vh_per_h': 3864.940616027736, 'avg_travel_time_min': 18.216536128469695, 'avg_delay_min': 9.275857478466566}}
+baseline__20260718_0143 bottlenecks present on current base 50 of 50
+baseline__20260215_0153 bottlenecks present on current base 50 of 50
