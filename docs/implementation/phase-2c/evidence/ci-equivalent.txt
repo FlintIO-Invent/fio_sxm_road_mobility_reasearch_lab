@@ -40,7 +40,7 @@ tests/test_settings.py .................                                 [100%]
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
   <repo>/scripts/apps/components.py:27: DeprecationWarning:
-  
+
   *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
 
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
@@ -48,17 +48,17 @@ tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
   <phase-2c>/env-ci/lib/python3.12/site-packages/_plotly_utils/basevalidators.py:2669: DeprecationWarning:
-  
+
   *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
 
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
   <repo>/scripts/apps/components.py:99: DeprecationWarning:
-  
+
   *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
 
 tests/test_artifact_repository.py::test_dashboard_matches_reference_across_pages
   <repo>/scripts/apps/components.py:145: DeprecationWarning:
-  
+
   *scattermapbox* is deprecated! Use *scattermap* instead. Learn more at: https://plotly.com/python/mapbox-to-maplibre/
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

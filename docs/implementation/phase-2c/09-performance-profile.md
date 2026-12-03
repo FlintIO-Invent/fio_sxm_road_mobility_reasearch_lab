@@ -10,7 +10,31 @@ Use independent CLI processes for three uninstrumented representative baseline r
 
 The profiling script measures cached OSM pipeline and attribute normalization, graph serialization/validation/fingerprinting, OD generation/validation, case mutations and assignment, candidate search, artifact discovery and loads, and dataframe/figure preparation. It times most short operations three times in one process. A second graph build and full baseline use cProfile to quantify call counts and inclusive durations. Cumulative profiles contain nested times. Process peak RSS is a high-water mark, so it is not attributed to an individual call. A first-run AppTest and three repeated selection runs cover application script execution without browser or CARTO requests.
 
-<!-- measurements -->
+| Measurement | Phase 2B | Phase 2C |
+|---|---:|---:|
+| Baseline CLI wall time, 3 independent processes | 27.78, 20.42, 19.80 s | 24.07, 23.33, 22.79 s |
+| Median user CPU time | 19.20 s | 22.18 s |
+| Peak RSS range, baseline CLI | 200.2–201.0 MB | 205.4–206.3 MB |
+| First in-process cached graph build / bundle write | 6.20 / 3.86 s | 6.68 / 4.19 s |
+| Bundle load and validation, median of 3 | 0.97 s | 1.04 s |
+| OD generation / validation, median of 3 | 37.8 / 1.2 ms | 36.6 / 1.3 ms |
+| Graph copy, median of 3 | 23.6 ms | 24.2 ms |
+| Capacity / closure mutation, medians of 3 | 24.8 / 24.0 ms | 35.1 / 26.5 ms |
+| Five-iteration solves, one run each (capacity / closure / demand / bypass) | 2.96 / 2.12 / 3.08 / 3.23 s | 3.35 / 2.17 / 2.83 / 2.95 s |
+| Bypass candidate search, median of 3 | 0.37 s | 0.37 s |
+| Discovery for two baselines and three experiments, median of 3 | 8.02 s | 8.08 s |
+| Related experiment lookup, median of 3 | 1.15 s | 0.93 s |
+| Graph edge load / result table load, medians of 3 | 1.06 s / 3.4 ms | 1.04 s / 4.0 ms |
+| Corridor frame join / map figure preparation, medians of 3 | 3.8 ms / 0.38 s | 3.3 ms / 0.38 s |
+| Dashboard cold script / switch to 25k baseline | 6.77 / 5.15 s | 6.47 / 5.13 s |
+| Dashboard warm rerun, median of 3 | 5.15 s | 5.17 s |
+| Instrumented baseline wall / CPU | 48.93 / 45.41 s | 42.45 / 41.33 s |
+
+The median uninstrumented baseline was 2.91 s higher (14.3%) in these samples. The observed ranges overlap and the batches ran sequentially on one host. The measurements do not establish the cause of the difference. Repeated AppTest reruns stayed near five seconds and retained the selection. Server health and script execution were verified, but these timings exclude browser rendering and basemap delivery.
+
+In the instrumented Phase 2C baseline, 7,500 weighted path searches consumed 36.20 s inclusive and all-or-nothing loading took 37.56 s inclusive. Routing cost updates took 0.53 s and BPR link-time evaluation took 0.075 s for 128,151 calls. Demand reachability took 0.022 s, all 29 relative-gap evaluations took under 0.001 s, and flow-balance verification took 0.010 s. Snapshot capture took 1.54 s. Publication took 1.69 s, including 1.67 s in staged validation. The lifecycle journal and final rename took about 3.1 ms and 0.24 ms. In the instrumented graph write, canonicalization took 2.08 s, cross-format bundle validation 3.05 s, and the two canonical fingerprints about 0.11 s. The cached OSM build included 0.23 s of attribute normalization. These timings are inclusive and nested. The profiled workload process reached 418 MB after repeatedly building, loading and publishing the graph.
+
+[CLI timings](evidence/baseline-cli-timings.json) · [Phase 2B profile](evidence/profile-before.json) · [Phase 2C profile](evidence/profile-after.json) · [Phase 2B dashboard](evidence/dashboard-before.json) · [Phase 2C dashboard](evidence/dashboard-after.json)
 
 ### Optimization priorities for a separate phase
 

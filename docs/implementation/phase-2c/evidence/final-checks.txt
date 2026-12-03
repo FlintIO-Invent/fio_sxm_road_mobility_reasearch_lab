@@ -1,0 +1,12 @@
+Resolved 138 packages in 123ms
+Using Python 3.12.16 environment at: <phase-2c>/env-ci
+Checked 116 packages in 149ms
+All installed packages are compatible
+All checks passed!
+68 files already formatted
+Success: no issues found in 54 source files
+Success: no issues found in 64 source files
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for darwin/amd64
+All 13 reports, their relative links, JSON evidence and preserved project metadata verified.

@@ -4,7 +4,7 @@ Audit findings ENV-01 and ENV-02. The tested interpreter is CPython 3.12.16 with
 
 | Platform | Phase 2C status |
 |---|---|
-| macOS 12.7.6 Intel x86-64 | Core, dashboard, API, geo, dev and both combined profiles installed in fresh local uv environments. The geo environment uses a locally built pyproj wheel with PROJ 9.9.0 |
+| macOS 12.7.6 Intel x86-64 | Core, dashboard, API, geo, dev, notebook libraries and both combined profiles installed in fresh local uv environments. The geo environment uses a locally built pyproj wheel with PROJ 9.9.0 |
 | Ubuntu 24.04 x86-64 | Intended GitHub Actions runner using CPython 3.12.16. Package markers reviewed. Remote CI and full native geo replay remain unverified on this runner |
 | macOS Apple Silicon | Intended with a native ARM64 Python and compatible wheels. Installation and geo replay remain unverified |
 | Windows/WSL | WSL Ubuntu is the intended Windows-hosted route after an independent smoke run. Native Windows support remains unverified, including symlink permissions, file handling, and native geo packages |
