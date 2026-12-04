@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import pandas as pd
 import streamlit as st
 from apps.executive import (
     apply_executive_style,
@@ -14,6 +13,7 @@ from apps.executive import (
 from apps.research import (
     comparison_caption,
     current_reference,
+    delay_change_label,
     eligible_demand,
     matching_demand,
     reference_caption,
@@ -36,6 +36,11 @@ if run is None or view.baseline is None:
 results = eligible_demand(all_cases)
 baseline_delay = view.baseline.manifest.analysis["kpis"]["avg_delay_min"]
 if results.empty or baseline_delay is None:
+    executive_header(
+        eyebrow="Strategic option · Peak-hour demand",
+        title="No comparable average delay is available",
+        deck="Review the matched case outcomes and their demand and solver diagnostics.",
+    )
     reference_caption(view)
     comparison_caption(run, all_cases)
     st.info("The matched experiment has no comparable demand cases with a defined average delay.")
@@ -58,7 +63,7 @@ comparison_caption(run, all_cases)
 screening_notice()
 
 metric_columns = st.columns(4)
-metric_columns[0].metric("Selected baseline", f"{baseline_delay:.1f} min")
+metric_columns[0].metric("Baseline mean delay (served)", f"{baseline_delay:.1f} min")
 for column, case in zip(
     metric_columns[1:],
     results.sort_values("reduction_pct").head(3).itertuples(index=False),
@@ -66,9 +71,9 @@ for column, case in zip(
 ):
     delta = (case.avg_delay_min / baseline_delay - 1) * 100 if baseline_delay else None
     column.metric(
-        f"{case.reduction_pct:g}% demand reduction",
+        f"{case.reduction_pct:g}% lower demand",
         f"{case.avg_delay_min:.1f} min",
-        f"{delta:+.0f}% delay" if delta is not None else None,
+        f"Delay {delay_change_label(-delta)}" if delta is not None else None,
         delta_color="inverse",
     )
 
@@ -79,7 +84,7 @@ decision_callout(
 
 st.subheader("How estimated delay changes as peak-hour demand falls")
 st.caption(
-    "Lower values indicate better network performance. The curve shows the estimated change in average journey delay as peak-hour trip volumes are reduced."
+    "The curve compares mean congestion delay per served vehicle. Each demand level represents a different trip population."
 )
 st.plotly_chart(make_demand_curve(results, baseline_delay), width="stretch")
 
@@ -122,31 +127,28 @@ with st.expander("Supporting analysis and data notes"):
     )
 
     evidence = results.copy()
-    evidence["Estimated improvement"] = (
-        (baseline_delay - evidence["avg_delay_min"]) / baseline_delay * 100
-        if baseline_delay
-        else pd.NA
+    evidence["Mean delay vs baseline"] = evidence["avg_delay_min"].map(
+        lambda value: delay_change_label((baseline_delay - value) / baseline_delay * 100)
+        if baseline_delay > 0
+        else "Unavailable"
     )
     evidence = evidence.rename(
         columns={
-            "reduction_pct": "Fewer peak trips",
-            "avg_travel_time_min": "Average trip (min)",
-            "avg_delay_min": "Average delay (min)",
-            "total_demand_vph": "Estimated vehicles/hour",
+            "reduction_pct": "Demand reduction",
+            "avg_travel_time_min": "Mean travel time (min per served vehicle)",
+            "avg_delay_min": "Mean congestion delay (min per served vehicle)",
+            "served_demand_vph": "Served (veh/h)",
         }
     )
-    evidence["Fewer peak trips"] = evidence["Fewer peak trips"].map(lambda value: f"{value:.0f}%")
-    evidence["Estimated improvement"] = evidence["Estimated improvement"].map(
-        lambda value: f"{value:.1f}%"
-    )
+    evidence["Demand reduction"] = evidence["Demand reduction"].map(lambda value: f"{value:g}%")
     st.dataframe(
         evidence[
             [
-                "Fewer peak trips",
-                "Estimated vehicles/hour",
-                "Average trip (min)",
-                "Average delay (min)",
-                "Estimated improvement",
+                "Demand reduction",
+                "Served (veh/h)",
+                "Mean travel time (min per served vehicle)",
+                "Mean congestion delay (min per served vehicle)",
+                "Mean delay vs baseline",
             ]
         ],
         width="stretch",

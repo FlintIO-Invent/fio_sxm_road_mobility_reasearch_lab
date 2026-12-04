@@ -1,0 +1,27 @@
+{
+  "cold script and first selection": {
+    "wall_s": 9.764210893001291,
+    "cpu_s": 9.134006,
+    "process_peak_rss_bytes": 254853120
+  },
+  "switch to 25k baseline": {
+    "wall_s": 7.92798763999599,
+    "cpu_s": 7.485916,
+    "process_peak_rss_bytes": 260034560
+  },
+  "warm same selection 1": {
+    "wall_s": 6.474054192003678,
+    "cpu_s": 6.373003999999998,
+    "process_peak_rss_bytes": 264441856
+  },
+  "warm same selection 2": {
+    "wall_s": 5.44393959500303,
+    "cpu_s": 5.617505999999999,
+    "process_peak_rss_bytes": 265523200
+  },
+  "warm same selection 3": {
+    "wall_s": 5.276765610004077,
+    "cpu_s": 5.4028180000000035,
+    "process_peak_rss_bytes": 271593472
+  }
+}

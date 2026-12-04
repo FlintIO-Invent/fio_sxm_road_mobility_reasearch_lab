@@ -1,0 +1,319 @@
+{
+  "browser": "150.0.7871.125",
+  "pages": [
+    {
+      "width": 1440,
+      "page": "executive-summary",
+      "seconds": 10.459829965,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "page": "network-performance",
+      "seconds": 6.283969681999999,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Priority corridors",
+          "type": "scattermapbox",
+          "count": 321,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "peak-hour-demand",
+      "seconds": 7.497787238999997,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "page": "network-improvements",
+      "seconds": 11.845347070999999,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scattermapbox",
+          "count": 3,
+          "labels": 1,
+          "sample": [
+            "<b>Connection near A.J.C. Brouwersweg</b><br>Estimated delay reduction: 1.7%<br>Straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "evidence-limitations",
+      "seconds": 6.09961543,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 768,
+      "page": "executive-summary",
+      "seconds": 18.52532056700001,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "page": "network-performance",
+      "seconds": 5.815741166000009,
+      "document": 768,
+      "main": 468,
+      "viewport": 768,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Priority corridors",
+          "type": "scattermapbox",
+          "count": 321,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "page": "peak-hour-demand",
+      "seconds": 7.739448367999998,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "page": "network-improvements",
+      "seconds": 7.261968392000014,
+      "document": 768,
+      "main": 468,
+      "viewport": 768,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scattermapbox",
+          "count": 3,
+          "labels": 1,
+          "sample": [
+            "<b>Connection near A.J.C. Brouwersweg</b><br>Estimated delay reduction: 1.7%<br>Straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "page": "evidence-limitations",
+      "seconds": 3.4402425700000094,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 390,
+      "page": "executive-summary",
+      "seconds": 14.919694565000015,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "page": "network-performance",
+      "seconds": 8.272911615999988,
+      "document": 390,
+      "main": 390,
+      "viewport": 390,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Priority corridors",
+          "type": "scattermapbox",
+          "count": 321,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "peak-hour-demand",
+      "seconds": 9.36867502200002,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "page": "network-improvements",
+      "seconds": 9.047493382999988,
+      "document": 390,
+      "main": 390,
+      "viewport": 390,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermapbox",
+          "count": 31621,
+          "labels": 0,
+          "sample": [],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scattermapbox",
+          "count": 3,
+          "labels": 1,
+          "sample": [
+            "<b>Connection near A.J.C. Brouwersweg</b><br>Estimated delay reduction: 1.7%<br>Straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "evidence-limitations",
+      "seconds": 5.387325908999998,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    }
+  ],
+  "uncaught": [
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error.",
+    "Mapbox error."
+  ],
+  "console_errors": [
+    "Error: Failed to fetch\n    at http://127.0.0.1:18682/static/js/index.Z0mB4zBp.js:2704:26492",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "blocked_hosts": [
+    "cartodb-basemaps-c.global.ssl.fastly.net",
+    "fonts.gstatic.com"
+  ],
+  "http_errors": []
+}

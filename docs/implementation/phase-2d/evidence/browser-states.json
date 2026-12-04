@@ -1,0 +1,52 @@
+{
+  "connector_selection": {
+    "first": {
+      "x": [
+        -63.0709158,
+        -63.0696827,
+        null
+      ],
+      "y": [
+        18.0315673,
+        18.0311877,
+        null
+      ],
+      "text": [
+        "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+        "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+        null
+      ]
+    },
+    "second": {
+      "x": [
+        -63.0720831,
+        -63.072029,
+        null
+      ],
+      "y": [
+        18.0266672,
+        18.0264085,
+        null
+      ],
+      "text": [
+        "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 29 m",
+        "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 29 m",
+        null
+      ]
+    },
+    "choices": [
+      "Concept 1 \u00b7 comparable",
+      "bb_0002_u271823298_v271823349 \u00b7 non comparable solver status",
+      "Concept 2 \u00b7 comparable",
+      "bb_0004_u271812481_v1882266675 \u00b7 comparable"
+    ],
+    "hover": true
+  },
+  "corrupt_results_controlled": true,
+  "unserved_warning": true,
+  "withheld_benefits": true,
+  "uncaught": [],
+  "console_errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ]
+}

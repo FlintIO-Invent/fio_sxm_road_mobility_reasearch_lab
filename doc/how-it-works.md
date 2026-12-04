@@ -662,3 +662,7 @@ uv run --extra dev pytest
 Experiment settings come from the process environment. The [runtime settings inventory](../docs/implementation/phase-2c/03-configuration-management.md) maps each supported field to its consumer and records which values enter sealed manifests. Baselines and matched experiments should run in a fresh data root.
 
 The [CI guide](../docs/implementation/phase-2c/07-continuous-integration.md) describes the deterministic fixture, the complete offline regression suite, and local verification commands. The [retention policy](../docs/implementation/phase-2c/10-repository-hygiene-and-standards.md) covers historical data, new research outputs and private diagnostics.
+
+## Local map modes
+
+Network Performance and Network Improvements default to **Local map**. This SVG view reads the selected baseline's sealed road geometry and verified compatible overlays. **MapLibre** uses the same geometry on a tile-free WebGL canvas. Choose Local map if WebGL is unavailable. Both views require the loopback Streamlit session and display attribution. See the [geospatial presentation contract](../docs/implementation/phase-2d/03-geospatial-presentation-contract.md) and [browser evidence](../docs/implementation/phase-2d/10-browser-verification.md).

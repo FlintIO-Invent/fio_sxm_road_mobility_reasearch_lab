@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from apps.corridors import ranked_corridors, ranked_scope, top_three_share
 from apps.executive import (
     apply_executive_style,
     decision_callout,
@@ -13,15 +14,16 @@ from apps.executive import (
 )
 from apps.research import (
     current_reference,
+    delay_change_label,
     eligible_bypass,
     eligible_demand,
+    format_rate,
     matching_bypass,
     matching_demand,
     reference_caption,
 )
 
-from sxm_mobility.experiments.artifact_schema import BASELINE_KPI, BOTTLENECKS
-from sxm_mobility.helpers import clean_osm_value
+from sxm_mobility.experiments.artifact_schema import BOTTLENECKS
 
 st.set_page_config(page_title="SXM Mobility Strategy Brief", page_icon="◈", layout="wide")
 apply_executive_style()
@@ -36,44 +38,15 @@ if view.baseline is None:
     )
     st.stop()
 
-kpi = view.table(BASELINE_KPI).iloc[0]
+kpi = view.baseline.manifest.analysis["kpis"]
 baseline_bottlenecks = view.table(BOTTLENECKS)
 edges = view.edges()
-modeled_demand = float(kpi["served_demand_vph"])
+modeled_demand = kpi["served_demand_vph"]
 avg_trip = kpi["avg_travel_time_min"]
 avg_delay = kpi["avg_delay_min"]
-island_delay = float(kpi["delay"])
-corridors = pd.DataFrame()
-if not baseline_bottlenecks.empty and not edges.empty:
-    join_keys = ["u", "v", "key"]
-    for column in join_keys:
-        baseline_bottlenecks[column] = pd.to_numeric(
-            baseline_bottlenecks[column], errors="coerce"
-        ).astype("Int64")
-        edges[column] = pd.to_numeric(edges[column], errors="coerce").astype("Int64")
-
-    corridor_segments = baseline_bottlenecks.merge(edges, on=join_keys, how="left")
-    corridor_segments["Corridor"] = corridor_segments.get("name", pd.Series(dtype=object)).map(
-        clean_osm_value
-    )
-    corridor_segments["Corridor"] = corridor_segments["Corridor"].fillna(
-        corridor_segments.get("highway", pd.Series(dtype=object)).map(clean_osm_value)
-    )
-    corridor_segments["Corridor"] = corridor_segments["Corridor"].fillna("Unnamed corridor")
-    corridors = (
-        corridor_segments.groupby("Corridor", as_index=False)
-        .agg(delay=("delay", "sum"), peak_pressure=("v_c", "max"))
-        .sort_values("delay", ascending=False)
-    )
-    denominator = island_delay if island_delay > 0 else float(corridors["delay"].sum())
-    corridors["Share of island delay"] = (
-        corridors["delay"] / denominator * 100 if denominator else 0.0
-    )
-
-top_three_share = (
-    float(corridors.head(3)["Share of island delay"].sum()) if not corridors.empty else 0
-)
-top_corridor_names = corridors.head(3)["Corridor"].tolist()
+_, corridors = ranked_corridors(baseline_bottlenecks, edges, kpi["delay"])
+share = top_three_share(corridors) if not edges.empty else None
+top_corridor_names = corridors.head(3)["Corridor"].tolist() if not edges.empty else []
 
 demand_run, demand_results = matching_demand(view)
 demand_improvement = None
@@ -93,7 +66,7 @@ if connector_run is not None:
 unique_connectors = deduplicate_connectors(connector_results)
 best_connector = unique_connectors.iloc[0] if not unique_connectors.empty else None
 connector_improvement = (
-    float(best_connector.get("improve_delay_pct", 0)) if best_connector is not None else None
+    float(best_connector["improve_delay_pct"]) if best_connector is not None else None
 )
 connector_area = (
     str(
@@ -112,7 +85,7 @@ executive_header(
     eyebrow="Sint Maarten mobility strategy · Executive summary",
     title="How Sint Maarten moves, where pressure builds, and where action can have the greatest impact",
     deck=(
-        f"The selected synthetic baseline served {modeled_demand:,.0f} trips per modeled hour."
+        f"The selected synthetic baseline served {format_rate(modeled_demand)} vehicles per modeled hour."
         + (
             f" Average travel time was {avg_trip:.1f} minutes, including {avg_delay:.1f} minutes of delay."
             if pd.notna(avg_trip) and pd.notna(avg_delay)
@@ -127,16 +100,16 @@ screening_notice(
 )
 
 metric_columns = st.columns(4)
-metric_columns[0].metric("Chosen trip estimate", f"{modeled_demand:,.0f}")
+metric_columns[0].metric("Served demand (veh/h)", format_rate(modeled_demand))
 metric_columns[1].metric(
-    "Chosen journey estimate", f"{avg_trip:.1f} min" if pd.notna(avg_trip) else "—"
+    "Mean travel time (served)", f"{avg_trip:.1f} min" if pd.notna(avg_trip) else "—"
 )
 metric_columns[2].metric(
-    "Chosen delay estimate", f"{avg_delay:.1f} min" if pd.notna(avg_delay) else "—"
+    "Mean congestion delay (served)", f"{avg_delay:.1f} min" if pd.notna(avg_delay) else "—"
 )
 metric_columns[3].metric(
-    "Top-3 estimate",
-    f"{top_three_share:.0f}%" if top_three_share else "—",
+    "Top 3 from ranked sample",
+    f"{share:.0f}%" if share is not None else "—",
 )
 
 if top_corridor_names:
@@ -157,7 +130,7 @@ with left:
     if demand_improvement is not None and demand_case_delay is not None:
         option_card(
             label="Operational strategy · Peak-hour demand",
-            title=f"{demand_level:g}% fewer trips · {demand_improvement:+.0f}% estimated delay reduction",
+            title=f"{demand_level:g}% lower demand · Mean delay {delay_change_label(demand_improvement)}",
             body=(
                 f"The matched case estimates {demand_case_delay:.1f} minutes of delay per served vehicle."
             ),
@@ -178,7 +151,7 @@ with right:
     if connector_improvement is not None:
         option_card(
             label="Infrastructure strategy · Network improvement",
-            title=f"Leading concept · {connector_improvement:+.0f}% estimated delay reduction",
+            title=f"Leading concept · Total congestion delay {delay_change_label(connector_improvement)}",
             body=(
                 f"The leading matched concept is near {connector_area}. "
                 "It warrants professional feasibility review before any route or alignment is considered."
@@ -198,11 +171,9 @@ with right:
         icon=":material/arrow_forward:",
     )
 
-if not corridors.empty:
+if share is not None:
     st.subheader("Where network pressure is concentrated")
-    st.caption(
-        "A relatively small number of corridors account for a substantial share of the estimated network-wide delay, helping identify where further investigation and targeted intervention may have the greatest value."
-    )
+    st.caption(ranked_scope(len(baseline_bottlenecks)))
     st.plotly_chart(make_corridor_chart(corridors.head(5)), width="stretch")
 
 st.subheader("Recommended next steps")

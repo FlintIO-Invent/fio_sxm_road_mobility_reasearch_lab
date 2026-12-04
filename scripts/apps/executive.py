@@ -7,6 +7,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from apps.corridors import CORRIDOR_SHARE
+
 EXECUTIVE_CSS = """
 <style>
     :root {
@@ -295,6 +297,21 @@ EXECUTIVE_CSS = """
         border-radius: 14px;
     }
 
+    [data-testid="stMetricLabel"] p {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    [data-testid="stMain"] :is(button, a, input, [role="radio"]):focus-visible,
+    [data-testid="stSidebar"] :is(button, a, input):focus-visible {
+        outline: 2px solid #4338ca;
+        outline-offset: 2px;
+    }
+
+    [data-testid="stSidebar"] :is(button, a, input):focus-visible {
+        outline-color: #a5b4fc;
+    }
+
     @media (max-width: 760px) {
         .block-container {
             padding-top: 1.5rem;
@@ -479,7 +496,7 @@ def make_demand_curve(df: pd.DataFrame, baseline_delay: float) -> go.Figure:
             "zeroline": False,
         },
         yaxis={
-            "title": "Estimated average delay (minutes per vehicle)",
+            "title": "Mean congestion delay (min per served vehicle)",
             "gridcolor": "#e9ebf4",
             "rangemode": "tozero",
             "zeroline": False,
@@ -490,16 +507,16 @@ def make_demand_curve(df: pd.DataFrame, baseline_delay: float) -> go.Figure:
 
 
 def make_corridor_chart(corridors: pd.DataFrame) -> go.Figure:
-    chart = corridors.sort_values("Share of island delay", ascending=True)
+    chart = corridors.sort_values(CORRIDOR_SHARE, ascending=True)
     fig = go.Figure(
         go.Bar(
-            x=chart["Share of island delay"],
+            x=chart[CORRIDOR_SHARE],
             y=chart["Corridor"],
             orientation="h",
             marker_color="#8b5cf6",
-            text=chart["Share of island delay"].map(lambda value: f"{value:.0f}%"),
+            text=chart[CORRIDOR_SHARE].map(lambda value: f"{value:.0f}%"),
             textposition="outside",
-            hovertemplate="%{y}<br>%{x:.1f}% of island-wide estimated delay<extra></extra>",
+            hovertemplate="%{y}<br>%{x:.1f}% of network delay from listed segments<extra></extra>",
         )
     )
     fig.update_layout(
@@ -509,7 +526,7 @@ def make_corridor_chart(corridors: pd.DataFrame) -> go.Figure:
         plot_bgcolor="#ffffff",
         showlegend=False,
         font={"color": "#0b0f19", "family": "Manrope, Inter, Aptos, sans-serif"},
-        xaxis={"visible": False, "range": [0, max(50, chart["Share of island delay"].max() * 1.2)]},
+        xaxis={"visible": False, "range": [0, max(50, chart[CORRIDOR_SHARE].max() * 1.2)]},
         yaxis={"title": None},
         hoverlabel={"bgcolor": "#0b0f19", "font_color": "white"},
     )

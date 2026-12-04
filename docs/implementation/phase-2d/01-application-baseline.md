@@ -1,0 +1,15 @@
+# Application baseline
+
+The working tree was clean on `main` at `171cf68`. A fresh run before the presentation changes passed 94 tests and covered 2,159 of 2,666 statements (80.98%) on the original targets. Ruff lint and format were clean across the maintained Python. Expanded mypy found zero errors across 64 files. Eight warnings came from the legacy Plotly map traces. [Baseline tests](evidence/before-tests.txt) · [Static checks](evidence/before-static.txt)
+
+The pre-change browser run used the original application sources with a disposable copy of the sealed Phase 2C July graph and its two synthetic baselines. Both baselines use the same graph. The 25,000 veh/h baseline has matched experiments and the 18,000 veh/h baseline has none. The selected baseline persisted across the five existing pages. The browser blocked external resources. The historical Phase 1 evidence documents the CARTO watermark independently.
+
+| Page | Workflow and required inputs | Verified starting behavior and defects |
+|---|---|---|
+| Executive Summary | Select a baseline. Read KPI, ranked road table, matched demand sweep and matched bypass cases. See headline metrics, strategy cards and a corridor chart. | Shows one consistent reference. The corridor numerator counts stored ranked segments only, but labels can imply totals for complete corridors. Missing road or KPI components can interrupt the page. |
+| Network Performance | Read selected KPI, ranked bottlenecks and sealed graph edge geometry. Inspect a grouped table and a map. | Ranked segments highlight on an external Mapbox tile style. Center samples the first 200 geometries and uses fixed zoom. No bottleneck hover. An empty ranked table stops the whole page. |
+| Peak-Hour Demand | Select a baseline with a compatible sweep. Read mean delay relative to the baseline and browse available demand levels. | No cross-baseline fallback. Curve and metrics exist. Evidence formatting can fail for a zero-delay baseline and copy can obscure the served denominator. |
+| Network Improvements | Read compatible cases, connector geometry, and sealed road graph. Inspect a shortlist and choose a concept. | Connector hover supplies one label per feature against many vertices. Single matched run initially contains one candidate. The external map lacks a local option. Copy treats signed changes as reductions. |
+| Evidence & Limitations | Read instructions, scope and related run provenance. | Historical and unmatched research are kept apart. The generic experiment has provenance but no case outcomes displayed on this page. |
+
+Phase 2B already resolved the original independent latest-run selection defect. The current verification focuses on component failure, clear analytical scope and renderer reliability. The existing desktop, tablet and mobile navigation and fact-sheet composition form the baseline for the targeted changes. [Browser baseline captures](10-browser-verification.md) · [Phase 1 application audit](../../audits/repository-health/08-application-and-ui-ux-audit.md)

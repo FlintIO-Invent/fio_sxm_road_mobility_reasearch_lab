@@ -416,3 +416,63 @@ def test_published_regular_file_read_rejects_fifo(store, baseline):
     os.mkfifo(result)
     with pytest.raises(ArtifactContractError, match="regular file"):
         store.table(baseline, BASELINE_KPI)
+
+
+def test_dashboard_keeps_network_when_ranked_geometry_is_unavailable(store, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr(settings, "baseline_top_n_bottlenecks", 0)
+    run_baseline.main()
+    root = Path(__file__).resolve().parents[1] / "scripts"
+    app = AppTest.from_file(root / "streamlit_app.py", default_timeout=30).run()
+    app.switch_page("pages/baseline/1_island_traffic_stress_test.py").run()
+    assert not app.exception
+    assert len(app.get("plotly_chart")) == 1
+    assert any("no available ranked bottlenecks" in item.value for item in app.info)
+    graph_table = store.published("baseline")[0].path / "graph" / "edges.parquet"
+    graph_table.write_text("modified after the first chart")
+    app.run()
+    assert not app.exception and not app.get("plotly_chart")
+    assert any("Checksum" in item.value for item in app.sidebar.warning)
+
+
+def test_dashboard_reports_nonconvergence_and_empty_cases(store, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr(settings, "msa_fixed_iterations", True)
+    monkeypatch.setattr(settings, "scenarios_enabled", False)
+    run_baseline.main()
+    run_scenarios.main()
+    root = Path(__file__).resolve().parents[1] / "scripts"
+    app = AppTest.from_file(root / "streamlit_app.py", default_timeout=30).run()
+    assert not app.exception
+    assert any("convergence was not established" in item.value.lower() for item in app.warning)
+    app.switch_page("pages/home/2_design.py").run()
+    assert not app.exception
+    assert any("contains no cases" in item.value for item in app.info)
+
+
+def test_dashboard_map_uses_the_graph_snapshot_of_the_selected_run(store, baseline, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    selected_graph = store.graph_for(baseline).graph.copy()
+    for _, node in selected_graph.nodes(data=True):
+        node["x"] += 0.1
+    for _, _, attrs in selected_graph.edges(data=True):
+        attrs.pop("geometry_wkt")
+    store.base_path.rename(store.data_root / "original-test-base")
+    write_graph_bundle(selected_graph, store.base_path, baseline.manifest.inputs.graph.model_dump())
+    monkeypatch.setattr(settings, "od_seed", 99)
+    run_baseline.main()
+    latest = store.published("baseline")[0]
+    assert latest.manifest.inputs.graph.graph_id != baseline.manifest.inputs.graph.graph_id
+
+    root = Path(__file__).resolve().parents[1] / "scripts"
+    app = AppTest.from_file(root / "streamlit_app.py", default_timeout=30).run()
+    app.switch_page("pages/baseline/1_island_traffic_stress_test.py").run()
+    assert not app.exception
+    latest_lon = json.loads(app.get("plotly_chart")[0].proto.spec)["data"][0]["x"][0]
+    app.sidebar.selectbox[0].set_value(baseline.run_id).run()
+    assert not app.exception
+    selected_lon = json.loads(app.get("plotly_chart")[0].proto.spec)["data"][0]["x"][0]
+    assert latest_lon - selected_lon == pytest.approx(0.1)

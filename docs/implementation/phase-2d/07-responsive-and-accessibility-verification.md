@@ -1,0 +1,9 @@
+# Responsive and accessibility verification
+
+Audit UI-02. The same five pages, navigation groups, typography and main content sequence were retained. Improvements are limited to clearer control labels, focus outlines, explicit status text, metric label wrapping and supporting evidence for spatial findings.
+
+The browser matrix uses 1440×1050 desktop, 768×1024 tablet and 390×844 mobile. All five pages were navigated with the 25,000 veh/h baseline and the browser measured document and main content widths. The ordinary controls use native keyboard interactions. Desktop verification used the arrow key to switch the map mode and verified an updated figure. Supporting tables expose directed edge IDs, flow/capacity and delay, or connector endpoint IDs and assumptions. The SVG connector uses a dashed line and visible vertices. Both renderers retain distinct stroke widths and text legends.
+
+The local SVG road, bottleneck and connector strokes have approximate contrast ratios of 4.8:1, 6.0:1 and 7.2:1 against the plot background. The focus outline uses the existing lavender accent on the dark sidebar for clearer contrast. A Chrome keyboard check confirmed the computed 2 px outline on a focused navigation link. [Keyboard focus evidence](evidence/keyboard-focus.json) The page retains the existing visual language. A table can still scroll within its own region on narrow screens, and the longest selected values can be shortened by Streamlit's native control. Full screen-reader interoperability, comprehensive contrast analysis and WCAG conformance are outside the verified scope. The framework's compact mobile sidebar control remains an accessibility item for redesign.
+
+[Viewport and keyboard evidence](10-browser-verification.md) · [Caption and table semantics](05-research-presentation-integrity.md)

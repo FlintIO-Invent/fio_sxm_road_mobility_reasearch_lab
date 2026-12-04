@@ -76,6 +76,8 @@ Set `SXM_BASELINE_RUN` to a specific baseline folder name for comparisons. Build
 
 Open the existing Streamlit brief with `uv run --no-sync streamlit run scripts/streamlit_app.py --server.address 127.0.0.1` and the same `SXM_DATA_DIR`. Select a validated baseline in the sidebar to view related results across all five pages. Historic and Phase 2A outputs are preserved as legacy research. The dashboard labels them in the default repository data root and requires a sealed Phase 2B baseline for interactive results.
 
+Both spatial pages default to **Local map**, an SVG view that needs no tile provider or WebGL. The optional **MapLibre** view uses the same sealed data and a tile-free background. Keep the app on loopback and use a trusted research root. See the [Phase 2D map guide](docs/implementation/phase-2d/04-map-reliability-and-fallback.md) and [provider decision](docs/implementation/phase-2d/02-mapping-provider-and-renderer-assessment.md).
+
 Use the [Phase 2B artifact reader and CLI guide](docs/implementation/phase-2b/04-shared-artifact-reader.md) for validated discovery, and the [legacy guide](docs/implementation/phase-2b/05-legacy-compatibility-and-migration.md) for the explicit trusted GraphML export.
 
 ### Development and verification

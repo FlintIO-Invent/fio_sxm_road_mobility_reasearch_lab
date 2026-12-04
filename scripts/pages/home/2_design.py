@@ -9,7 +9,9 @@ from apps.executive import (
     option_card,
     screening_notice,
 )
-from apps.research import current_reference, reference_caption
+from apps.research import comparison_caption, current_reference, reference_caption
+
+from sxm_mobility.experiments.artifact_schema import CASES
 
 st.set_page_config(page_title="Evidence & Limitations | SXM Mobility", page_icon="◈", layout="wide")
 apply_executive_style()
@@ -19,7 +21,7 @@ executive_header(
     title="A structured basis for prioritisation and strategic planning",
     deck=(
         "This assessment combines a digital representation of Sint Maarten’s "
-        "road network with estimated peak-hour travel demand to show where network "
+        "road network with synthetic peak-hour travel demand to show where network "
         "pressure is likely to concentrate, how performance changes under different "
         "conditions, and which strategic options warrant further investigation."
     ),
@@ -111,10 +113,11 @@ with st.expander("Analysis provenance"):
     if view.baseline is None:
         st.info("Select a validated baseline to see linked research results.")
     else:
+        generic = view.related("scenarios")
         provenance_rows = []
         for record, label in [
             (view.baseline, "Network performance"),
-            (view.related("scenarios"), "Generic scenarios"),
+            (generic, "Generic scenarios"),
             (view.related("demand_reduction"), "Peak-hour demand"),
             (view.related("bottleneck_bypass"), "Network improvements"),
         ]:
@@ -134,3 +137,7 @@ with st.expander("Analysis provenance"):
         st.caption(
             "Each listed experiment is linked to the selected baseline, graph and reference OD."
         )
+
+        if generic is not None:
+            st.markdown("**Generic scenario outcomes**")
+            comparison_caption(generic, view.table(CASES, generic))
