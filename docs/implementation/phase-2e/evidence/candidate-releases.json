@@ -1,0 +1,1632 @@
+{
+  "pyarrow==23.0.1": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "pyarrow-23.0.1-cp312-cp312-macosx_12_0_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "pyarrow-23.0.1-cp312-cp312-manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": []
+  },
+  "pydantic-settings==2.14.2": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "pydantic_settings-2.14.2-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "pydantic>=2.7.0",
+      "python-dotenv>=0.21.0",
+      "typing-inspection>=0.4.0",
+      "boto3>=1.35.0; extra == \"aws-secrets-manager\"",
+      "types-boto3[secretsmanager]; extra == \"aws-secrets-manager\"",
+      "azure-identity>=1.16.0; extra == \"azure-key-vault\"",
+      "azure-keyvault-secrets>=4.8.0; extra == \"azure-key-vault\"",
+      "google-cloud-secret-manager>=2.23.1; extra == \"gcp-secret-manager\"",
+      "tomli>=2.0.1; extra == \"toml\"",
+      "pyyaml>=6.0.1; extra == \"yaml\""
+    ],
+    "advisories": []
+  },
+  "lxml==6.1.0": {
+    "status": 200,
+    "python": ">=3.8",
+    "mac_wheel": [
+      "lxml-6.1.0-cp312-cp312-macosx_10_13_universal2.whl",
+      "lxml-6.1.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "lxml-6.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "lxml-6.1.0-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": [
+      "cssselect>=0.7; extra == \"cssselect\"",
+      "html5lib; extra == \"html5\"",
+      "BeautifulSoup4; extra == \"htmlsoup\"",
+      "lxml_html_clean; extra == \"html-clean\""
+    ],
+    "advisories": []
+  },
+  "requests==2.33.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "requests-2.33.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "charset_normalizer<4,>=2",
+      "idna<4,>=2.5",
+      "urllib3<3,>=1.26",
+      "certifi>=2023.5.7",
+      "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+      "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\"",
+      "pytest-httpbin==2.1.0; extra == \"test\"",
+      "pytest-cov; extra == \"test\"",
+      "pytest-mock; extra == \"test\"",
+      "pytest-xdist; extra == \"test\"",
+      "PySocks!=1.5.7,>=1.5.6; extra == \"test\"",
+      "pytest>=3; extra == \"test\""
+    ],
+    "advisories": []
+  },
+  "urllib3==2.8.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "urllib3-2.8.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "brotli>=1.2.0; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+      "brotlicffi>=1.2.0.0; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+      "h2<5,>=4; extra == \"h2\"",
+      "pysocks!=1.5.7,<2.0,>=1.5.6; extra == \"socks\"",
+      "backports-zstd>=1.0.0; python_version < \"3.14\" and extra == \"zstd\""
+    ],
+    "advisories": []
+  },
+  "urllib3==2.7.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "urllib3-2.7.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "brotli>=1.2.0; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+      "brotlicffi>=1.2.0.0; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+      "h2<5,>=4; extra == \"h2\"",
+      "pysocks!=1.5.7,<2.0,>=1.5.6; extra == \"socks\"",
+      "backports-zstd>=1.0.0; python_version < \"3.14\" and extra == \"zstd\""
+    ],
+    "advisories": [
+      [
+        "GHSA-8988-9cw3-xx77",
+        [
+          "2.8.0"
+        ]
+      ],
+      [
+        "GHSA-gh4c-6fx4-qh6g",
+        [
+          "2.8.0"
+        ]
+      ],
+      [
+        "GHSA-vxq7-64xx-v4gw",
+        [
+          "2.8.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4177",
+        [
+          "2.8.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4176",
+        [
+          "2.8.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4175",
+        [
+          "2.8.0"
+        ]
+      ]
+    ]
+  },
+  "certifi==2026.10.18": {
+    "status": 200,
+    "python": ">=3.7",
+    "mac_wheel": [
+      "certifi-2026.10.18-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": []
+  },
+  "idna==3.15": {
+    "status": 200,
+    "python": ">=3.8",
+    "mac_wheel": [
+      "idna-3.15-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "ruff>=0.6.2; extra == \"all\"",
+      "mypy>=1.11.2; extra == \"all\"",
+      "pytest>=8.3.2; extra == \"all\""
+    ],
+    "advisories": []
+  },
+  "streamlit==1.54.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "streamlit-1.54.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "altair!=5.4.0,!=5.4.1,<7,>=4.0",
+      "blinker<2,>=1.5.0",
+      "cachetools<7,>=5.5",
+      "click<9,>=7.0",
+      "gitpython!=3.1.19,<4,>=3.0.7",
+      "numpy<3,>=1.23",
+      "packaging>=20",
+      "pandas<3,>=1.4.0",
+      "pillow<13,>=7.1.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<7,>=3.20",
+      "pyarrow>=7.0",
+      "requests<3,>=2.27",
+      "tenacity<10,>=8.1.0",
+      "toml<2,>=0.10.1",
+      "tornado!=6.5.0,<7,>=6.0.3",
+      "typing-extensions<5,>=4.10.0",
+      "watchdog<7,>=2.1.5; platform_system != \"Darwin\"",
+      "snowflake-snowpark-python[modin]>=1.17.0; python_version < \"3.12\" and extra == \"snowflake\"",
+      "snowflake-connector-python>=3.3.0; python_version < \"3.12\" and extra == \"snowflake\"",
+      "starlette>=0.40.0; extra == \"starlette\"",
+      "uvicorn>=0.30.0; extra == \"starlette\"",
+      "anyio>=4.0.0; extra == \"starlette\"",
+      "python-multipart>=0.0.10; extra == \"starlette\"",
+      "websockets>=12.0.0; extra == \"starlette\"",
+      "itsdangerous>=2.1.2; extra == \"starlette\"",
+      "streamlit-pdf>=1.0.0; extra == \"pdf\"",
+      "Authlib>=1.3.2; extra == \"auth\"",
+      "matplotlib>=3.0.0; extra == \"charts\"",
+      "graphviz>=0.19.0; extra == \"charts\"",
+      "plotly>=4.0.0; extra == \"charts\"",
+      "orjson>=3.5.0; extra == \"charts\"",
+      "SQLAlchemy>=2.0.0; extra == \"sql\"",
+      "orjson>=3.5.0; extra == \"performance\"",
+      "uvloop>=0.15.2; (sys_platform != \"win32\" and sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\") and extra == \"performance\"",
+      "httptools>=0.6.3; extra == \"performance\"",
+      "streamlit[auth,charts,pdf,performance,snowflake,sql]; extra == \"all\"",
+      "rich>=11.0.0; extra == \"all\""
+    ],
+    "advisories": []
+  },
+  "tornado==6.6.1": {
+    "status": 200,
+    "python": ">=3.11",
+    "mac_wheel": [
+      "tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl"
+    ],
+    "linux_wheel": [
+      "tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": []
+  },
+  "tornado==6.5.9": {
+    "status": 200,
+    "python": ">=3.9",
+    "mac_wheel": [
+      "tornado-6.5.9-cp39-abi3-macosx_10_9_universal2.whl",
+      "tornado-6.5.9-cp39-abi3-macosx_10_9_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "tornado-6.5.9-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": [
+      [
+        "GHSA-pcg2-g6cj-q92c",
+        [
+          "6.6"
+        ]
+      ],
+      [
+        "GHSA-r4j5-9xpp-3985",
+        [
+          "6.6"
+        ]
+      ],
+      [
+        "GHSA-pw9p-v7r6-gx4p",
+        [
+          "6.6"
+        ]
+      ],
+      [
+        "GHSA-5cjw-f85j-cv6r",
+        [
+          "6.6.1"
+        ]
+      ]
+    ]
+  },
+  "protobuf==6.33.5": {
+    "status": 200,
+    "python": ">=3.9",
+    "mac_wheel": [
+      "protobuf-6.33.5-cp39-abi3-macosx_10_9_universal2.whl",
+      "protobuf-6.33.5-py3-none-any.whl"
+    ],
+    "linux_wheel": [
+      "protobuf-6.33.5-cp39-abi3-manylinux2014_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": []
+  },
+  "gitpython==3.2.1": {
+    "status": 200,
+    "python": ">=3.8",
+    "mac_wheel": [
+      "gitpython-3.2.1-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "gitdb<5,>=4.0.1",
+      "typing-extensions>=3.10.0.2; python_version < \"3.10\"",
+      "coverage[toml]; extra == \"test\"",
+      "basedpyright==1.39.9; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+      "ddt!=1.4.3,>=1.1.1; extra == \"test\"",
+      "mock; extra == \"test\"",
+      "mypy==1.18.2; python_version >= \"3.9\" and extra == \"test\"",
+      "pre-commit; extra == \"test\"",
+      "pytest>=7.3.1; extra == \"test\"",
+      "pytest-cov; extra == \"test\"",
+      "pytest-instafail; extra == \"test\"",
+      "pytest-mock; extra == \"test\"",
+      "pytest-sugar; extra == \"test\"",
+      "typing-extensions; python_version < \"3.11\" and extra == \"test\""
+    ],
+    "advisories": []
+  },
+  "gitpython==3.1.60": {
+    "status": 200,
+    "python": ">=3.7",
+    "mac_wheel": [
+      "gitpython-3.1.60-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "gitdb<5,>=4.0.1",
+      "typing-extensions>=3.10.0.2; python_version < \"3.10\"",
+      "coverage[toml]; extra == \"test\"",
+      "basedpyright==1.39.9; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+      "ddt!=1.4.3,>=1.1.1; extra == \"test\"",
+      "mock; python_version < \"3.8\" and extra == \"test\"",
+      "mypy==1.18.2; python_version >= \"3.9\" and extra == \"test\"",
+      "pre-commit; extra == \"test\"",
+      "pytest>=7.3.1; extra == \"test\"",
+      "pytest-cov; extra == \"test\"",
+      "pytest-instafail; extra == \"test\"",
+      "pytest-mock; extra == \"test\"",
+      "pytest-sugar; extra == \"test\"",
+      "typing-extensions; python_version < \"3.11\" and extra == \"test\"",
+      "sphinx<8,>=7.4.7; extra == \"doc\"",
+      "sphinx_rtd_theme; extra == \"doc\"",
+      "sphinx-autodoc-typehints; extra == \"doc\""
+    ],
+    "advisories": [
+      [
+        "GHSA-83vg-56qc-22m7",
+        [
+          "3.2.1"
+        ]
+      ],
+      [
+        "GHSA-23mf-xhv8-69c2",
+        [
+          "3.2.0"
+        ]
+      ],
+      [
+        "GHSA-f9j4-qggq-h239",
+        [
+          "3.2.0"
+        ]
+      ],
+      [
+        "GHSA-m64x-33q8-m5h7",
+        [
+          "3.2.0"
+        ]
+      ],
+      [
+        "GHSA-w8jc-g24h-crhw",
+        [
+          "3.2.0"
+        ]
+      ],
+      [
+        "GHSA-fx3j-rwgx-fr94",
+        [
+          "3.2.0"
+        ]
+      ]
+    ]
+  },
+  "pillow==12.3.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "pillow-12.3.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": [
+      "furo; extra == \"docs\"",
+      "olefile; extra == \"docs\"",
+      "sphinx>=8.2; extra == \"docs\"",
+      "sphinx-autobuild; extra == \"docs\"",
+      "sphinx-copybutton; extra == \"docs\"",
+      "sphinx-inline-tabs; extra == \"docs\"",
+      "sphinxext-opengraph; extra == \"docs\"",
+      "olefile; extra == \"fpx\"",
+      "olefile; extra == \"mic\"",
+      "arro3-compute; extra == \"test-arrow\"",
+      "arro3-core; extra == \"test-arrow\"",
+      "nanoarrow; extra == \"test-arrow\"",
+      "pyarrow; extra == \"test-arrow\"",
+      "coverage>=7.4.2; extra == \"tests\"",
+      "defusedxml; extra == \"tests\"",
+      "markdown2; extra == \"tests\"",
+      "olefile; extra == \"tests\"",
+      "packaging; extra == \"tests\"",
+      "pytest; extra == \"tests\"",
+      "pytest-cov; extra == \"tests\"",
+      "pytest-timeout; extra == \"tests\"",
+      "pytest-xdist; extra == \"tests\"",
+      "setuptools; extra == \"tests\"",
+      "trove-classifiers>=2024.10.12; extra == \"tests\"",
+      "defusedxml; extra == \"xmp\""
+    ],
+    "advisories": [
+      [
+        "GHSA-p4wg-p73j-c528",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-65qm-jvmh-6pqg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-58r4-6rv3-gfh8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-pchr-8j38-3x4p",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-q45j-58j2-45rg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-462x-pgg6-55fp",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-c6hw-5grf-ff96",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-vx6w-vv9f-6gvg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-7mwm-ghpf-9vrm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-w889-685w-c8fh",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-j4m9-6w36-pw47",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-27h8-gf7j-v5hc",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-fc9g-5qg7-mf45",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-cp9v-662q-vvx9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-22hg-r758-rrw9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-74r2-7ff9-mjj2",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-xgh8-jp6q-p5x8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-254f-3936-288h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-jg86-v3jv-hrpm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-f2g6-542v-9j58",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-5xm2-6676-qcp9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-gg2r-wvfm-q9rx",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-332p-7hrc-92wf",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-4rr5-89j8-mwwm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-24rc-8hj2-v98c",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-4rm8-3hmm-39fg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-mrfp-p49p-3hf2",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-3j72-p6qg-6xp7",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-v9pv-5gc8-w2m6",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g4qv-2jxx-769h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g842-9rc4-69pw",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-9v9v-9qvf-h2hj",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g7cr-3p24-7wf7",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-p8hx-v2p6-rp84",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-78g4-xqwv-q3g8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-654x-cwwv-5j9c",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-5x8w-8jj5-q52h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4327",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4328",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4326",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4339",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4340",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4343",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4334",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4337",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4341",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4330",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4338",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4335",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4336",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4331",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4332",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4329",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4333",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4342",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4363",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-xcvg-w56q-r89m",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-wqgw-9xfh-qf2g",
+        [
+          "13.0.0"
+        ]
+      ]
+    ]
+  },
+  "pillow==12.2.0": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "pillow-12.2.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "pillow-12.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": [
+      "furo; extra == \"docs\"",
+      "olefile; extra == \"docs\"",
+      "sphinx>=8.2; extra == \"docs\"",
+      "sphinx-autobuild; extra == \"docs\"",
+      "sphinx-copybutton; extra == \"docs\"",
+      "sphinx-inline-tabs; extra == \"docs\"",
+      "sphinxext-opengraph; extra == \"docs\"",
+      "olefile; extra == \"fpx\"",
+      "olefile; extra == \"mic\"",
+      "arro3-compute; extra == \"test-arrow\"",
+      "arro3-core; extra == \"test-arrow\"",
+      "nanoarrow; extra == \"test-arrow\"",
+      "pyarrow; extra == \"test-arrow\"",
+      "check-manifest; extra == \"tests\"",
+      "coverage>=7.4.2; extra == \"tests\"",
+      "defusedxml; extra == \"tests\"",
+      "markdown2; extra == \"tests\"",
+      "olefile; extra == \"tests\"",
+      "packaging; extra == \"tests\"",
+      "pyroma>=5; extra == \"tests\"",
+      "pytest; extra == \"tests\"",
+      "pytest-cov; extra == \"tests\"",
+      "pytest-timeout; extra == \"tests\"",
+      "pytest-xdist; extra == \"tests\"",
+      "trove-classifiers>=2024.10.12; extra == \"tests\"",
+      "defusedxml; extra == \"xmp\""
+    ],
+    "advisories": [
+      [
+        "PYSEC-2026-2253",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2255",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2257",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2256",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2254",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3453",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3451",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3452",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-62p4-gmf7-7g93",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-5x94-69rx-g8h2",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-8v84-f9pq-wr9x",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-phj9-mv4w-65pm",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-45hq-cxwh-f6vc",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-xj96-63gp-2gmr",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-6r8x-57c9-28j4",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-fj7v-r99m-22gq",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-pg7v-jwj7-p798",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-jjj6-mw9f-p565",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-vjc4-5qp5-m44j",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-9hw9-ch79-4vh6",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3454",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3495",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3496",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3494",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-3493",
+        [
+          "12.3.0"
+        ]
+      ],
+      [
+        "GHSA-p4wg-p73j-c528",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-65qm-jvmh-6pqg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-58r4-6rv3-gfh8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-pchr-8j38-3x4p",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-q45j-58j2-45rg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-462x-pgg6-55fp",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-c6hw-5grf-ff96",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-vx6w-vv9f-6gvg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-7mwm-ghpf-9vrm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-w889-685w-c8fh",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-j4m9-6w36-pw47",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-27h8-gf7j-v5hc",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-fc9g-5qg7-mf45",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-cp9v-662q-vvx9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-22hg-r758-rrw9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-74r2-7ff9-mjj2",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-xgh8-jp6q-p5x8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-254f-3936-288h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-jg86-v3jv-hrpm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-f2g6-542v-9j58",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-5xm2-6676-qcp9",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-gg2r-wvfm-q9rx",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-332p-7hrc-92wf",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-4rr5-89j8-mwwm",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-24rc-8hj2-v98c",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-4rm8-3hmm-39fg",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-mrfp-p49p-3hf2",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-3j72-p6qg-6xp7",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-v9pv-5gc8-w2m6",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g4qv-2jxx-769h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g842-9rc4-69pw",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-9v9v-9qvf-h2hj",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-g7cr-3p24-7wf7",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-p8hx-v2p6-rp84",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-78g4-xqwv-q3g8",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-654x-cwwv-5j9c",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-5x8w-8jj5-q52h",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4327",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4328",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4326",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4339",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4340",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4343",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4334",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4337",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4341",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4330",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4338",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4335",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4336",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4331",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4332",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4329",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4333",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4342",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-4363",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-xcvg-w56q-r89m",
+        [
+          "13.0.0"
+        ]
+      ],
+      [
+        "GHSA-wqgw-9xfh-qf2g",
+        [
+          "13.0.0"
+        ]
+      ]
+    ]
+  },
+  "pillow==13.0.0": {
+    "status": 200,
+    "python": ">=3.11",
+    "mac_wheel": [
+      "pillow-13.0.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "linux_wheel": [
+      "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": [
+      "furo; extra == \"docs\"",
+      "olefile; extra == \"docs\"",
+      "sphinx>=8.2; extra == \"docs\"",
+      "sphinx-autobuild; extra == \"docs\"",
+      "sphinx-copybutton; extra == \"docs\"",
+      "sphinx-inline-tabs; extra == \"docs\"",
+      "sphinxext-opengraph; extra == \"docs\"",
+      "olefile; extra == \"fpx\"",
+      "olefile; extra == \"mic\"",
+      "arro3-compute; extra == \"test-arrow\"",
+      "arro3-core; extra == \"test-arrow\"",
+      "nanoarrow; extra == \"test-arrow\"",
+      "pyarrow; extra == \"test-arrow\"",
+      "coverage>=7.4.2; extra == \"tests\"",
+      "defusedxml; extra == \"tests\"",
+      "markdown2; extra == \"tests\"",
+      "olefile; extra == \"tests\"",
+      "packaging; extra == \"tests\"",
+      "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+      "pytest; extra == \"tests\"",
+      "pytest-cov; extra == \"tests\"",
+      "pytest-timeout; extra == \"tests\"",
+      "pytest-xdist; extra == \"tests\"",
+      "setuptools; extra == \"tests\"",
+      "trove-classifiers>=2024.10.12; extra == \"tests\"",
+      "defusedxml; extra == \"xmp\""
+    ],
+    "advisories": []
+  },
+  "anyio==4.14.2": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "anyio-4.14.2-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+      "idna>=2.8",
+      "typing_extensions>=4.5; python_version < \"3.13\"",
+      "trio>=0.32.0; extra == \"trio\""
+    ],
+    "advisories": []
+  },
+  "starlette==1.3.1": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "starlette-1.3.1-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\"",
+      "httpx2>=2.0.0; extra == \"full\"",
+      "httpx<0.29.0,>=0.27.0; extra == \"full\"",
+      "itsdangerous; extra == \"full\"",
+      "jinja2; extra == \"full\"",
+      "python-multipart>=0.0.18; extra == \"full\"",
+      "pyyaml; extra == \"full\""
+    ],
+    "advisories": []
+  },
+  "starlette==0.52.1": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "starlette-0.52.1-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\"",
+      "httpx<0.29.0,>=0.27.0; extra == \"full\"",
+      "itsdangerous; extra == \"full\"",
+      "jinja2; extra == \"full\"",
+      "python-multipart>=0.0.18; extra == \"full\"",
+      "pyyaml; extra == \"full\""
+    ],
+    "advisories": [
+      [
+        "PYSEC-2026-161",
+        [
+          "1.0.1"
+        ]
+      ],
+      [
+        "GHSA-86qp-5c8j-p5mr",
+        [
+          "1.0.1"
+        ]
+      ],
+      [
+        "GHSA-wqp7-x3pw-xc5r",
+        [
+          "1.1.0"
+        ]
+      ],
+      [
+        "GHSA-x746-7m8f-x49c",
+        [
+          "1.1.0"
+        ]
+      ],
+      [
+        "GHSA-82w8-qh3p-5jfq",
+        [
+          "1.3.1"
+        ]
+      ],
+      [
+        "GHSA-jp82-jpqv-5vv3",
+        [
+          "1.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-249",
+        [
+          "1.3.1"
+        ]
+      ],
+      [
+        "PYSEC-2026-248",
+        [
+          "1.3.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2281",
+        [
+          "1.1.0"
+        ]
+      ],
+      [
+        "PYSEC-2026-2280",
+        [
+          "1.1.0"
+        ]
+      ]
+    ]
+  },
+  "fastapi==0.128.0": {
+    "status": 200,
+    "python": ">=3.9",
+    "mac_wheel": [
+      "fastapi-0.128.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "starlette<0.51.0,>=0.40.0",
+      "pydantic>=2.7.0",
+      "typing-extensions>=4.8.0",
+      "annotated-doc>=0.0.2",
+      "fastapi-cli[standard]>=0.0.8; extra == \"standard\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+      "jinja2>=3.1.5; extra == \"standard\"",
+      "python-multipart>=0.0.18; extra == \"standard\"",
+      "email-validator>=2.0.0; extra == \"standard\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+      "pydantic-settings>=2.0.0; extra == \"standard\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+      "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.8; extra == \"standard-no-fastapi-cloud-cli\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+      "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+      "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "fastapi-cli[standard]>=0.0.8; extra == \"all\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+      "jinja2>=3.1.5; extra == \"all\"",
+      "python-multipart>=0.0.18; extra == \"all\"",
+      "itsdangerous>=1.1.0; extra == \"all\"",
+      "pyyaml>=5.3.1; extra == \"all\"",
+      "ujson!=4.0.2,!=4.1.0,!=4.2.0,!=4.3.0,!=5.0.0,!=5.1.0,>=4.0.1; extra == \"all\"",
+      "orjson>=3.2.1; extra == \"all\"",
+      "email-validator>=2.0.0; extra == \"all\"",
+      "uvicorn[standard]>=0.12.0; extra == \"all\"",
+      "pydantic-settings>=2.0.0; extra == \"all\"",
+      "pydantic-extra-types>=2.0.0; extra == \"all\""
+    ],
+    "advisories": []
+  },
+  "pygments==2.20.0": {
+    "status": 200,
+    "python": ">=3.9",
+    "mac_wheel": [
+      "pygments-2.20.0-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "colorama>=0.4.6; extra == \"windows-terminal\""
+    ],
+    "advisories": []
+  },
+  "pytest==9.0.3": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "pytest-9.0.3-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "colorama>=0.4; sys_platform == \"win32\"",
+      "exceptiongroup>=1; python_version < \"3.11\"",
+      "iniconfig>=1.0.1",
+      "packaging>=22",
+      "pluggy<2,>=1.5",
+      "pygments>=2.7.2",
+      "tomli>=1; python_version < \"3.11\"",
+      "argcomplete; extra == \"dev\"",
+      "attrs>=19.2; extra == \"dev\"",
+      "hypothesis>=3.56; extra == \"dev\"",
+      "mock; extra == \"dev\"",
+      "requests; extra == \"dev\"",
+      "setuptools; extra == \"dev\"",
+      "xmlschema; extra == \"dev\""
+    ],
+    "advisories": []
+  },
+  "python-dotenv==1.2.2": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "python_dotenv-1.2.2-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "click>=5.0; extra == \"cli\""
+    ],
+    "advisories": []
+  },
+  "filelock==4.2.1": {
+    "status": 200,
+    "python": ">=3.11",
+    "mac_wheel": [
+      "filelock-4.2.1-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": null,
+    "advisories": []
+  },
+  "virtualenv==21.14.10": {
+    "status": 200,
+    "python": ">=3.9",
+    "mac_wheel": [
+      "virtualenv-21.14.10-py3-none-any.whl"
+    ],
+    "linux_wheel": [],
+    "sdist": true,
+    "requires_dist": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2; python_version >= \"3.10\"",
+      "filelock<=3.19.1,>=3.19.1; python_version < \"3.10\"",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1",
+      "typing-extensions>=4.16; python_version < \"3.11\""
+    ],
+    "advisories": [
+      [
+        "PYSEC-2026-4402",
+        [
+          "21.14.13"
+        ]
+      ]
+    ]
+  },
+  "black==26.10.1": {
+    "status": 200,
+    "python": ">=3.10",
+    "mac_wheel": [
+      "black-26.10.1-cp312-cp312-macosx_10_13_x86_64.whl",
+      "black-26.10.1-py3-none-any.whl"
+    ],
+    "linux_wheel": [
+      "black-26.10.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "sdist": true,
+    "requires_dist": [
+      "click>=8.0.0",
+      "mypy-extensions>=0.4.3",
+      "packaging>=22.0",
+      "pathspec>=1.0.0",
+      "platformdirs>=2",
+      "pytokens~=0.4.0",
+      "tomli>=1.1.0; python_version < \"3.11\"",
+      "typing-extensions>=4.0.1; python_version < \"3.11\"",
+      "colorama>=0.4.3; extra == \"colorama\"",
+      "aiohttp>=3.10; extra == \"d\"",
+      "ipython>=7.8.0; extra == \"jupyter\"",
+      "tokenize-rt>=3.2.0; extra == \"jupyter\"",
+      "uvloop>=0.15.2; sys_platform != \"win32\" and extra == \"uvloop\"",
+      "winloop>=0.5.0; sys_platform == \"win32\" and extra == \"uvloop\""
+    ],
+    "advisories": []
+  }
+}

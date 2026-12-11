@@ -1,0 +1,7 @@
+{
+  "corrupt_results_controlled": true,
+  "uncaught": [],
+  "console_errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ]
+}

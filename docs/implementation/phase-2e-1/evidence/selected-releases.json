@@ -1,0 +1,452 @@
+{
+  "pillow==12.1.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "pillow-12.1.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "raw_pypi_records": 95,
+    "source": "https://pypi.org/pypi/pillow/12.1.0/json"
+  },
+  "pillow==12.3.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "pillow-12.3.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "raw_pypi_records": 58,
+    "source": "https://pypi.org/pypi/pillow/12.3.0/json"
+  },
+  "pillow==13.0.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "pillow-13.0.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/pillow/13.0.0/json"
+  },
+  "streamlit==1.54.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "altair!=5.4.0,!=5.4.1,<7,>=4.0",
+      "blinker<2,>=1.5.0",
+      "cachetools<7,>=5.5",
+      "click<9,>=7.0",
+      "gitpython!=3.1.19,<4,>=3.0.7",
+      "numpy<3,>=1.23",
+      "packaging>=20",
+      "pandas<3,>=1.4.0",
+      "pillow<13,>=7.1.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<7,>=3.20",
+      "pyarrow>=7.0",
+      "requests<3,>=2.27",
+      "tenacity<10,>=8.1.0",
+      "toml<2,>=0.10.1",
+      "tornado!=6.5.0,<7,>=6.0.3",
+      "typing-extensions<5,>=4.10.0"
+    ],
+    "compatible_intel_wheels": [
+      "streamlit-1.54.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/streamlit/1.54.0/json"
+  },
+  "streamlit==1.66.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [
+      "altair!=5.4.0,!=5.4.1,<7,>=5.0.0",
+      "click<9,>=7.0",
+      "numpy<3,>=1.25.0",
+      "packaging>=20",
+      "pandas<4,>=1.5.3",
+      "pillow<13,>=9.2.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<8,>=5.26.1",
+      "pyarrow!=25.0.0,<27,>=10.0.1",
+      "requests<3,>=2.27",
+      "typing-extensions<5,>=4.10.0",
+      "starlette<2,>=0.46.0",
+      "uvicorn<1,>=0.30.0",
+      "anyio<5,>=4.0.0",
+      "python-multipart<1,>=0.0.10",
+      "websockets<18,>=12.0.0",
+      "itsdangerous<3,>=2.1.2"
+    ],
+    "compatible_intel_wheels": [
+      "streamlit-1.66.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/streamlit/1.66.0/json"
+  },
+  "streamlit==1.66.1": {
+    "requires_python": ">=3.11",
+    "active_requirements": [
+      "altair!=5.4.0,!=5.4.1,<7,>=5.0.0",
+      "click<9,>=7.0",
+      "numpy<3,>=1.25.0",
+      "packaging>=20",
+      "pandas<4,>=1.5.3",
+      "pillow<14,>=9.2.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<8,>=5.26.1",
+      "pyarrow!=25.0.0,<27,>=10.0.1",
+      "requests<3,>=2.27",
+      "typing-extensions<5,>=4.10.0",
+      "starlette<2,>=0.46.0",
+      "uvicorn<1,>=0.30.0",
+      "anyio<5,>=4.0.0",
+      "python-multipart<1,>=0.0.10",
+      "websockets<18,>=12.0.0",
+      "itsdangerous<3,>=2.1.2"
+    ],
+    "compatible_intel_wheels": [
+      "streamlit-1.66.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/streamlit/1.66.1/json"
+  },
+  "streamlit==1.67.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [
+      "altair!=5.4.0,!=5.4.1,<7,>=5.0.0",
+      "click<9,>=7.0",
+      "numpy<3,>=1.25.0",
+      "packaging>=20",
+      "pandas<4,>=1.5.3",
+      "pillow<14,>=9.2.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<8,>=5.26.1",
+      "pyarrow!=25.0.0,<27,>=12.0.0",
+      "requests<3,>=2.27",
+      "typing-extensions<5,>=4.10.0",
+      "starlette<2,>=0.46.0",
+      "uvicorn<1,>=0.30.0",
+      "anyio<5,>=4.0.0",
+      "python-multipart<1,>=0.0.10",
+      "websockets<18,>=12.0.0",
+      "itsdangerous<3,>=2.1.2"
+    ],
+    "compatible_intel_wheels": [
+      "streamlit-1.67.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/streamlit/1.67.0/json"
+  },
+  "streamlit==1.68.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [
+      "altair!=5.4.0,!=5.4.1,<7,>=5.0.0",
+      "click<9,>=7.0",
+      "numpy<3,>=1.25.0",
+      "packaging>=20",
+      "pandas<4,>=1.5.3",
+      "pillow<14,>=9.2.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<8,>=5.26.1",
+      "pyarrow!=25.0.0,<27,>=12.0.0",
+      "requests<3,>=2.27",
+      "typing-extensions<5,>=4.10.0",
+      "starlette<2,>=0.46.0",
+      "uvicorn<1,>=0.30.0",
+      "anyio<5,>=4.0.0",
+      "python-multipart<1,>=0.0.10",
+      "websockets<18,>=12.0.0",
+      "itsdangerous<3,>=2.1.2"
+    ],
+    "compatible_intel_wheels": [
+      "streamlit-1.68.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/streamlit/1.68.0/json"
+  },
+  "starlette==0.50.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ],
+    "compatible_intel_wheels": [
+      "starlette-0.50.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 10,
+    "source": "https://pypi.org/pypi/starlette/0.50.0/json"
+  },
+  "starlette==1.0.1": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ],
+    "compatible_intel_wheels": [
+      "starlette-1.0.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 8,
+    "source": "https://pypi.org/pypi/starlette/1.0.1/json"
+  },
+  "starlette==1.1.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ],
+    "compatible_intel_wheels": [
+      "starlette-1.1.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 4,
+    "source": "https://pypi.org/pypi/starlette/1.1.0/json"
+  },
+  "starlette==1.3.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ],
+    "compatible_intel_wheels": [
+      "starlette-1.3.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 2,
+    "source": "https://pypi.org/pypi/starlette/1.3.0/json"
+  },
+  "starlette==1.3.1": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ],
+    "compatible_intel_wheels": [
+      "starlette-1.3.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/starlette/1.3.1/json"
+  },
+  "fastapi==0.128.0": {
+    "requires_python": ">=3.9",
+    "active_requirements": [
+      "starlette<0.51.0,>=0.40.0",
+      "pydantic>=2.7.0",
+      "typing-extensions>=4.8.0",
+      "annotated-doc>=0.0.2"
+    ],
+    "compatible_intel_wheels": [
+      "fastapi-0.128.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/fastapi/0.128.0/json"
+  },
+  "fastapi==0.132.1": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "starlette<1.0.0,>=0.40.0",
+      "pydantic>=2.7.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ],
+    "compatible_intel_wheels": [
+      "fastapi-0.132.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/fastapi/0.132.1/json"
+  },
+  "fastapi==0.133.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "starlette>=0.40.0",
+      "pydantic>=2.7.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ],
+    "compatible_intel_wheels": [
+      "fastapi-0.133.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/fastapi/0.133.0/json"
+  },
+  "filelock==3.20.3": {
+    "requires_python": ">=3.10",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "filelock-3.20.3-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 29,
+    "source": "https://pypi.org/pypi/filelock/3.20.3/json"
+  },
+  "filelock==4.2.1": {
+    "requires_python": ">=3.11",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "filelock-4.2.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 30,
+    "source": "https://pypi.org/pypi/filelock/4.2.1/json"
+  },
+  "filelock==4.3.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "filelock-4.3.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/filelock/4.3.0/json"
+  },
+  "filelock==4.4.2": {
+    "requires_python": ">=3.11",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "filelock-4.4.2-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/filelock/4.4.2/json"
+  },
+  "virtualenv==20.36.1": {
+    "requires_python": ">=3.8",
+    "active_requirements": [
+      "distlib<1,>=0.3.7",
+      "filelock<4,>=3.20.1; python_version >= \"3.10\"",
+      "platformdirs<5,>=3.9.1"
+    ],
+    "compatible_intel_wheels": [
+      "virtualenv-20.36.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 31,
+    "source": "https://pypi.org/pypi/virtualenv/20.36.1/json"
+  },
+  "virtualenv==21.14.13": {
+    "requires_python": ">=3.9",
+    "active_requirements": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2; python_version >= \"3.10\"",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1"
+    ],
+    "compatible_intel_wheels": [
+      "virtualenv-21.14.13-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/virtualenv/21.14.13/json"
+  },
+  "virtualenv==21.16.0": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1"
+    ],
+    "compatible_intel_wheels": [
+      "virtualenv-21.16.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/virtualenv/21.16.0/json"
+  },
+  "virtualenv==21.17.3": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1"
+    ],
+    "compatible_intel_wheels": [
+      "virtualenv-21.17.3-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/virtualenv/21.17.3/json"
+  },
+  "pre-commit==4.5.1": {
+    "requires_python": ">=3.10",
+    "active_requirements": [
+      "cfgv>=2.0.0",
+      "identify>=1.0.0",
+      "nodeenv>=0.11.1",
+      "pyyaml>=5.1",
+      "virtualenv>=20.10.0"
+    ],
+    "compatible_intel_wheels": [
+      "pre_commit-4.5.1-py2.py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/pre-commit/4.5.1/json"
+  },
+  "matplotlib==3.11.0": {
+    "requires_python": ">=3.11",
+    "active_requirements": [
+      "contourpy>=1.0.1",
+      "cycler>=0.10",
+      "fonttools>=4.22.0",
+      "kiwisolver>=1.3.1",
+      "numpy>=1.25",
+      "packaging>=20.0",
+      "pillow>=9",
+      "pyparsing>=3",
+      "python-dateutil>=2.7"
+    ],
+    "compatible_intel_wheels": [
+      "matplotlib-3.11.0-cp312-cp312-macosx_10_13_x86_64.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/matplotlib/3.11.0/json"
+  },
+  "distlib==0.4.3": {
+    "requires_python": null,
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "distlib-0.4.3-py2.py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/distlib/0.4.3/json"
+  },
+  "packaging==26.3": {
+    "requires_python": ">=3.9",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "packaging-26.3-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/packaging/26.3/json"
+  },
+  "python-discovery==1.6.1": {
+    "requires_python": ">=3.8",
+    "active_requirements": [
+      "filelock>=3.15.4"
+    ],
+    "compatible_intel_wheels": [
+      "python_discovery-1.6.1-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/python-discovery/1.6.1/json"
+  },
+  "python-multipart==0.0.30": {
+    "requires_python": ">=3.10",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "python_multipart-0.0.30-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 2,
+    "source": "https://pypi.org/pypi/python-multipart/0.0.30/json"
+  },
+  "python-multipart==0.0.31": {
+    "requires_python": ">=3.10",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "python_multipart-0.0.31-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/python-multipart/0.0.31/json"
+  },
+  "itsdangerous==2.2.0": {
+    "requires_python": ">=3.8",
+    "active_requirements": [],
+    "compatible_intel_wheels": [
+      "itsdangerous-2.2.0-py3-none-any.whl"
+    ],
+    "raw_pypi_records": 0,
+    "source": "https://pypi.org/pypi/itsdangerous/2.2.0/json"
+  }
+}

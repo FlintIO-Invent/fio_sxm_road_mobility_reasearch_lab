@@ -1,0 +1,78 @@
+{
+  "blinker": {
+    "before": "1.9.0",
+    "after": null
+  },
+  "cachetools": {
+    "before": "6.2.4",
+    "after": null
+  },
+  "distlib": {
+    "before": "0.4.0",
+    "after": "0.4.3"
+  },
+  "fastapi": {
+    "before": "0.128.0",
+    "after": "0.133.0"
+  },
+  "filelock": {
+    "before": "3.20.3",
+    "after": "4.4.2"
+  },
+  "gitdb": {
+    "before": "4.0.12",
+    "after": null
+  },
+  "gitpython": {
+    "before": "3.2.1",
+    "after": null
+  },
+  "itsdangerous": {
+    "before": null,
+    "after": "2.2.0"
+  },
+  "packaging": {
+    "before": "25.0",
+    "after": "26.3"
+  },
+  "pillow": {
+    "before": "12.1.0",
+    "after": "13.0.0"
+  },
+  "python-discovery": {
+    "before": null,
+    "after": "1.6.1"
+  },
+  "python-multipart": {
+    "before": null,
+    "after": "0.0.31"
+  },
+  "smmap": {
+    "before": "5.0.2",
+    "after": null
+  },
+  "starlette": {
+    "before": "0.50.0",
+    "after": "1.3.1"
+  },
+  "streamlit": {
+    "before": "1.54.0",
+    "after": "1.66.1"
+  },
+  "tenacity": {
+    "before": "9.1.2",
+    "after": null
+  },
+  "toml": {
+    "before": "0.10.2",
+    "after": null
+  },
+  "tornado": {
+    "before": "6.6.1",
+    "after": null
+  },
+  "virtualenv": {
+    "before": "20.36.1",
+    "after": "21.17.3"
+  }
+}

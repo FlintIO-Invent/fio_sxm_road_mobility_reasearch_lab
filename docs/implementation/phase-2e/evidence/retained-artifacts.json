@@ -1,0 +1,25 @@
+{
+  "phase_2a": {
+    "classification": {
+      "legacy": 5
+    },
+    "parquet_files_decoded": 13,
+    "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+    "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb"
+  },
+  "phase_2b": {
+    "validated_publications": 5,
+    "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb"
+  },
+  "phase_2c": {
+    "validated_publications": 5,
+    "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb"
+  },
+  "phase_2d": {
+    "validated_publications": 5,
+    "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb"
+  },
+  "tracked_historical": {
+    "legacy": 22
+  }
+}

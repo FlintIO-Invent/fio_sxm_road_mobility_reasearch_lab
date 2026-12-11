@@ -1,0 +1,63 @@
+--- check_browser.py
++++ check_browser.py
+@@ -66,9 +66,26 @@
+     return sidebar
+ 
+ 
++
++def verify_selector(page, value):
++    control = page.get_by_test_id("stSidebar").get_by_role("combobox", include_hidden=True)
++    proof = control.evaluate("""field => {
++        const group = field.parentElement;
++        return {value: field.value, foreground: getComputedStyle(field).color,
++                background: getComputedStyle(group).backgroundColor,
++                icon: getComputedStyle(group.querySelector('svg')).fill};
++    }""")
++    assert value in proof["value"], proof
++    assert proof["foreground"] == proof["icon"] == "rgb(11, 15, 25)", proof
++    assert proof["foreground"] != proof["background"], proof
++    return proof
++
++
+ def choose_baseline(page, value):
+     open_sidebar(page).get_by_role("combobox").click()
+     page.get_by_role("option", name=value).click()
++    page.get_by_test_id("stMain").get_by_text(re.compile(value.split()[0] + " requested")).first.wait_for()
++    verify_selector(page, value)
+ 
+ 
+ def use_page(page, title):
+@@ -104,7 +121,7 @@
+     browser_version = browser.version
+     for width, height in ((1440, 1050), (768, 1024), (390, 844)):
+         page = browser.new_page(viewport={"width": width, "height": height})
+-        page.set_default_timeout(45000)
++        page.set_default_timeout(90000)
+         protect(page)
+         page.goto(args.url, timeout=45000)
+         page.get_by_role("heading", level=1).first.wait_for()
+@@ -124,6 +141,8 @@
+             entry = {"width": width, "page": slug, "seconds": perf_counter() - start, **sizes}
+             if not args.before:
+                 assert sizes["document"] <= width and sizes["main"] <= width, entry
++            if width >= 768 and not args.before:
++                entry["baseline_selector"] = verify_selector(page, "25,000 veh")
+             page.screenshot(path=args.output / f"{width}-{slug}.png", animations="disabled")
+ 
+             if slug in {"network-performance", "network-improvements"}:
+@@ -155,9 +174,12 @@
+                     )
+                     if width == 1440:
+                         # Keyboard-operate the browser's native radio control.
+-                        radio = main.get_by_role("radio", name="Local map")
+-                        radio.focus()
+-                        radio.press("ArrowRight")
++                        if slug == "network-performance":
++                            radio = main.get_by_role("radio", name="Local map")
++                            radio.focus()
++                            radio.press("ArrowRight")
++                        else:
++                            main.get_by_text("MapLibre", exact=True).click()
+                         chart.locator("canvas.maplibregl-canvas").wait_for()
+                         entry["maplibre_traces"] = inspect_plot(chart)
+                         assert all(

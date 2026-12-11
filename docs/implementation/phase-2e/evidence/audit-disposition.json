@@ -1,0 +1,437 @@
+{
+  "resolved": [
+    {
+      "package": "anyio",
+      "locked_version": "4.12.1",
+      "advisories": "CVE-2026-63374 GHSA-82r6-8w77-94w6 PYSEC-2026-4025",
+      "severity": "CRITICAL"
+    },
+    {
+      "package": "anyio",
+      "locked_version": "4.12.1",
+      "advisories": "CVE-2026-64847 GHSA-5p39-cfhj-2xmp PYSEC-2026-4024",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "black",
+      "locked_version": "25.12.0",
+      "advisories": "CVE-2026-114134 GHSA-cg8m-r9f2-5wm2",
+      "severity": "HIGH"
+    },
+    {
+      "package": "black",
+      "locked_version": "25.12.0",
+      "advisories": "CVE-2026-31900 GHSA-v53h-f6m7-xcgm PYSEC-2026-2120",
+      "severity": "HIGH"
+    },
+    {
+      "package": "black",
+      "locked_version": "25.12.0",
+      "advisories": "CVE-2026-32274 GHSA-3936-cmfr-pm3m PYSEC-2026-2121",
+      "severity": "HIGH"
+    },
+    {
+      "package": "certifi",
+      "locked_version": "2026.1.4",
+      "advisories": "GHSA-6q48-6c7w-9gw2 PYSEC-2026-4320",
+      "severity": "CRITICAL"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-110855 GHSA-fx3j-rwgx-fr94",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-110856 GHSA-m64x-33q8-m5h7",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-110857 GHSA-w8jc-g24h-crhw",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-110858 GHSA-f9j4-qggq-h239",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-110859 GHSA-23mf-xhv8-69c2",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-114145 GHSA-83vg-56qc-22m7",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-42215 GHSA-rpm5-65cw-6hj4 PYSEC-2026-2160",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-42284 GHSA-x2qx-6953-8485 PYSEC-2026-2161",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-44243 GHSA-7545-fcxq-7j24 PYSEC-2026-2162",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-44244 GHSA-v87r-6q3f-2j67 PYSEC-2026-2163",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-67323 GHSA-956x-8gvw-wg5v PYSEC-2026-3839",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-67325 GHSA-2f96-g7mh-g2hx PYSEC-2026-3836",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-67326 GHSA-mv93-w799-cj2w PYSEC-2026-3980",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-69097 GHSA-3rp5-jjmw-4wv2 PYSEC-2026-3981",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73619 GHSA-539m-9xh6-q6rr PYSEC-2026-3948",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73620 GHSA-3f7w-8rr8-f37f PYSEC-2026-3949",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73621 GHSA-p538-c434-8v24 PYSEC-2026-3950",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73622 GHSA-94p4-4cq8-9g67 PYSEC-2026-3951",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73623 GHSA-6p8h-3wgx-97gf PYSEC-2026-3952",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73624 GHSA-fjr4-x663-mwxc PYSEC-2026-3995",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-73625 GHSA-r9mr-m37c-5fr3 PYSEC-2026-3953",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76217 GHSA-hh9p-6wh2-4mfc PYSEC-2026-3841",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76218 GHSA-9rj7-rf2p-w77r PYSEC-2026-3840",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76219 GHSA-4gmw-gg2m-w46p PYSEC-2026-3838",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76220 GHSA-wvpp-8hx9-p66j PYSEC-2026-3843",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76221 GHSA-jm78-9fvv-mhgr PYSEC-2026-3783",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-76222 GHSA-hmq2-w58f-27jc PYSEC-2026-3784",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-78675 GHSA-7833-fr7j-v32q PYSEC-2026-3785",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-78676 GHSA-284h-m62q-gf8w PYSEC-2026-3786",
+      "severity": "CRITICAL"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-78677 GHSA-8mcc-hrx5-hvxc PYSEC-2026-3787",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-78678 GHSA-5xxx-qhh7-9287 PYSEC-2026-3788",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-78679 GHSA-3wxw-xv34-2frg PYSEC-2026-3837",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-87817 GHSA-239g-whfq-7xj9 PYSEC-2026-3982",
+      "severity": "HIGH"
+    },
+    {
+      "package": "gitpython",
+      "locked_version": "3.1.46",
+      "advisories": "CVE-2026-87819 GHSA-g5vv-9gxw-82hx PYSEC-2026-3984",
+      "severity": "HIGH"
+    },
+    {
+      "package": "idna",
+      "locked_version": "3.11",
+      "advisories": "CVE-2026-45409 GHSA-65pc-fj4g-8rjx PYSEC-2026-215",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "lxml",
+      "locked_version": "6.0.2",
+      "advisories": "CVE-2026-41066 GHSA-vfmq-68hx-4jfw PYSEC-2026-87",
+      "severity": "HIGH"
+    },
+    {
+      "package": "protobuf",
+      "locked_version": "6.33.4",
+      "advisories": "CVE-2026-0994 GHSA-7gcm-g887-7qv7 PYSEC-2026-1805",
+      "severity": "HIGH"
+    },
+    {
+      "package": "pyarrow",
+      "locked_version": "22.0.0",
+      "advisories": "CVE-2026-25087 GHSA-rgxp-2hwp-jwgg PYSEC-2026-113",
+      "severity": "HIGH"
+    },
+    {
+      "package": "pydantic-settings",
+      "locked_version": "2.12.0",
+      "advisories": "CVE-2026-58203 GHSA-4xgf-cpjx-pc3j",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "pygments",
+      "locked_version": "2.19.2",
+      "advisories": "CVE-2026-4539 GHSA-5239-wwwm-4pmq PYSEC-2026-2987",
+      "severity": "LOW"
+    },
+    {
+      "package": "pytest",
+      "locked_version": "9.0.2",
+      "advisories": "CVE-2025-71176 GHSA-6w46-j5rx-g56g PYSEC-2026-1845",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "python-dotenv",
+      "locked_version": "1.2.1",
+      "advisories": "CVE-2026-28684 GHSA-mf9w-mj56-hr94 PYSEC-2026-2270",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "requests",
+      "locked_version": "2.32.5",
+      "advisories": "CVE-2026-25645 GHSA-gc5v-m9x4-r6x2 PYSEC-2026-2275",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "streamlit",
+      "locked_version": "1.53.0",
+      "advisories": "CVE-2026-10804 GHSA-vqwp-45wm-r9r5 PYSEC-2026-212",
+      "severity": "LOW"
+    },
+    {
+      "package": "streamlit",
+      "locked_version": "1.53.0",
+      "advisories": "CVE-2026-33682 GHSA-7p48-42j8-8846 PYSEC-2026-2285",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-115927 GHSA-r4j5-9xpp-3985",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-116577 GHSA-pcg2-g6cj-q92c",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-116578 GHSA-pw9p-v7r6-gx4p",
+      "severity": "LOW"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-126347 GHSA-5cjw-f85j-cv6r",
+      "severity": "LOW"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-31958 GHSA-qjxf-f2mg-c6mc PYSEC-2026-140",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-35536 GHSA-78cv-mqj4-43f7 GHSA-fqwm-6jpj-5wxc PYSEC-2026-2287",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-49853 GHSA-3x9g-8vmp-wqvf PYSEC-2026-3387",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-49854 GHSA-cx3h-4qpv-8hc9 PYSEC-2026-3388",
+      "severity": "LOW"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-49855 GHSA-mgf9-4vpg-hj56 PYSEC-2026-3389",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "CVE-2026-82397 GHSA-mpf4-983q-p7j4 PYSEC-2026-3928",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "GHSA-3hv7-mjh2-fv65",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "GHSA-8423-8fgw-73vq",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "GHSA-c2m8-h5v5-343r",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "GHSA-chx6-46f5-w4vp",
+      "severity": "HIGH"
+    },
+    {
+      "package": "tornado",
+      "locked_version": "6.5.4",
+      "advisories": "GHSA-pw6j-qg29-8w7f",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "urllib3",
+      "locked_version": "2.6.3",
+      "advisories": "CVE-2026-44431 GHSA-qccp-gfcp-xxvc PYSEC-2026-141",
+      "severity": "HIGH"
+    },
+    {
+      "package": "urllib3",
+      "locked_version": "2.6.3",
+      "advisories": "CVE-2026-44432 GHSA-mf9v-mfxr-j63j PYSEC-2026-142",
+      "severity": "HIGH"
+    },
+    {
+      "package": "urllib3",
+      "locked_version": "2.6.3",
+      "advisories": "CVE-2026-97687 GHSA-8988-9cw3-xx77 PYSEC-2026-4175",
+      "severity": "HIGH"
+    },
+    {
+      "package": "urllib3",
+      "locked_version": "2.6.3",
+      "advisories": "CVE-2026-97688 GHSA-gh4c-6fx4-qh6g PYSEC-2026-4176",
+      "severity": "MODERATE"
+    },
+    {
+      "package": "urllib3",
+      "locked_version": "2.6.3",
+      "advisories": "CVE-2026-97689 GHSA-vxq7-64xx-v4gw PYSEC-2026-4177",
+      "severity": "HIGH"
+    }
+  ],
+  "introduced": [],
+  "resolved_severity": {
+    "CRITICAL": 3,
+    "MODERATE": 20,
+    "HIGH": 43,
+    "LOW": 5
+  }
+}

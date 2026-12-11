@@ -1,0 +1,401 @@
+{
+  "browser": "150.0.7871.125",
+  "pages": [
+    {
+      "width": 1440,
+      "page": "executive-summary",
+      "seconds": 35.044006873,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "page": "network-performance",
+      "seconds": 9.05303775099999,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Ranked bottleneck segments",
+          "type": "scatter",
+          "count": 321,
+          "labels": 321,
+          "sample": [
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93",
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93"
+          ],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ],
+      "maplibre_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermap",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Ranked bottleneck segments",
+          "type": "scattermap",
+          "count": 321,
+          "labels": 321,
+          "sample": [
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93",
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93"
+          ],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "peak-hour-demand",
+      "seconds": 8.415415639000003,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "page": "network-improvements",
+      "seconds": 8.491547714999996,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scatter",
+          "count": 3,
+          "labels": 3,
+          "sample": [
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ],
+      "maplibre_traces": [
+        {
+          "name": "Road network",
+          "type": "scattermap",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scattermap",
+          "count": 3,
+          "labels": 3,
+          "sample": [
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "evidence-limitations",
+      "seconds": 12.351600492000017,
+      "document": 1440,
+      "main": 1140,
+      "viewport": 1440
+    },
+    {
+      "width": 768,
+      "page": "executive-summary",
+      "seconds": 17.004444740999986,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "page": "network-performance",
+      "seconds": 7.3711025310000196,
+      "document": 768,
+      "main": 468,
+      "viewport": 768,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Ranked bottleneck segments",
+          "type": "scatter",
+          "count": 321,
+          "labels": 321,
+          "sample": [
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93",
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93"
+          ],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "page": "peak-hour-demand",
+      "seconds": 11.91533832500005,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "page": "network-improvements",
+      "seconds": 6.261858916000051,
+      "document": 768,
+      "main": 468,
+      "viewport": 768,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scatter",
+          "count": 3,
+          "labels": 3,
+          "sample": [
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "page": "evidence-limitations",
+      "seconds": 4.383998073000043,
+      "document": 768,
+      "main": 468,
+      "viewport": 768
+    },
+    {
+      "width": 390,
+      "page": "executive-summary",
+      "seconds": 12.494319216999997,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "page": "network-performance",
+      "seconds": 6.727403059000039,
+      "document": 390,
+      "main": 390,
+      "viewport": 390,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Ranked bottleneck segments",
+          "type": "scatter",
+          "count": 321,
+          "labels": 321,
+          "sample": [
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93",
+            "A.J.C. Brouwersweg<br>Congestion delay: 507.1 veh-h per model hour<br>Flow / capacity: 1.93"
+          ],
+          "x": [
+            -63.0790767,
+            -63.0790455,
+            -63.0787216,
+            -63.0786838
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "peak-hour-demand",
+      "seconds": 6.5001349480000385,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "page": "network-improvements",
+      "seconds": 6.1806986720000054,
+      "document": 390,
+      "main": 390,
+      "viewport": 390,
+      "initial_traces": [
+        {
+          "name": "Road network",
+          "type": "scatter",
+          "count": 31621,
+          "labels": 31621,
+          "sample": [
+            "Peter John Road",
+            "Peter John Road"
+          ],
+          "x": [
+            -63.084156,
+            -63.0834536,
+            -63.0833839,
+            -63.0833306
+          ]
+        },
+        {
+          "name": "Indicative connection",
+          "type": "scatter",
+          "count": 3,
+          "labels": 3,
+          "sample": [
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m",
+            "Connection near A.J.C. Brouwersweg<br>Schematic straight-line distance: 137 m"
+          ],
+          "x": [
+            -63.0709158,
+            -63.0696827,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "evidence-limitations",
+      "seconds": 4.336032396000007,
+      "document": 390,
+      "main": 390,
+      "viewport": 390
+    }
+  ],
+  "uncaught": [],
+  "console_errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "blocked_hosts": [
+    "fonts.gstatic.com"
+  ],
+  "http_errors": []
+}

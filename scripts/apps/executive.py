@@ -58,7 +58,8 @@ EXECUTIVE_CSS = """
         color: #f3f6ff;
     }
 
-    [data-testid="stSidebar"] [data-baseweb="select"] * {
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [role="group"] * {
         color: #0b0f19 !important;
     }
 

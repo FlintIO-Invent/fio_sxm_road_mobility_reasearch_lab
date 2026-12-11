@@ -1,0 +1,7 @@
+2026-12-11 09:28:58.064 | INFO     | __main__:main:25 - Verified graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc in <phase-2e-1>/final-data/processed/base
+2026-12-11 09:29:27.173 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239 graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc status converged gap 0.00948417
+2026-12-11 09:29:42.579 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132928627384Z_558545a74c7040c88eed0ccb634f47c9 graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc status converged gap 0.00967997
+2026-12-11 09:29:49.611 | WARNING  | sxm_mobility.scenarios.runner:compare_case:163 - Scenario failed: capacity increase fraction must be finite and nonnegative, got -1
+2026-12-11 09:31:01.282 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 4 matched network cases to <phase-2e-1>/final-data/processed/runs/scenarios__20261211T132947229132Z_e10286fce02449c0a7620f3fc0b1e876
+2026-12-11 09:38:48.887 | INFO     | sxm_mobility.experiments.run_demand_reduction:_run:114 - Saved 3 demand cases to <phase-2e-1>/final-data/processed/runs/demand_reduction__20261211T133802718583Z_fe28e2b280e343cc926578824f3f8d19
+2026-12-11 09:39:44.467 | INFO     | sxm_mobility.experiments.run_bottleneck_bypass:_run:305 - Saved 1 bypass cases to <phase-2e-1>/final-data/processed/runs/bottleneck_bypass__20261211T133850762268Z_6db928d1c0be432186d1fbb4f6fceb01

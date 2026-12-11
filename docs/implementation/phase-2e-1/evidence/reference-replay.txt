@@ -1,0 +1,8 @@
+Matplotlib is building the font cache; this may take a moment.
+2026-12-11 09:23:48.015 | INFO     | __main__:main:25 - Verified graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc in <phase-2e-1>/reference-data/processed/base
+2026-12-11 09:24:44.990 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132352313703Z_52e31af863bf434ba85b12a6b2d37526 graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc status converged gap 0.00948417
+2026-12-11 09:25:12.692 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132448088886Z_059b32b676934fd990e554e01dd8e7f1 graph 0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc status converged gap 0.00967997
+2026-12-11 09:25:25.025 | WARNING  | sxm_mobility.scenarios.runner:compare_case:163 - Scenario failed: capacity increase fraction must be finite and nonnegative, got -1
+2026-12-11 09:27:53.708 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 4 matched network cases to <phase-2e-1>/reference-data/processed/runs/scenarios__20261211T132520875609Z_fee80104642e4f0a93dc4a48c7c8b045
+2026-12-11 09:28:41.167 | INFO     | sxm_mobility.experiments.run_demand_reduction:_run:114 - Saved 3 demand cases to <phase-2e-1>/reference-data/processed/runs/demand_reduction__20261211T132756381545Z_eb743ed7472c493f97e78a95de03eccf
+2026-12-11 09:38:34.156 | INFO     | sxm_mobility.experiments.run_bottleneck_bypass:_run:305 - Saved 1 bypass cases to <phase-2e-1>/reference-data/processed/runs/bottleneck_bypass__20261211T133802736294Z_917a35cfe5ce47589d41a9ec989be48f

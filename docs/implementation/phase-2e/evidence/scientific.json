@@ -1,0 +1,182 @@
+{
+  "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+  "nodes": 1961,
+  "directed_edges": 4419,
+  "graph_serialization": {
+    "graph.gpickle": {
+      "same_bytes": true,
+      "reference_sha256": "134f7f9b57a6287a0cf9bad3e6b4e8959e5adb519b9735b4cfffe60da08a6159",
+      "candidate_sha256": "134f7f9b57a6287a0cf9bad3e6b4e8959e5adb519b9735b4cfffe60da08a6159"
+    },
+    "graph.graphml": {
+      "same_bytes": true,
+      "reference_sha256": "ffeace34d850866c5af1e644584efabb41b55879106c3416e33fb98c55cdc1f1",
+      "candidate_sha256": "ffeace34d850866c5af1e644584efabb41b55879106c3416e33fb98c55cdc1f1"
+    },
+    "nodes.parquet": {
+      "same_bytes": false,
+      "reference_sha256": "ab550b3068e5bb3822a88c9818da3ab8feb3bf50a695181a1c72401c9133f0f0",
+      "candidate_sha256": "7f61f20a2dc50efdd589f23b01a97a80e45faa86ee69ccba06d8ee42caf4e11f",
+      "reference_writer": "parquet-cpp-arrow version 22.0.0",
+      "candidate_writer": "parquet-cpp-arrow version 23.0.1"
+    },
+    "edges.parquet": {
+      "same_bytes": false,
+      "reference_sha256": "842dfb570f319b4e0fa326f4c7472f890242a0ebf5deaf0f5ba7d29dc8beeb55",
+      "candidate_sha256": "678d41aa36435741cde775d31eaa1cf59fd85e12f3907db31f1d5ec688c8d2bf",
+      "reference_writer": "parquet-cpp-arrow version 22.0.0",
+      "candidate_writer": "parquet-cpp-arrow version 23.0.1"
+    },
+    "graph-bundle.json": {
+      "same_bytes": false,
+      "reference_sha256": "e152bb99036889d1de0379626d769788e271000481883a525f4a0a24c19cfbba",
+      "candidate_sha256": "f73a46e5c54716e0f7b28a4230cee8a09f24d8d78d4862f52aac77b0e58df612"
+    }
+  },
+  "repeat_candidate_serialization": {
+    "graph.gpickle": {
+      "same_bytes": true,
+      "reference_sha256": "134f7f9b57a6287a0cf9bad3e6b4e8959e5adb519b9735b4cfffe60da08a6159",
+      "candidate_sha256": "134f7f9b57a6287a0cf9bad3e6b4e8959e5adb519b9735b4cfffe60da08a6159"
+    },
+    "graph.graphml": {
+      "same_bytes": true,
+      "reference_sha256": "ffeace34d850866c5af1e644584efabb41b55879106c3416e33fb98c55cdc1f1",
+      "candidate_sha256": "ffeace34d850866c5af1e644584efabb41b55879106c3416e33fb98c55cdc1f1"
+    },
+    "nodes.parquet": {
+      "same_bytes": true,
+      "reference_sha256": "7f61f20a2dc50efdd589f23b01a97a80e45faa86ee69ccba06d8ee42caf4e11f",
+      "candidate_sha256": "7f61f20a2dc50efdd589f23b01a97a80e45faa86ee69ccba06d8ee42caf4e11f",
+      "reference_writer": "parquet-cpp-arrow version 23.0.1",
+      "candidate_writer": "parquet-cpp-arrow version 23.0.1"
+    },
+    "edges.parquet": {
+      "same_bytes": true,
+      "reference_sha256": "678d41aa36435741cde775d31eaa1cf59fd85e12f3907db31f1d5ec688c8d2bf",
+      "candidate_sha256": "678d41aa36435741cde775d31eaa1cf59fd85e12f3907db31f1d5ec688c8d2bf",
+      "reference_writer": "parquet-cpp-arrow version 23.0.1",
+      "candidate_writer": "parquet-cpp-arrow version 23.0.1"
+    },
+    "graph-bundle.json": {
+      "same_bytes": true,
+      "reference_sha256": "f73a46e5c54716e0f7b28a4230cee8a09f24d8d78d4862f52aac77b0e58df612",
+      "candidate_sha256": "f73a46e5c54716e0f7b28a4230cee8a09f24d8d78d4862f52aac77b0e58df612"
+    }
+  },
+  "baselines": [
+    {
+      "requested_veh_h": 25000,
+      "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+      "demand": {
+        "requested_rows": 250,
+        "served_rows": 250,
+        "unserved_rows": 0,
+        "zero_demand_rows": 0,
+        "same_node_rows": 0,
+        "requested_demand_vph": 25000.0,
+        "served_demand_vph": 25000.0,
+        "unserved_demand_vph": 0.0,
+        "unserved": []
+      },
+      "solver_diagnostics": {
+        "iterations": 29,
+        "status": "converged",
+        "converged": true,
+        "relative_gap": 0.009484165483528977,
+        "system_cost_veh_seconds_per_hour": 30403548.255885333,
+        "shortest_path_cost_veh_seconds_per_hour": 30115195.972940058,
+        "max_node_residual_vph": 2.5437429940211587e-12,
+        "balance_tolerance_vph": 2.5e-06
+      },
+      "kpis": {
+        "requested_demand_vph": 25000.0,
+        "served_demand_vph": 25000.0,
+        "unserved_demand_vph": 0.0,
+        "tstt": 8445.43007107926,
+        "delay": 3977.222848839288,
+        "avg_travel_time_min": 20.269032170590226,
+        "avg_delay_min": 9.545334837214291,
+        "average_population": "served_demand"
+      },
+      "exact_tables": [
+        "results_baseline.parquet",
+        "baseline_bottlenecks.parquet",
+        "edge_results.parquet"
+      ]
+    },
+    {
+      "requested_veh_h": 18000,
+      "od_id": "da8b79e99c8420526cda7d29f23dd065ec173309d3d43d745c51569ad308a86a",
+      "demand": {
+        "requested_rows": 250,
+        "served_rows": 250,
+        "unserved_rows": 0,
+        "zero_demand_rows": 0,
+        "same_node_rows": 0,
+        "requested_demand_vph": 18000.0,
+        "served_demand_vph": 18000.0,
+        "unserved_demand_vph": 0.0,
+        "unserved": []
+      },
+      "solver_diagnostics": {
+        "iterations": 18,
+        "status": "converged",
+        "converged": true,
+        "relative_gap": 0.009679973095433184,
+        "system_cost_veh_seconds_per_hour": 17149768.97533579,
+        "shortest_path_cost_veh_seconds_per_hour": 16983759.673061647,
+        "max_node_residual_vph": 1.4210854715202004e-12,
+        "balance_tolerance_vph": 1.8000000000000001e-06
+      },
+      "kpis": {
+        "requested_demand_vph": 18000.0,
+        "served_demand_vph": 18000.0,
+        "unserved_demand_vph": 0.0,
+        "tstt": 4763.824715371054,
+        "delay": 1616.764025280265,
+        "avg_travel_time_min": 15.87941571790351,
+        "avg_delay_min": 5.3892134176008835,
+        "average_population": "served_demand"
+      },
+      "exact_tables": [
+        "results_baseline.parquet",
+        "baseline_bottlenecks.parquet",
+        "edge_results.parquet"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "experiment": "scenarios",
+      "case_status_counts": {
+        "comparable": 2,
+        "failed": 1,
+        "non_comparable_unserved": 1
+      },
+      "exact_table_rows": {
+        "results_scenarios.parquet": 4,
+        "scenario_details.parquet": 4
+      }
+    },
+    {
+      "experiment": "demand_reduction",
+      "case_status_counts": {
+        "comparable_with_demand_change": 3
+      },
+      "exact_table_rows": {
+        "results_solution_experiment_path.parquet": 3
+      }
+    },
+    {
+      "experiment": "bottleneck_bypass",
+      "case_status_counts": {
+        "comparable": 1
+      },
+      "exact_table_rows": {
+        "bottleneck_bypass_experiment_path.parquet": 1,
+        "bottleneck_bypass_edge_experiment_path.parquet": 1
+      }
+    }
+  ]
+}

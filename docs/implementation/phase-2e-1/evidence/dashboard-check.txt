@@ -1,0 +1,202 @@
+Using CPython 3.12.16
+Resolved 130 packages in 57ms
+Using CPython 3.12.16
+Creating virtual environment at: <phase-2e-1>/env-dashboard
+Resolved 130 packages in 10ms
+   Building mobility-graph-lab @ file://<phase-2e-1>/dashboard
+Downloading pillow (5.3MiB)
+Downloading streamlit (9.9MiB)
+      Built mobility-graph-lab @ file://<phase-2e-1>/dashboard
+ Downloaded pillow
+ Downloaded streamlit
+Prepared 7 packages in 7.28s
+Installed 108 packages in 1.26s
+ + altair==6.0.0
+ + annotated-doc==0.0.4
+ + annotated-types==0.7.0
+ + anyio==4.14.2
+ + asttokens==3.0.2
+ + attrs==25.4.0
+ + branca==0.8.2
+ + certifi==2026.10.18
+ + cfgv==3.5.0
+ + charset-normalizer==3.4.4
+ + click==8.3.1
+ + contourpy==1.3.3
+ + coverage==7.13.1
+ + cycler==0.12.1
+ + decorator==5.3.1
+ + distlib==0.4.0
+ + duckdb==1.4.3
+ + executing==2.2.1
+ + fastapi==0.133.0
+ + filelock==3.20.3
+ + folium==0.20.0
+ + fonttools==4.63.0
+ + h11==0.16.0
+ + httptools==0.7.1
+ + identify==2.6.16
+ + idna==3.15
+ + iniconfig==2.3.0
+ + ipython==9.15.0
+ + ipython-pygments-lexers==1.1.1
+ + itsdangerous==2.2.0
+ + jedi==0.20.0
+ + jinja2==3.1.6
+ + joblib==1.5.3
+ + jsonpickle==4.1.2
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.0
+ + librt==0.7.8
+ + loguru==0.7.3
+ + mapclassify==2.10.0
+ + markdown-it-py==4.0.0
+ + markupsafe==3.0.3
+ + matplotlib==3.11.0
+ + matplotlib-inline==0.2.2
+ + mdurl==0.1.2
+ + mobility-graph-lab==0.1.0 (from file://<phase-2e-1>/dashboard)
+ + mypy==1.19.1
+ + mypy-extensions==1.1.0
+ + narwhals==2.15.0
+ + networkx==3.6.1
+ + nodeenv==1.10.0
+ + numpy==2.4.1
+ + packaging==25.0
+ + pandas==2.3.3
+ + parso==0.8.7
+ + pathspec==1.0.3
+ + pexpect==4.9.0
+ + pillow==13.0.0
+ + platformdirs==4.5.1
+ + plotly==6.5.2
+ + pluggy==1.6.0
+ + pre-commit==4.5.1
+ + prompt-toolkit==3.0.52
+ + protobuf==6.33.5
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + pyarrow==23.0.1
+ + pydantic==2.12.5
+ + pydantic-core==2.41.5
+ + pydantic-settings==2.14.2
+ + pydeck==0.9.1
+ + pygments==2.20.0
+ + pyparsing==3.3.2
+ + pytest==9.0.3
+ + pytest-cov==7.0.0
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.2
+ + python-multipart==0.0.31
+ + pytz==2025.2
+ + pyvis==0.3.2
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + requests==2.33.0
+ + rich==14.2.0
+ + rpds-py==0.30.0
+ + ruff==0.14.13
+ + scikit-learn==1.9.0
+ + scipy==1.18.0
+ + shapely==2.1.2
+ + six==1.17.0
+ + stack-data==0.6.3
+ + starlette==1.3.1
+ + streamlit==1.66.1
+ + streamlit-folium==0.26.1
+ + threadpoolctl==3.6.0
+ + traitlets==5.15.1
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + tzdata==2025.3
+ + urllib3==2.8.0
+ + uvicorn==0.40.0
+ + uvloop==0.22.1
+ + virtualenv==20.36.1
+ + watchfiles==1.1.1
+ + wcwidth==0.2.14
+ + websockets==16.0
+ + xyzservices==2025.11.0
+Using Python 3.12.16 environment at: <phase-2e-1>/env-dashboard
+Checked 108 packages in 120ms
+All installed packages are compatible
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: <phase-2e-1>/dashboard
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.0.0
+collected 41 items
+
+tests/test_executive_view.py ..                                          [  4%]
+tests/test_artifact_repository.py .........................              [ 65%]
+tests/test_map_presentation.py ..............                            [100%]
+
+======================== 41 passed in 353.38s (0:05:53) ========================
+2026-12-11 09:22:54.571 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132254365690Z_13ba0cbc35b049548e301f20abbc13ea graph f83487deb29ed7447174369e46548cdb8e4916e2facf47fd62ae197abb4144c9 status converged gap 0
+2026-12-11 09:22:56.921 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 1 matched network cases to <temp>/sxm-ci-l_6nx59r/processed/runs/scenarios__20261211T132256549603Z_4b01b6a6435b437ba75fe94328927d78
+2026-12-11 09:23:19.661 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Passed CLI, publication, API and dashboard smoke checks.
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 48 known vulnerabilities in 2 packages
+{
+  "profiles": {
+    "all": {
+      "advisories": 48,
+      "affected_packages": 2,
+      "pins": 127
+    },
+    "api": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 89
+    },
+    "artifact": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 83
+    },
+    "core": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 83
+    },
+    "dashboard": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 84
+    },
+    "db": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 87
+    },
+    "dev": {
+      "advisories": 48,
+      "affected_packages": 2,
+      "pins": 102
+    },
+    "geo": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 88
+    },
+    "jobs": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 93
+    },
+    "notebook": {
+      "advisories": 0,
+      "affected_packages": 0,
+      "pins": 88
+    }
+  },
+  "severity": {
+    "HIGH": 10,
+    "LOW": 26,
+    "MODERATE": 12
+  }
+}

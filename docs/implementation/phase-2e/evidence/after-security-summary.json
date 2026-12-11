@@ -1,0 +1,60 @@
+{
+  "profiles": {
+    "all": {
+      "advisories": 87,
+      "affected_packages": 4,
+      "pins": 133
+    },
+    "api": {
+      "advisories": 66,
+      "affected_packages": 2,
+      "pins": 95
+    },
+    "artifact": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "core": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "dashboard": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 85
+    },
+    "db": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 88
+    },
+    "dev": {
+      "advisories": 82,
+      "affected_packages": 3,
+      "pins": 103
+    },
+    "geo": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    },
+    "jobs": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 94
+    },
+    "notebook": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    }
+  },
+  "severity": {
+    "CRITICAL": 5,
+    "HIGH": 49,
+    "LOW": 4,
+    "MODERATE": 29
+  }
+}

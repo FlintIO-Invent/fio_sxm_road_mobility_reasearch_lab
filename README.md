@@ -29,7 +29,7 @@ SXM Mobility Graph Lab is a Python project that turns Sint Maarten’s road netw
 - **api** → fastapi, uvicorn *(health endpoint)*
 - **jobs** → celery, redis *(async runs later)*
 - **db** → sqlalchemy, psycopg *(Postgres/PostGIS later)*
-- **dev** → ruff, black, pytest, pre-commit, mypy *(tooling)*
+- **dev** → ruff, pytest, pre-commit, mypy *(tooling)*
 - **core**: network + assignment primitives
 
 
@@ -82,7 +82,7 @@ Use the [Phase 2B artifact reader and CLI guide](docs/implementation/phase-2b/04
 
 ### Development and verification
 
-The supported verification environment uses CPython 3.12 and the checked-in uv lock. The [environment guide](docs/implementation/phase-2c/04-environment-and-dependencies.md) covers the core, geo, dashboard, API, developer and notebook profiles.
+Sync the project uv lock with CPython 3.12. Keep the API and dashboard bound to loopback, use owner-controlled research artifacts, and keep developer caches private. [Verified profiles and native prerequisites](docs/implementation/phase-2e/07-environment-and-ci-verification.md) · [Phase 2E.1 security assessment](docs/implementation/phase-2e-1/06-final-security-assessment.md) · [Restore the Phase 2E lock](docs/implementation/phase-2e-1/04-dependency-change-register.md)
 
 ```bash
 uv sync --locked --python 3.12.16 --extra dev --extra dashboard --extra api

@@ -1,0 +1,173 @@
+{
+  "baselines": [
+    {
+      "id": "baseline__20261211T132928627384Z_558545a74c7040c88eed0ccb634f47c9",
+      "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+      "od_id": "da8b79e99c8420526cda7d29f23dd065ec173309d3d43d745c51569ad308a86a",
+      "nodes": 1961,
+      "directed_edges": 4419,
+      "demand": {
+        "requested_rows": 250,
+        "served_rows": 250,
+        "unserved_rows": 0,
+        "zero_demand_rows": 0,
+        "same_node_rows": 0,
+        "requested_demand_vph": 18000.0,
+        "served_demand_vph": 18000.0,
+        "unserved_demand_vph": 0.0,
+        "unserved": []
+      },
+      "diagnostics": {
+        "iterations": 18,
+        "status": "converged",
+        "converged": true,
+        "relative_gap": 0.009679973095433184,
+        "system_cost_veh_seconds_per_hour": 17149768.97533579,
+        "shortest_path_cost_veh_seconds_per_hour": 16983759.673061647,
+        "max_node_residual_vph": 1.4210854715202004e-12,
+        "balance_tolerance_vph": 1.8000000000000001e-06
+      },
+      "kpis": {
+        "requested_demand_vph": 18000.0,
+        "served_demand_vph": 18000.0,
+        "unserved_demand_vph": 0.0,
+        "tstt": 4763.824715371054,
+        "delay": 1616.764025280265,
+        "avg_travel_time_min": 15.87941571790351,
+        "avg_delay_min": 5.3892134176008835,
+        "average_population": "served_demand"
+      },
+      "code": {
+        "revision": null,
+        "dirty": null,
+        "lockfile_sha256": "a0282fb43e4bc7052751a6861cd6dbba3c2fcc16c62a6b9206ae03091a127dc3",
+        "python": "3.12.16",
+        "platform": "macOS-12.7.6-x86_64-i386-64bit",
+        "dependencies": {
+          "mobility-graph-lab": "0.1.0",
+          "networkx": "3.6.1",
+          "pandas": "2.3.3",
+          "pyarrow": "23.0.1",
+          "pydantic": "2.12.5",
+          "shapely": "2.1.2",
+          "osmnx": "2.0.7"
+        }
+      },
+      "output_artifacts_verified": 9,
+      "OD_file_rows": 250
+    },
+    {
+      "id": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+      "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+      "nodes": 1961,
+      "directed_edges": 4419,
+      "demand": {
+        "requested_rows": 250,
+        "served_rows": 250,
+        "unserved_rows": 0,
+        "zero_demand_rows": 0,
+        "same_node_rows": 0,
+        "requested_demand_vph": 25000.0,
+        "served_demand_vph": 25000.0,
+        "unserved_demand_vph": 0.0,
+        "unserved": []
+      },
+      "diagnostics": {
+        "iterations": 29,
+        "status": "converged",
+        "converged": true,
+        "relative_gap": 0.009484165483528977,
+        "system_cost_veh_seconds_per_hour": 30403548.255885333,
+        "shortest_path_cost_veh_seconds_per_hour": 30115195.972940058,
+        "max_node_residual_vph": 2.5437429940211587e-12,
+        "balance_tolerance_vph": 2.5e-06
+      },
+      "kpis": {
+        "requested_demand_vph": 25000.0,
+        "served_demand_vph": 25000.0,
+        "unserved_demand_vph": 0.0,
+        "tstt": 8445.43007107926,
+        "delay": 3977.222848839288,
+        "avg_travel_time_min": 20.269032170590226,
+        "avg_delay_min": 9.545334837214291,
+        "average_population": "served_demand"
+      },
+      "code": {
+        "revision": null,
+        "dirty": null,
+        "lockfile_sha256": "a0282fb43e4bc7052751a6861cd6dbba3c2fcc16c62a6b9206ae03091a127dc3",
+        "python": "3.12.16",
+        "platform": "macOS-12.7.6-x86_64-i386-64bit",
+        "dependencies": {
+          "mobility-graph-lab": "0.1.0",
+          "networkx": "3.6.1",
+          "pandas": "2.3.3",
+          "pyarrow": "23.0.1",
+          "pydantic": "2.12.5",
+          "shapely": "2.1.2",
+          "osmnx": "2.0.7"
+        }
+      },
+      "output_artifacts_verified": 9,
+      "OD_file_rows": 250
+    }
+  ],
+  "experiments": [
+    {
+      "experiment": "scenarios",
+      "id": "scenarios__20261211T132947229132Z_e10286fce02449c0a7620f3fc0b1e876",
+      "parent": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+      "case_status_counts": {
+        "comparable": 2,
+        "failed": 1,
+        "non_comparable_unserved": 1
+      },
+      "parameters": {
+        "enabled": true,
+        "selection": "explicit"
+      },
+      "output_artifacts_verified": 3
+    },
+    {
+      "experiment": "demand_reduction",
+      "id": "demand_reduction__20261211T133802718583Z_fe28e2b280e343cc926578824f3f8d19",
+      "parent": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+      "case_status_counts": {
+        "comparable_with_demand_change": 3
+      },
+      "parameters": {
+        "reduction_fractions": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "additional_remaining_factor": 1.0
+      },
+      "output_artifacts_verified": 1
+    },
+    {
+      "experiment": "bottleneck_bypass",
+      "id": "bottleneck_bypass__20261211T133850762268Z_6db928d1c0be432186d1fbb4f6fceb01",
+      "parent": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+      "case_status_counts": {
+        "comparable": 1
+      },
+      "parameters": {
+        "max_to_test": 1,
+        "k_hops": 6,
+        "max_straight_m": 1200.0
+      },
+      "output_artifacts_verified": 2
+    }
+  ],
+  "invalid_publication_hidden": "baseline__20261211T134103309910Z_34aa22bc644e4c8094dcc2b7087491a3",
+  "interrupted_publication_hidden": "baseline__20261211T134108384547Z_5f3e71b3b48f4c33b016ecdf5b6e83d1",
+  "second_baseline_related_runs": 0,
+  "tracked_legacy_classifications": {
+    "legacy": 22
+  }
+}

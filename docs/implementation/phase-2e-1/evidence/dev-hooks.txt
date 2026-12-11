@@ -1,0 +1,8 @@
+Ruff lint (locked environment)...........................................Passed
+Ruff format check (locked environment)...................................Passed
+created virtual environment CPython3.12.16.final.0-64-x86_64 in 691ms
+  creator CPython3Posix(dest=<phase-2e-1>/private-environments/symlinked, clear=False, no_vcs_ignore=False, venv_redirect=None, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, app_data_dir=<phase-2e-1>/private-app-data)
+    added seed packages: pip==26.3
+  activators BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshActivator
+pip 26.3 from <phase-2e-1>/private-environments/symlinked/lib/python3.12/site-packages/pip (python 3.12)

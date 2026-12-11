@@ -1,0 +1,164 @@
+Using CPython 3.12.16
+Resolved 137 packages in 9ms
+Using CPython 3.12.16
+Creating virtual environment at: <phase-2e-1>/env-dev
+Resolved 137 packages in 13ms
+   Building mobility-graph-lab @ file://<phase-2e-1>/dev
+      Built mobility-graph-lab @ file://<phase-2e-1>/dev
+Downloading virtualenv (2.9MiB)
+ Downloaded virtualenv
+Prepared 6 packages in 8.02s
+Installed 115 packages in 2.21s
+ + altair==6.0.0
+ + annotated-doc==0.0.4
+ + annotated-types==0.7.0
+ + anyio==4.14.2
+ + asttokens==3.0.2
+ + attrs==25.4.0
+ + blinker==1.9.0
+ + branca==0.8.2
+ + cachetools==6.2.4
+ + certifi==2026.10.18
+ + cfgv==3.5.0
+ + charset-normalizer==3.4.4
+ + click==8.3.1
+ + contourpy==1.3.3
+ + coverage==7.13.1
+ + cycler==0.12.1
+ + decorator==5.3.1
+ + distlib==0.4.3
+ + duckdb==1.4.3
+ + executing==2.2.1
+ + fastapi==0.128.0
+ + filelock==4.4.2
+ + folium==0.20.0
+ + fonttools==4.63.0
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + h11==0.16.0
+ + httptools==0.7.1
+ + identify==2.6.16
+ + idna==3.15
+ + iniconfig==2.3.0
+ + ipython==9.15.0
+ + ipython-pygments-lexers==1.1.1
+ + jedi==0.20.0
+ + jinja2==3.1.6
+ + joblib==1.5.3
+ + jsonpickle==4.1.2
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.0
+ + librt==0.7.8
+ + loguru==0.7.3
+ + mapclassify==2.10.0
+ + markdown-it-py==4.0.0
+ + markupsafe==3.0.3
+ + matplotlib==3.11.0
+ + matplotlib-inline==0.2.2
+ + mdurl==0.1.2
+ + mobility-graph-lab==0.1.0 (from file://<phase-2e-1>/dev)
+ + mypy==1.19.1
+ + mypy-extensions==1.1.0
+ + narwhals==2.15.0
+ + networkx==3.6.1
+ + nodeenv==1.10.0
+ + numpy==2.4.1
+ + packaging==26.3
+ + pandas==2.3.3
+ + parso==0.8.7
+ + pathspec==1.0.3
+ + pexpect==4.9.0
+ + pillow==12.1.0
+ + platformdirs==4.5.1
+ + plotly==6.5.2
+ + pluggy==1.6.0
+ + pre-commit==4.5.1
+ + prompt-toolkit==3.0.52
+ + protobuf==6.33.5
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + pyarrow==23.0.1
+ + pydantic==2.12.5
+ + pydantic-core==2.41.5
+ + pydantic-settings==2.14.2
+ + pydeck==0.9.1
+ + pygments==2.20.0
+ + pyparsing==3.3.2
+ + pytest==9.0.3
+ + pytest-cov==7.0.0
+ + python-dateutil==2.9.0.post0
+ + python-discovery==1.6.1
+ + python-dotenv==1.2.2
+ + pytz==2025.2
+ + pyvis==0.3.2
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + requests==2.33.0
+ + rich==14.2.0
+ + rpds-py==0.30.0
+ + ruff==0.14.13
+ + scikit-learn==1.9.0
+ + scipy==1.18.0
+ + shapely==2.1.2
+ + six==1.17.0
+ + smmap==5.0.2
+ + stack-data==0.6.3
+ + starlette==0.50.0
+ + streamlit==1.54.0
+ + streamlit-folium==0.26.1
+ + tenacity==9.1.2
+ + threadpoolctl==3.6.0
+ + toml==0.10.2
+ + tornado==6.6.1
+ + traitlets==5.15.1
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + tzdata==2025.3
+ + urllib3==2.8.0
+ + uvicorn==0.40.0
+ + uvloop==0.22.1
+ + virtualenv==21.17.3
+ + watchfiles==1.1.1
+ + wcwidth==0.2.14
+ + websockets==16.0
+ + xyzservices==2025.11.0
+Using Python 3.12.16 environment at: <phase-2e-1>/env-dev
+Checked 115 packages in 137ms
+All installed packages are compatible
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: <phase-2e-1>/dev
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.0.0
+collected 45 items
+
+tests/test_assignment_contract.py ...........................            [ 60%]
+tests/test_settings.py .................                                 [ 97%]
+tests/test_metrics.py .                                                  [100%]
+
+======================== 45 passed in 324.60s (0:05:24) ========================
+2026-12-11 09:23:10.903 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132310684185Z_82e8a180c6ab4624bca96e97b6f2a47f graph f83487deb29ed7447174369e46548cdb8e4916e2facf47fd62ae197abb4144c9 status converged gap 0
+2026-12-11 09:23:13.520 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 1 matched network cases to <temp>/sxm-ci-8bzbf2gn/processed/runs/scenarios__20261211T132312997899Z_e343122d57f04232a307ef2291778c83
+2026-12-11 09:23:37.077 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Traceback (most recent call last):
+  File "<phase-2e-1>/dev/scripts/ci_smoke.py", line 140, in <module>
+    run_smoke(Path(temporary))
+  File "<phase-2e-1>/dev/scripts/ci_smoke.py", line 133, in run_smoke
+    app = AppTest.from_file(str(ROOT / "scripts/streamlit_app.py"), default_timeout=30).run()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<phase-2e-1>/env-dev/lib/python3.12/site-packages/streamlit/testing/v1/app_test.py", line 397, in run
+    return self._tree.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<phase-2e-1>/env-dev/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py", line 1997, in run
+    return self._runner._run(widget_states, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<phase-2e-1>/env-dev/lib/python3.12/site-packages/streamlit/testing/v1/app_test.py", line 360, in _run
+    self._tree = script_runner.run(
+                 ^^^^^^^^^^^^^^^^^^
+  File "<phase-2e-1>/env-dev/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py", line 128, in run
+    require_widgets_deltas(self, timeout)
+  File "<phase-2e-1>/env-dev/lib/python3.12/site-packages/streamlit/testing/v1/local_script_runner.py", line 176, in require_widgets_deltas
+    raise RuntimeError(err_string)
+RuntimeError: AppTest script run timed out after 30(s)

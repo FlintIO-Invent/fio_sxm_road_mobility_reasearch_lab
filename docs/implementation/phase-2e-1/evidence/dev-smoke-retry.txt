@@ -1,0 +1,67 @@
+2026-12-11 09:25:19.581 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132519256152Z_9f5fb42f10d14406a50458b99c238146 graph f83487deb29ed7447174369e46548cdb8e4916e2facf47fd62ae197abb4144c9 status converged gap 0
+2026-12-11 09:25:22.469 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 1 matched network cases to <temp>/sxm-ci-wqo39761/processed/runs/scenarios__20261211T132521928933Z_0c923659ab8a45ef869dcdeaf110565a
+2026-12-11 09:25:26.570 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Passed CLI, publication, API and dashboard smoke checks.
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 66 known vulnerabilities in 2 packages
+{
+  "profiles": {
+    "all": {
+      "advisories": 66,
+      "affected_packages": 2,
+      "pins": 134
+    },
+    "api": {
+      "advisories": 66,
+      "affected_packages": 2,
+      "pins": 95
+    },
+    "artifact": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "core": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "dashboard": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 85
+    },
+    "db": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 88
+    },
+    "dev": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 104
+    },
+    "geo": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    },
+    "jobs": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 94
+    },
+    "notebook": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    }
+  },
+  "severity": {
+    "CRITICAL": 5,
+    "HIGH": 39,
+    "LOW": 1,
+    "MODERATE": 21
+  }
+}

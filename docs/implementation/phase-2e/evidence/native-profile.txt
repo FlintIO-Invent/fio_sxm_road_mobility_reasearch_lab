@@ -1,0 +1,4 @@
+OSMnx 2.0.7
+pyproj 3.7.2 PROJ 9.9.0
+lxml 6.1.0 libxml2 (2, 14, 6)
+Local geospatial CRS: 4326

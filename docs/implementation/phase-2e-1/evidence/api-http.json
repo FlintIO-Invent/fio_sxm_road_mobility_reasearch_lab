@@ -1,0 +1,9 @@
+{
+  "listener": "127.0.0.1",
+  "status": {
+    "GET /health": 200,
+    "GET /openapi.json": 200,
+    "POST /health": 405,
+    "GET /missing": 404
+  }
+}

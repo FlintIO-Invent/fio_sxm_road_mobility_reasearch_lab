@@ -1,0 +1,84 @@
+Resolved 136 packages in 11ms
+Resolved 136 packages in 24ms
+Checked 114 packages in 39ms
+Using Python 3.12.16 environment at: <phase-2e-1>/env-api
+Checked 114 packages in 6ms
+All installed packages are compatible
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: <phase-2e-1>/api
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.0.0
+collected 42 items
+
+tests/test_settings.py .................                                 [ 40%]
+tests/test_artifact_repository.py .........................              [100%]
+
+============================= 42 passed in 40.79s ==============================
+2026-12-11 09:24:39.875 | INFO     | sxm_mobility.experiments.run_baseline:_run:85 - Baseline baseline__20261211T132439511849Z_3fba871d49d04839a7d5a3cb4ebaa038 graph f83487deb29ed7447174369e46548cdb8e4916e2facf47fd62ae197abb4144c9 status converged gap 0
+2026-12-11 09:24:43.627 | INFO     | sxm_mobility.experiments.run_scenarios:_run:134 - Saved 1 matched network cases to <temp>/sxm-ci-dgs5qfu1/processed/runs/scenarios__20261211T132442935057Z_cc4179bec0924a30a9493355c22c46c3
+2026-12-11 09:24:51.082 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Passed CLI, publication, API and dashboard smoke checks.
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 109 known vulnerabilities in 3 packages
+{
+  "profiles": {
+    "all": {
+      "advisories": 109,
+      "affected_packages": 3,
+      "pins": 133
+    },
+    "api": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 95
+    },
+    "artifact": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "core": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 84
+    },
+    "dashboard": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 85
+    },
+    "db": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 88
+    },
+    "dev": {
+      "advisories": 109,
+      "affected_packages": 3,
+      "pins": 103
+    },
+    "geo": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    },
+    "jobs": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 94
+    },
+    "notebook": {
+      "advisories": 61,
+      "affected_packages": 1,
+      "pins": 89
+    }
+  },
+  "severity": {
+    "CRITICAL": 5,
+    "HIGH": 47,
+    "LOW": 26,
+    "MODERATE": 31
+  }
+}

@@ -1,0 +1,1170 @@
+{
+  "filelock==3.32.7": {
+    "count": 13,
+    "resolved": [],
+    "introduced": [
+      "GHSA-567q-5qvw-pf92",
+      "GHSA-6627-m3xw-93mp",
+      "GHSA-9c4x-gm8v-wgc4",
+      "GHSA-9j6q-wvj5-jgjg",
+      "GHSA-9vhv-jxww-xfm5",
+      "GHSA-cwqr-hh33-gh44",
+      "GHSA-fq56-3cx3-fjxp",
+      "GHSA-j8f7-rjxc-mr56",
+      "GHSA-m462-7rxw-wvpg",
+      "GHSA-rfpc-qcw5-3pc4",
+      "GHSA-v4x8-3wr5-3wq8"
+    ],
+    "python": ">=3.10",
+    "requires": [],
+    "upload": "2026-09-16T00:24:19",
+    "matches": [
+      {
+        "id": "GHSA-v4x8-3wr5-3wq8",
+        "aliases": [
+          "CVE-2026-112940"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9vhv-jxww-xfm5",
+        "aliases": [
+          "CVE-2026-112913"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-567q-5qvw-pf92",
+        "aliases": [
+          "CVE-2026-112907"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-m462-7rxw-wvpg",
+        "aliases": [
+          "CVE-2026-112938"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-j8f7-rjxc-mr56",
+        "aliases": [
+          "CVE-2026-112936"
+        ],
+        "fixes": [
+          "4.0.9"
+        ]
+      },
+      {
+        "id": "GHSA-8mx5-7m5m-r77g",
+        "aliases": [
+          "CVE-2026-112910"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-69hj-f68j-2879",
+        "aliases": [
+          "CVE-2026-112909"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9c4x-gm8v-wgc4",
+        "aliases": [
+          "CVE-2026-112911"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-rfpc-qcw5-3pc4",
+        "aliases": [
+          "CVE-2026-112939"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-cwqr-hh33-gh44",
+        "aliases": [
+          "CVE-2026-112915"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-fq56-3cx3-fjxp",
+        "aliases": [
+          "CVE-2026-112935"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9j6q-wvj5-jgjg",
+        "aliases": [
+          "CVE-2026-112912"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-6627-m3xw-93mp",
+        "aliases": [
+          "CVE-2026-112908"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      }
+    ]
+  },
+  "filelock==3.32.6": {
+    "count": 13,
+    "resolved": [],
+    "introduced": [
+      "GHSA-567q-5qvw-pf92",
+      "GHSA-6627-m3xw-93mp",
+      "GHSA-9c4x-gm8v-wgc4",
+      "GHSA-9j6q-wvj5-jgjg",
+      "GHSA-9vhv-jxww-xfm5",
+      "GHSA-cwqr-hh33-gh44",
+      "GHSA-fq56-3cx3-fjxp",
+      "GHSA-j8f7-rjxc-mr56",
+      "GHSA-m462-7rxw-wvpg",
+      "GHSA-rfpc-qcw5-3pc4",
+      "GHSA-v4x8-3wr5-3wq8"
+    ],
+    "python": ">=3.10",
+    "requires": [],
+    "upload": "2026-09-08T22:57:10",
+    "matches": [
+      {
+        "id": "GHSA-v4x8-3wr5-3wq8",
+        "aliases": [
+          "CVE-2026-112940"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9vhv-jxww-xfm5",
+        "aliases": [
+          "CVE-2026-112913"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-567q-5qvw-pf92",
+        "aliases": [
+          "CVE-2026-112907"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-m462-7rxw-wvpg",
+        "aliases": [
+          "CVE-2026-112938"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-j8f7-rjxc-mr56",
+        "aliases": [
+          "CVE-2026-112936"
+        ],
+        "fixes": [
+          "4.0.9"
+        ]
+      },
+      {
+        "id": "GHSA-8mx5-7m5m-r77g",
+        "aliases": [
+          "CVE-2026-112910"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-69hj-f68j-2879",
+        "aliases": [
+          "CVE-2026-112909"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9c4x-gm8v-wgc4",
+        "aliases": [
+          "CVE-2026-112911"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-rfpc-qcw5-3pc4",
+        "aliases": [
+          "CVE-2026-112939"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-cwqr-hh33-gh44",
+        "aliases": [
+          "CVE-2026-112915"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-fq56-3cx3-fjxp",
+        "aliases": [
+          "CVE-2026-112935"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9j6q-wvj5-jgjg",
+        "aliases": [
+          "CVE-2026-112912"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-6627-m3xw-93mp",
+        "aliases": [
+          "CVE-2026-112908"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      }
+    ]
+  },
+  "filelock==3.24.2": {
+    "count": 9,
+    "resolved": [],
+    "introduced": [
+      "GHSA-567q-5qvw-pf92",
+      "GHSA-9vhv-jxww-xfm5",
+      "GHSA-cwqr-hh33-gh44",
+      "GHSA-fq56-3cx3-fjxp",
+      "GHSA-j8f7-rjxc-mr56",
+      "GHSA-rfpc-qcw5-3pc4",
+      "GHSA-v4x8-3wr5-3wq8"
+    ],
+    "python": ">=3.10",
+    "requires": [],
+    "upload": "2026-02-16T02:50:44",
+    "matches": [
+      {
+        "id": "GHSA-v4x8-3wr5-3wq8",
+        "aliases": [
+          "CVE-2026-112940"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-9vhv-jxww-xfm5",
+        "aliases": [
+          "CVE-2026-112913"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-567q-5qvw-pf92",
+        "aliases": [
+          "CVE-2026-112907"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-j8f7-rjxc-mr56",
+        "aliases": [
+          "CVE-2026-112936"
+        ],
+        "fixes": [
+          "4.0.9"
+        ]
+      },
+      {
+        "id": "GHSA-8mx5-7m5m-r77g",
+        "aliases": [
+          "CVE-2026-112910"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-69hj-f68j-2879",
+        "aliases": [
+          "CVE-2026-112909"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-rfpc-qcw5-3pc4",
+        "aliases": [
+          "CVE-2026-112939"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-cwqr-hh33-gh44",
+        "aliases": [
+          "CVE-2026-112915"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      },
+      {
+        "id": "GHSA-fq56-3cx3-fjxp",
+        "aliases": [
+          "CVE-2026-112935"
+        ],
+        "fixes": [
+          "4.2.1"
+        ]
+      }
+    ]
+  },
+  "virtualenv==20.39.1": {
+    "count": 31,
+    "resolved": [],
+    "introduced": [
+      "GHSA-5vjq-rrrf-7h2q",
+      "GHSA-6w3r-xr62-4xcp",
+      "GHSA-8rjx-v5ww-45pp",
+      "GHSA-94p9-xgh2-xp45",
+      "GHSA-9h9j-4vrj-gf7g",
+      "GHSA-c947-3pg5-gm8q",
+      "GHSA-c978-59m8-c77v",
+      "GHSA-fc2g-4w5p-6whm",
+      "GHSA-p58f-9548-mpm2",
+      "GHSA-qmx5-4p3x-wvqf",
+      "GHSA-vxj4-q4g9-crj7",
+      "GHSA-x78j-v8h9-3j2q"
+    ],
+    "python": ">=3.8",
+    "requires": [
+      "distlib<1,>=0.3.7",
+      "filelock<4,>=3.24.2; python_version >= \"3.10\"",
+      "filelock<=3.19.1,>=3.16.1; python_version < \"3.10\"",
+      "importlib-metadata>=6.6; python_version < \"3.8\"",
+      "platformdirs<5,>=3.9.1",
+      "typing-extensions>=4.13.2; python_version < \"3.11\""
+    ],
+    "upload": "2026-02-25T19:26:39",
+    "matches": [
+      {
+        "id": "PYSEC-2026-4011",
+        "aliases": [
+          "CVE-2026-102930",
+          "GHSA-94p9-xgh2-xp45"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4012",
+        "aliases": [
+          "CVE-2026-102938",
+          "GHSA-9h9j-4vrj-gf7g"
+        ],
+        "fixes": [
+          "21.7.11"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4014",
+        "aliases": [
+          "CVE-2026-102937",
+          "GHSA-x78j-v8h9-3j2q"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4013",
+        "aliases": [
+          "CVE-2026-102925",
+          "GHSA-p58f-9548-mpm2"
+        ],
+        "fixes": [
+          "21.7.13"
+        ]
+      },
+      {
+        "id": "GHSA-94p9-xgh2-xp45",
+        "aliases": [
+          "CVE-2026-102930",
+          "PYSEC-2026-4011"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "GHSA-9h9j-4vrj-gf7g",
+        "aliases": [
+          "CVE-2026-102938",
+          "PYSEC-2026-4012"
+        ],
+        "fixes": [
+          "21.7.11"
+        ]
+      },
+      {
+        "id": "GHSA-p58f-9548-mpm2",
+        "aliases": [
+          "CVE-2026-102925",
+          "PYSEC-2026-4013"
+        ],
+        "fixes": [
+          "21.7.13"
+        ]
+      },
+      {
+        "id": "GHSA-x78j-v8h9-3j2q",
+        "aliases": [
+          "CVE-2026-102937",
+          "PYSEC-2026-4014"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "GHSA-c947-3pg5-gm8q",
+        "aliases": [
+          "CVE-2026-113732"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "GHSA-5vjq-rrrf-7h2q",
+        "aliases": [
+          "CVE-2026-113726"
+        ],
+        "fixes": [
+          "21.14.4"
+        ]
+      },
+      {
+        "id": "GHSA-8rjx-v5ww-45pp",
+        "aliases": [
+          "CVE-2026-113776"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "GHSA-vxj4-q4g9-crj7",
+        "aliases": [
+          "CVE-2026-113725"
+        ],
+        "fixes": [
+          "21.14.7"
+        ]
+      },
+      {
+        "id": "GHSA-c978-59m8-c77v",
+        "aliases": [
+          "CVE-2026-113722"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-494p-63j8-28p3",
+        "aliases": [
+          "CVE-2026-113714"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-6w3r-xr62-4xcp",
+        "aliases": [
+          "CVE-2026-113723"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-qmx5-4p3x-wvqf",
+        "aliases": [
+          "CVE-2026-113715"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-fc2g-4w5p-6whm",
+        "aliases": [
+          "CVE-2026-113720"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-cx28-75q4-x26q",
+        "aliases": [
+          "CVE-2026-113717"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-394h-qwmc-48pf",
+        "aliases": [
+          "CVE-2026-113718"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4382",
+        "aliases": [
+          "CVE-2026-113723",
+          "GHSA-6w3r-xr62-4xcp"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4374",
+        "aliases": [
+          "CVE-2026-113715",
+          "GHSA-qmx5-4p3x-wvqf"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4380",
+        "aliases": [
+          "CVE-2026-113721",
+          "GHSA-558c-9hv2-4prj"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4375",
+        "aliases": [
+          "CVE-2026-113716",
+          "GHSA-cw65-gx24-rc82"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4384",
+        "aliases": [
+          "CVE-2026-113725",
+          "GHSA-vxj4-q4g9-crj7"
+        ],
+        "fixes": [
+          "21.14.7"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4372",
+        "aliases": [
+          "CVE-2026-113713",
+          "GHSA-4f8h-vr72-p32c"
+        ],
+        "fixes": [
+          "21.14.10"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4381",
+        "aliases": [
+          "CVE-2026-113722",
+          "GHSA-c978-59m8-c77v"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4378",
+        "aliases": [
+          "CVE-2026-113719",
+          "GHSA-hhxq-47xx-j5xx"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4386",
+        "aliases": [
+          "CVE-2026-113732",
+          "GHSA-c947-3pg5-gm8q"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4387",
+        "aliases": [
+          "CVE-2026-113776",
+          "GHSA-8rjx-v5ww-45pp"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4385",
+        "aliases": [
+          "CVE-2026-113726",
+          "GHSA-5vjq-rrrf-7h2q"
+        ],
+        "fixes": [
+          "21.14.4"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4379",
+        "aliases": [
+          "CVE-2026-113720",
+          "GHSA-fc2g-4w5p-6whm"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      }
+    ]
+  },
+  "virtualenv==20.38.0": {
+    "count": 31,
+    "resolved": [],
+    "introduced": [
+      "GHSA-5vjq-rrrf-7h2q",
+      "GHSA-6w3r-xr62-4xcp",
+      "GHSA-8rjx-v5ww-45pp",
+      "GHSA-94p9-xgh2-xp45",
+      "GHSA-9h9j-4vrj-gf7g",
+      "GHSA-c947-3pg5-gm8q",
+      "GHSA-c978-59m8-c77v",
+      "GHSA-fc2g-4w5p-6whm",
+      "GHSA-p58f-9548-mpm2",
+      "GHSA-qmx5-4p3x-wvqf",
+      "GHSA-vxj4-q4g9-crj7",
+      "GHSA-x78j-v8h9-3j2q"
+    ],
+    "python": ">=3.8",
+    "requires": [
+      "distlib<1,>=0.3.7",
+      "filelock<4,>=3.24.2; python_version >= \"3.10\"",
+      "filelock<=3.19.1,>=3.16.1; python_version < \"3.10\"",
+      "importlib-metadata>=6.6; python_version < \"3.8\"",
+      "platformdirs<5,>=3.9.1",
+      "typing-extensions>=4.13.2; python_version < \"3.11\""
+    ],
+    "upload": "2026-02-19T07:47:59",
+    "matches": [
+      {
+        "id": "PYSEC-2026-4011",
+        "aliases": [
+          "CVE-2026-102930",
+          "GHSA-94p9-xgh2-xp45"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4012",
+        "aliases": [
+          "CVE-2026-102938",
+          "GHSA-9h9j-4vrj-gf7g"
+        ],
+        "fixes": [
+          "21.7.11"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4014",
+        "aliases": [
+          "CVE-2026-102937",
+          "GHSA-x78j-v8h9-3j2q"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4013",
+        "aliases": [
+          "CVE-2026-102925",
+          "GHSA-p58f-9548-mpm2"
+        ],
+        "fixes": [
+          "21.7.13"
+        ]
+      },
+      {
+        "id": "GHSA-94p9-xgh2-xp45",
+        "aliases": [
+          "CVE-2026-102930",
+          "PYSEC-2026-4011"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "GHSA-9h9j-4vrj-gf7g",
+        "aliases": [
+          "CVE-2026-102938",
+          "PYSEC-2026-4012"
+        ],
+        "fixes": [
+          "21.7.11"
+        ]
+      },
+      {
+        "id": "GHSA-p58f-9548-mpm2",
+        "aliases": [
+          "CVE-2026-102925",
+          "PYSEC-2026-4013"
+        ],
+        "fixes": [
+          "21.7.13"
+        ]
+      },
+      {
+        "id": "GHSA-x78j-v8h9-3j2q",
+        "aliases": [
+          "CVE-2026-102937",
+          "PYSEC-2026-4014"
+        ],
+        "fixes": [
+          "21.7.12"
+        ]
+      },
+      {
+        "id": "GHSA-c947-3pg5-gm8q",
+        "aliases": [
+          "CVE-2026-113732"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "GHSA-5vjq-rrrf-7h2q",
+        "aliases": [
+          "CVE-2026-113726"
+        ],
+        "fixes": [
+          "21.14.4"
+        ]
+      },
+      {
+        "id": "GHSA-8rjx-v5ww-45pp",
+        "aliases": [
+          "CVE-2026-113776"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "GHSA-vxj4-q4g9-crj7",
+        "aliases": [
+          "CVE-2026-113725"
+        ],
+        "fixes": [
+          "21.14.7"
+        ]
+      },
+      {
+        "id": "GHSA-c978-59m8-c77v",
+        "aliases": [
+          "CVE-2026-113722"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-494p-63j8-28p3",
+        "aliases": [
+          "CVE-2026-113714"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-6w3r-xr62-4xcp",
+        "aliases": [
+          "CVE-2026-113723"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-qmx5-4p3x-wvqf",
+        "aliases": [
+          "CVE-2026-113715"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-fc2g-4w5p-6whm",
+        "aliases": [
+          "CVE-2026-113720"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-cx28-75q4-x26q",
+        "aliases": [
+          "CVE-2026-113717"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "GHSA-394h-qwmc-48pf",
+        "aliases": [
+          "CVE-2026-113718"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4382",
+        "aliases": [
+          "CVE-2026-113723",
+          "GHSA-6w3r-xr62-4xcp"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4374",
+        "aliases": [
+          "CVE-2026-113715",
+          "GHSA-qmx5-4p3x-wvqf"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4380",
+        "aliases": [
+          "CVE-2026-113721",
+          "GHSA-558c-9hv2-4prj"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4375",
+        "aliases": [
+          "CVE-2026-113716",
+          "GHSA-cw65-gx24-rc82"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4384",
+        "aliases": [
+          "CVE-2026-113725",
+          "GHSA-vxj4-q4g9-crj7"
+        ],
+        "fixes": [
+          "21.14.7"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4372",
+        "aliases": [
+          "CVE-2026-113713",
+          "GHSA-4f8h-vr72-p32c"
+        ],
+        "fixes": [
+          "21.14.10"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4381",
+        "aliases": [
+          "CVE-2026-113722",
+          "GHSA-c978-59m8-c77v"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4378",
+        "aliases": [
+          "CVE-2026-113719",
+          "GHSA-hhxq-47xx-j5xx"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4386",
+        "aliases": [
+          "CVE-2026-113732",
+          "GHSA-c947-3pg5-gm8q"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4387",
+        "aliases": [
+          "CVE-2026-113776",
+          "GHSA-8rjx-v5ww-45pp"
+        ],
+        "fixes": [
+          "21.14.2"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4385",
+        "aliases": [
+          "CVE-2026-113726",
+          "GHSA-5vjq-rrrf-7h2q"
+        ],
+        "fixes": [
+          "21.14.4"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4379",
+        "aliases": [
+          "CVE-2026-113720",
+          "GHSA-fc2g-4w5p-6whm"
+        ],
+        "fixes": [
+          "21.14.9"
+        ]
+      }
+    ]
+  },
+  "virtualenv==21.14.10": {
+    "count": 1,
+    "resolved": [
+      "GHSA-394h-qwmc-48pf",
+      "GHSA-494p-63j8-28p3",
+      "GHSA-cx28-75q4-x26q",
+      "PYSEC-2026-4011",
+      "PYSEC-2026-4012",
+      "PYSEC-2026-4013",
+      "PYSEC-2026-4014",
+      "PYSEC-2026-4372",
+      "PYSEC-2026-4374",
+      "PYSEC-2026-4375",
+      "PYSEC-2026-4378",
+      "PYSEC-2026-4379",
+      "PYSEC-2026-4380",
+      "PYSEC-2026-4381",
+      "PYSEC-2026-4382",
+      "PYSEC-2026-4384",
+      "PYSEC-2026-4385",
+      "PYSEC-2026-4386",
+      "PYSEC-2026-4387"
+    ],
+    "introduced": [
+      "PYSEC-2026-4402"
+    ],
+    "python": ">=3.9",
+    "requires": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2; python_version >= \"3.10\"",
+      "filelock<=3.19.1,>=3.19.1; python_version < \"3.10\"",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1",
+      "typing-extensions>=4.16; python_version < \"3.11\""
+    ],
+    "upload": "2026-10-17T17:31:53",
+    "matches": [
+      {
+        "id": "PYSEC-2026-4402",
+        "aliases": [
+          "CVE-2026-115586",
+          "GHSA-cx6f-vjhg-g3cc"
+        ],
+        "fixes": [
+          "21.14.13"
+        ]
+      }
+    ]
+  },
+  "virtualenv==21.15.14": {
+    "count": 0,
+    "resolved": [
+      "GHSA-394h-qwmc-48pf",
+      "GHSA-494p-63j8-28p3",
+      "GHSA-cx28-75q4-x26q",
+      "PYSEC-2026-4011",
+      "PYSEC-2026-4012",
+      "PYSEC-2026-4013",
+      "PYSEC-2026-4014",
+      "PYSEC-2026-4372",
+      "PYSEC-2026-4374",
+      "PYSEC-2026-4375",
+      "PYSEC-2026-4378",
+      "PYSEC-2026-4379",
+      "PYSEC-2026-4380",
+      "PYSEC-2026-4381",
+      "PYSEC-2026-4382",
+      "PYSEC-2026-4384",
+      "PYSEC-2026-4385",
+      "PYSEC-2026-4386",
+      "PYSEC-2026-4387"
+    ],
+    "introduced": [],
+    "python": ">=3.9",
+    "requires": [
+      "distlib<1,>=0.4.3",
+      "filelock<5,>=3.24.2; python_version >= \"3.10\"",
+      "filelock<=3.19.1,>=3.19.1; python_version < \"3.10\"",
+      "packaging>=26.3",
+      "platformdirs<5,>=4.4",
+      "python-discovery>=1.6.1",
+      "typing-extensions>=4.16; python_version < \"3.11\""
+    ],
+    "upload": "2026-11-27T23:02:25",
+    "matches": []
+  },
+  "streamlit==1.68.0": {
+    "count": 0,
+    "resolved": [
+      "PYSEC-2026-212",
+      "PYSEC-2026-2285"
+    ],
+    "introduced": [],
+    "python": ">=3.11",
+    "requires": [
+      "altair!=5.4.0,!=5.4.1,<7,>=5.0.0",
+      "click<9,>=7.0",
+      "numpy<3,>=1.25.0",
+      "packaging>=20",
+      "pandas<4,>=1.5.3",
+      "pillow<14,>=9.2.0",
+      "pydeck<1,>=0.8.0b4",
+      "protobuf<8,>=5.26.1",
+      "pyarrow!=25.0.0,<27,>=12.0.0",
+      "requests<3,>=2.27",
+      "typing-extensions<5,>=4.10.0",
+      "starlette<2,>=0.46.0",
+      "uvicorn<1,>=0.30.0",
+      "anyio<5,>=4.0.0",
+      "python-multipart<1,>=0.0.10",
+      "websockets<18,>=12.0.0",
+      "itsdangerous<3,>=2.1.2",
+      "watchdog<8,>=2.1.5; platform_system != \"Darwin\""
+    ],
+    "upload": "2026-12-01T21:32:22",
+    "matches": []
+  },
+  "fastapi==0.138.0": {
+    "count": 0,
+    "resolved": [],
+    "introduced": [],
+    "python": ">=3.10",
+    "requires": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ],
+    "upload": "2026-06-20T01:18:03",
+    "matches": []
+  }
+}

@@ -666,3 +666,7 @@ The [CI guide](../docs/implementation/phase-2c/07-continuous-integration.md) des
 ## Local map modes
 
 Network Performance and Network Improvements default to **Local map**. This SVG view reads the selected baseline's sealed road geometry and verified compatible overlays. **MapLibre** uses the same geometry on a tile-free WebGL canvas. Choose Local map if WebGL is unavailable. Both views require the loopback Streamlit session and display attribution. See the [geospatial presentation contract](../docs/implementation/phase-2d/03-geospatial-presentation-contract.md) and [browser evidence](../docs/implementation/phase-2d/10-browser-verification.md).
+
+## Locked dependency security baseline
+
+Use `uv sync --locked` with the extras for your profile and run compatibility checks against that profile's Python interpreter. Keep services on loopback and use an owner-controlled artifact root. The Phase 2E.1 reports record the verified lock, advisory results, application checks, and the paired rollback to Phase 2E. [Environment and application verification](../docs/implementation/phase-2e-1/05-scientific-and-application-verification.md) · [Security assessment](../docs/implementation/phase-2e-1/06-final-security-assessment.md) · [Rollback procedure](../docs/implementation/phase-2e-1/04-dependency-change-register.md)

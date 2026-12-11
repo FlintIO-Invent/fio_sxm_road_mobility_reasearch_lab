@@ -1,0 +1,38 @@
+[
+  {
+    "group": "artifact",
+    "before_lock_sha256": "34b8d49db81bf83cea7e6394963b0f25e1b2bc6679271151d464590269e49dd0",
+    "after_lock_sha256": "f67609ec780cc02b9bc30673083820c1c98ed228e54f64b944f63d9a81d050eb",
+    "tests_passed": 55,
+    "local_smoke_passed": true,
+    "affected_packages": 17,
+    "scanner_records": 155
+  },
+  {
+    "group": "transport",
+    "before_lock_sha256": "f67609ec780cc02b9bc30673083820c1c98ed228e54f64b944f63d9a81d050eb",
+    "after_lock_sha256": "e7f48e5bbb26528da40be60ecda2f3bb67450181f41a5bd5f9dfea298a2159a0",
+    "tests_passed": 40,
+    "local_smoke_passed": true,
+    "affected_packages": 11,
+    "scanner_records": 144
+  },
+  {
+    "group": "dashboard",
+    "before_lock_sha256": "e7f48e5bbb26528da40be60ecda2f3bb67450181f41a5bd5f9dfea298a2159a0",
+    "after_lock_sha256": "97cf9761c4cedd0780a5808a940f54a911cc9d9c1cc123474835dea0a085477e",
+    "tests_passed": 41,
+    "local_smoke_passed": true,
+    "affected_packages": 7,
+    "scanner_records": 92
+  },
+  {
+    "group": "tooling",
+    "before_lock_sha256": "97cf9761c4cedd0780a5808a940f54a911cc9d9c1cc123474835dea0a085477e",
+    "after_lock_sha256": "24bae674514b764b26719bbcdbab1b6f3b875211ebfca27a660404fede9de9c7",
+    "tests_passed": 47,
+    "local_smoke_passed": true,
+    "affected_packages": 4,
+    "scanner_records": 87
+  }
+]
