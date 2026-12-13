@@ -1,0 +1,13 @@
+uv 0.13.12 (093e301bd 2026-12-01 x86_64-apple-darwin)
+Python 3.12.16
+Resolved 131 packages in 39ms
+Using Python 3.12.16 environment at: <phase-2e1-scratch>/env-final
+Checked 114 packages in 9ms
+All installed packages are compatible
+Using Python 3.12.16 environment at: <phase-2e1-scratch>/env-ci
+Checked 109 packages in 8ms
+All installed packages are compatible
+All checks passed!
+73 files already formatted
+Success: no issues found in 66 source files
+uv.lock SHA-256 a0282fb43e4bc7052751a6861cd6dbba3c2fcc16c62a6b9206ae03091a127dc3

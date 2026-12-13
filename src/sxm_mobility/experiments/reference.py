@@ -107,33 +107,20 @@ def load_baseline_reference(
     repository: ArtifactRepository | None = None,
 ) -> BaselineReference:
     store = repository if repository is not None else ArtifactRepository(settings.data_dir)
-    if settings.baseline_run is None:
-        candidates = store.published("baseline")
-        if not candidates:
-            raise ArtifactContractError(
-                "No requested baseline found. Publish a Phase 2B baseline or set SXM_BASELINE_RUN."
-            )
-        record = candidates[0]
-    else:
-        try:
-            record = store.load(settings.baseline_run)
-        except ArtifactContractError as error:
-            raise ArtifactContractError(
-                f"No requested baseline found or usable: {error}"
-            ) from error
+    try:
+        record, graph, od = store.baseline_inputs(settings.baseline_run)
+    except ArtifactContractError as error:
+        raise ArtifactContractError(f"No requested baseline found or usable: {error}") from error
 
     manifest = record.manifest
     metadata = manifest.analysis
-    if manifest.experiment != "baseline":
-        raise ArtifactContractError("Selected run must be a baseline")
     if bundle is not None and bundle.graph_id != manifest.inputs.graph.graph_id:
         raise ArtifactContractError("Incompatible baseline graph identity or schema mismatch")
     if metadata["solver_version"] != SOLVER_VERSION or metadata["solver_config"] != asdict(solver):
         raise ArtifactContractError(
             "Incompatible baseline solver configuration mismatch; use the baseline's solver settings."
         )
-    graph = store.graph_for(record)
-    od, od_id = store.demand_for(record, graph)
+    od_id = manifest.inputs.od_id
     return BaselineReference(
         record,
         graph,

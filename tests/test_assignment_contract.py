@@ -80,6 +80,55 @@ def test_deterministic_path_and_parallel_ties():
     assert flows[0] == flows[1] == {(1, 2, 0): 10, (2, 4, 0): 10}
 
 
+def test_repeated_pair_loading_preserves_ties_order_and_row_accounting(monkeypatch):
+    graph = nx.MultiDiGraph()
+    graph.add_nodes_from((1, 2, 3, 4, 5))
+    for u, v, key in [(1, 3, 0), (3, 4, 0), (1, 2, 6), (1, 2, 0), (2, 4, 0)]:
+        graph.add_edge(u, v, key=key, t0=10, capacity=1e17)
+    demands = [(1, 4, 2.0**53), (2, 4, 1.0), (1, 4, 1.0), (1, 4, 1.0), (1, 2, 0.0), (1, 5, 5.0)]
+    original = nx.bidirectional_dijkstra
+    calls = []
+
+    def count_search(routing, origin, destination, **kwargs):
+        calls.append((origin, destination))
+        return original(routing, origin, destination, **kwargs)
+
+    monkeypatch.setattr(nx, "bidirectional_dijkstra", count_search)
+    result = solve_assignment(
+        graph, demands, SolverConfig(3, alpha=0, tolerance=None), allow_unserved=True
+    )
+    assert calls == [(1, 4), (2, 4)]
+    assert result.diagnostics.iterations == 3
+    assert result.diagnostics.status == "fixed_iterations"
+    assert result.demand.requested_rows == 6
+    assert result.demand.served_rows == 5
+    assert result.demand.unserved[0].row == 5
+    assert result.demand.unserved[0].reason == "unreachable"
+    assert result.demand.unserved_demand_vph == 5
+    assert result.demand.zero_demand_rows == 1
+    assert graph[1][2][6]["flow"] == 0
+    assert graph[1][3][0]["flow"] == 0
+    assert graph[2][4][0]["flow"] == 2.0**53
+
+
+def test_repeated_paths_are_searched_again_when_costs_change(monkeypatch):
+    graph = nx.MultiDiGraph()
+    graph.add_edge(1, 2, key=0, t0=60, capacity=10)
+    graph.add_edge(1, 2, key=1, t0=70, capacity=100)
+    original = nx.bidirectional_dijkstra
+    keys = []
+
+    def search(routing, origin, destination, **kwargs):
+        keys.append(routing[origin][destination]["key"])
+        return original(routing, origin, destination, **kwargs)
+
+    monkeypatch.setattr(nx, "bidirectional_dijkstra", search)
+    result = solve_assignment(graph, [(1, 2, 10)] * 4, SolverConfig(2, tolerance=None))
+    assert keys[:2] == [0, 1]
+    assert len(keys) == 1 + result.diagnostics.iterations
+    assert graph[1][2][0]["flow"] == graph[1][2][1]["flow"] == 20
+
+
 def test_closure_reports_unreachable_without_losing_served_flows():
     graph = _serial()
     graph[2][3][0].update(closed=True, capacity=0)

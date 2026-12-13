@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.0.0
+collected 63 items
+
+tests/test_assignment_contract.py .............................          [ 46%]
+tests/test_artifact_repository.py ...........................            [ 88%]
+tests/test_matched_experiments.py .......                                [100%]
+
+============================= 63 passed in 31.92s ==============================

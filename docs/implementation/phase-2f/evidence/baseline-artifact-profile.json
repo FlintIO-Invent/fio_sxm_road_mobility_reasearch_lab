@@ -1,0 +1,110 @@
+{
+  "profile": "profiled representative baseline",
+  "timing": "cProfile instrumented; inclusive times overlap",
+  "functions": [
+    {
+      "module": "network/bundle.py",
+      "line": 202,
+      "function": "_validate_bundle",
+      "calls": 2,
+      "self_s": 0.042928252,
+      "inclusive_s": 7.194712905
+    },
+    {
+      "module": "experiments/repository.py",
+      "line": 233,
+      "function": "_validate",
+      "calls": 1,
+      "self_s": 0.001412236,
+      "inclusive_s": 2.768374112
+    },
+    {
+      "module": "network/bundle.py",
+      "line": 137,
+      "function": "_model_id",
+      "calls": 2,
+      "self_s": 0.000570933,
+      "inclusive_s": 0.253200912
+    },
+    {
+      "module": "~",
+      "line": 0,
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "calls": 23,
+      "self_s": 0.13426769800000002,
+      "inclusive_s": 0.13426769800000002
+    },
+    {
+      "module": "network/bundle.py",
+      "line": 195,
+      "function": "_bundle_bytes",
+      "calls": 6,
+      "self_s": 0.005825214,
+      "inclusive_s": 0.038465456
+    },
+    {
+      "module": "parquet/core.py",
+      "line": 1958,
+      "function": "write_table",
+      "calls": 4,
+      "self_s": 0.000207686,
+      "inclusive_s": 0.037935849
+    },
+    {
+      "module": "experiments/artifact_validation.py",
+      "line": 154,
+      "function": "validate_baseline",
+      "calls": 1,
+      "self_s": 0.003792694,
+      "inclusive_s": 0.037046528
+    },
+    {
+      "module": "experiments/repository.py",
+      "line": 198,
+      "function": "_verified_bytes",
+      "calls": 10,
+      "self_s": 0.00013439500000000002,
+      "inclusive_s": 0.028624267000000002
+    },
+    {
+      "module": "parquet/core.py",
+      "line": 1846,
+      "function": "read_table",
+      "calls": 8,
+      "self_s": 0.00015503400000000002,
+      "inclusive_s": 0.025874550000000003
+    },
+    {
+      "module": "experiments/repository.py",
+      "line": 209,
+      "function": "_read_demand",
+      "calls": 1,
+      "self_s": 4.3564000000000005e-05,
+      "inclusive_s": 0.016029067
+    },
+    {
+      "module": "experiments/publication.py",
+      "line": 127,
+      "function": "_record",
+      "calls": 4,
+      "self_s": 0.00023083100000000003,
+      "inclusive_s": 0.015925506000000002
+    },
+    {
+      "module": "parquet/core.py",
+      "line": 1155,
+      "function": "write_table",
+      "calls": 4,
+      "self_s": 0.014605958,
+      "inclusive_s": 0.014605958
+    },
+    {
+      "module": "json/__init__.py",
+      "line": 299,
+      "function": "loads",
+      "calls": 7,
+      "self_s": 0.000143751,
+      "inclusive_s": 0.000979326
+    }
+  ]
+}

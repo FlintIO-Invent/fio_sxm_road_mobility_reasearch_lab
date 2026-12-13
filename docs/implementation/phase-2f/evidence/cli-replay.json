@@ -1,0 +1,138 @@
+[
+  {
+    "command": "build_graph",
+    "configuration": {
+      "ARROW_IO_THREADS": "1"
+    },
+    "timeout_s": 150,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 11.22725546699985,
+    "real_s": 11.2,
+    "user_s": 10.02,
+    "sys_s": 0.77,
+    "max_rss_bytes": 332771328,
+    "native_stack_excerpt": [],
+    "published_experiments": [],
+    "private_journals": 0,
+    "sample": "build"
+  },
+  {
+    "command": "run_baseline",
+    "configuration": {
+      "ARROW_IO_THREADS": "1"
+    },
+    "timeout_s": 120,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 19.97283454799981,
+    "real_s": 19.91,
+    "user_s": 19.08,
+    "sys_s": 0.53,
+    "max_rss_bytes": 205426688,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline"
+    ],
+    "private_journals": 0,
+    "sample": "baseline-25k"
+  },
+  {
+    "command": "run_baseline",
+    "configuration": {
+      "ARROW_IO_THREADS": "1",
+      "SXM_OD_TOTAL_DEMAND_VPH": "18000",
+      "SXM_OD_SEED": "79"
+    },
+    "timeout_s": 120,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 14.465028074000656,
+    "real_s": 14.44,
+    "user_s": 13.69,
+    "sys_s": 0.49,
+    "max_rss_bytes": 206356480,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "baseline"
+    ],
+    "private_journals": 0,
+    "sample": "baseline-18k"
+  },
+  {
+    "command": "run_scenarios",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T145613118471Z_2b7a0189241849058c6a0105d18694f2",
+      "ARROW_IO_THREADS": "1",
+      "SXM_SCENARIOS_JSON": "[{\"type\": \"IncreaseCapacity\", \"name\": \"Invalid capacity fixture\", \"u\": 1033359915, \"v\": 271812481, \"key\": 0, \"pct\": -1}, {\"type\": \"IncreaseCapacity\", \"name\": \"First ranked capacity link\", \"u\": 1033359915, \"v\": 271812481, \"key\": 0, \"pct\": 0.25}, {\"type\": \"Closure\", \"name\": \"Only incoming link to a requested destination\", \"u\": 1919289241, \"v\": 1927155594, \"key\": 0}, {\"type\": \"AddConnector\", \"name\": \"Synthetic directed connector\", \"u\": 4283330609, \"v\": 271802935, \"length_m\": 1000, \"speed_kph\": 40, \"capacity_vph\": 900}]"
+    },
+    "timeout_s": 220,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 56.684247494000374,
+    "real_s": 56.65,
+    "user_s": 52.83,
+    "sys_s": 0.87,
+    "max_rss_bytes": 213790720,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "baseline",
+      "scenarios"
+    ],
+    "private_journals": 0,
+    "sample": "generic"
+  },
+  {
+    "command": "run_demand_reduction",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T145613118471Z_2b7a0189241849058c6a0105d18694f2",
+      "ARROW_IO_THREADS": "1",
+      "SXM_DEMAND_REDUCTIONS": "[0.1, 0.2, 0.4]"
+    },
+    "timeout_s": 220,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 25.940386951999244,
+    "real_s": 25.9,
+    "user_s": 25.59,
+    "sys_s": 0.34,
+    "max_rss_bytes": 207986688,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "baseline",
+      "demand_reduction",
+      "scenarios"
+    ],
+    "private_journals": 0,
+    "sample": "demand"
+  },
+  {
+    "command": "run_bottleneck_bypass",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T145613118471Z_2b7a0189241849058c6a0105d18694f2",
+      "ARROW_IO_THREADS": "1",
+      "SXM_MAX_TO_TEST": "1"
+    },
+    "timeout_s": 120,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 18.814987922,
+    "real_s": 18.76,
+    "user_s": 18.51,
+    "sys_s": 0.33,
+    "max_rss_bytes": 217473024,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "baseline",
+      "bottleneck_bypass",
+      "demand_reduction",
+      "scenarios"
+    ],
+    "private_journals": 0,
+    "sample": "bypass"
+  }
+]

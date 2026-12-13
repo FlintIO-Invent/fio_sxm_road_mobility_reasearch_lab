@@ -1,0 +1,88 @@
+{
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "before": [
+    {
+      "catalog": {
+        "wall_s": 8.274065304000032,
+        "cpu_s": 7.845502000000001,
+        "process_peak_rss": 226430976
+      },
+      "related": {
+        "wall_s": 0.9731539550011803,
+        "cpu_s": 0.9487079999999999,
+        "process_peak_rss": 226430976
+      },
+      "unique_1000": {
+        "wall_s": 6.687938614999439,
+        "cpu_s": 5.948285,
+        "process_peak_rss": 226430976
+      },
+      "iterations": 2,
+      "gap": 0.5518867335436642
+    },
+    {
+      "catalog": {
+        "wall_s": 8.989605876000496,
+        "cpu_s": 7.980499,
+        "process_peak_rss": 223133696
+      },
+      "related": {
+        "wall_s": 1.059266521999234,
+        "cpu_s": 0.9945020000000007,
+        "process_peak_rss": 223744000
+      },
+      "unique_1000": {
+        "wall_s": 6.949220201000571,
+        "cpu_s": 5.860432000000001,
+        "process_peak_rss": 223744000
+      },
+      "iterations": 2,
+      "gap": 0.5518867335436642
+    }
+  ],
+  "after": [
+    {
+      "catalog": {
+        "wall_s": 5.588541831000839,
+        "cpu_s": 5.073076999999999,
+        "process_peak_rss": 223645696
+      },
+      "related": {
+        "wall_s": 1.2930560349996085,
+        "cpu_s": 1.08798,
+        "process_peak_rss": 224731136
+      },
+      "unique_1000": {
+        "wall_s": 6.97701258699999,
+        "cpu_s": 5.95748,
+        "process_peak_rss": 224731136
+      },
+      "iterations": 2,
+      "gap": 0.5518867335436642
+    },
+    {
+      "catalog": {
+        "wall_s": 6.554193874999328,
+        "cpu_s": 5.363939,
+        "process_peak_rss": 222748672
+      },
+      "related": {
+        "wall_s": 1.1877866740014724,
+        "cpu_s": 0.9823779999999989,
+        "process_peak_rss": 224624640
+      },
+      "unique_1000": {
+        "wall_s": 8.923706473999118,
+        "cpu_s": 6.767065000000002,
+        "process_peak_rss": 224624640
+      },
+      "iterations": 2,
+      "gap": 0.5518867335436642
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "command": "run_demand_reduction",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T145613118471Z_2b7a0189241849058c6a0105d18694f2",
+      "ARROW_IO_THREADS": "1"
+    },
+    "timeout_s": 230,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 77.64356232200043,
+    "real_s": 808.9,
+    "user_s": 69.08,
+    "sys_s": 0.66,
+    "max_rss_bytes": 197021696,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "demand_reduction"
+    ],
+    "private_journals": 0,
+    "sample": "run_demand_reduction"
+  },
+  {
+    "command": "run_bottleneck_bypass",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T145613118471Z_2b7a0189241849058c6a0105d18694f2",
+      "ARROW_IO_THREADS": "1"
+    },
+    "timeout_s": 65,
+    "timed_out": true,
+    "exit_status": -15,
+    "wall_s": 66.5501808909994,
+    "native_stack_excerpt": [
+      "+     92 void* std::__1::__thread_proxy[abi:ne190102]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, arrow::internal::ThreadPool::LaunchWorkersUnlocked(int)::$_0> >(void*)  (in libarrow.2300.dylib) + 743  [0x115b9cb77]",
+      "+     92 void* std::__1::__thread_proxy[abi:ne190102]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, arrow::internal::ThreadPool::LaunchWorkersUnlocked(int)::$_0> >(void*)  (in libarrow.2300.dylib) + 743  [0x115b9cb77]",
+      "+     92 void* std::__1::__thread_proxy[abi:ne190102]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, arrow::internal::ThreadPool::LaunchWorkersUnlocked(int)::$_0> >(void*)  (in libarrow.2300.dylib) + 743  [0x115b9cb77]",
+      "92 void* std::__1::__thread_proxy[abi:ne190102]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, arrow::internal::ThreadPool::LaunchWorkersUnlocked(int)::$_0> >(void*)  (in libarrow.2300.dylib) + 743  [0x115b9cb77]"
+    ],
+    "published_experiments": [
+      "baseline"
+    ],
+    "private_journals": 1,
+    "sample": "run_bottleneck_bypass"
+  }
+]

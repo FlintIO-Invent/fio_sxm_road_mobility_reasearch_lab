@@ -1,0 +1,9 @@
+# Scenario and graph efficiency
+
+A matched experiment runs from its sealed baseline inputs. The matcher validates node identity and OD compatibility before assigning on a private graph copy. Generic and bypass cases prepare their mutations on a separate graph. Demand cases pass the shared reference graph through the same copying boundary. The generic regression compares complete case rows in opposite execution orders, including an invalid configuration, capacity and closure.
+
+The candidate removes repeated validation while loading baseline inputs. The bypass reader obtains both graph tables through one graph validation. Candidate eligibility, ranked order, detour weight, distance bounds, fallback and scoring keep the existing logic. Copy ownership matters for shared reference inputs and failed cases.
+
+The preparation benchmark measured 21 ms for a copy and capacity mutation and 44 ms with an additional isolation copy, compared with 4–5 s for individual five-iteration scenario solves. The first eight ranked bypass searches produced identical ordered definitions with a prototype cache. It reduced detour queries from 6,400 to 3,453 and median preparation from 3.37 s to 1.97 s. The full bypass spends much more time on assignments. The cache remains a benchmark prototype pending end-to-end benefit on the full workload.
+
+The bounded replay published a validated one-candidate bypass. With the full default demand case list and the scratch-only Arrow setting, all eight cases published and the process exited successfully. A separate full default bypass reached its 65 s budget and had only a private stage when stopped. [Preparation benchmark](evidence/scenario-preparation.json) · [Matched replay](evidence/cli-replay.json) · [Default workload probe](evidence/default-workload-probe.json) · [Scenario isolation tests](../../../tests/test_matched_experiments.py)

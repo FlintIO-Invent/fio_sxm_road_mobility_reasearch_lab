@@ -1,0 +1,93 @@
+[
+  {
+    "command": "run_baseline",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "ARROW_IO_THREADS": "default"
+    },
+    "timeout_s": 75,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 20.144220086998757,
+    "real_s": 1369.93,
+    "user_s": 18.07,
+    "sys_s": 0.35,
+    "max_rss_bytes": 206020608,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "baseline"
+    ],
+    "private_journals": 0,
+    "sample": "run_baseline-default"
+  },
+  {
+    "command": "run_scenarios",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "ARROW_IO_THREADS": "default",
+      "SXM_SCENARIOS_JSON": "[{\"type\": \"IncreaseCapacity\", \"name\": \"Invalid capacity fixture\", \"u\": 1033359915, \"v\": 271812481, \"key\": 0, \"pct\": -1}]"
+    },
+    "timeout_s": 75,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 5.321425440999519,
+    "real_s": 5.14,
+    "user_s": 3.57,
+    "sys_s": 0.58,
+    "max_rss_bytes": 172822528,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "scenarios"
+    ],
+    "private_journals": 0,
+    "sample": "run_scenarios-default"
+  },
+  {
+    "command": "run_demand_reduction",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "ARROW_IO_THREADS": "default",
+      "SXM_DEMAND_REDUCTIONS": "[0.2]"
+    },
+    "timeout_s": 75,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 12.445741760999226,
+    "real_s": 12.39,
+    "user_s": 12.06,
+    "sys_s": 0.34,
+    "max_rss_bytes": 200122368,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "demand_reduction"
+    ],
+    "private_journals": 0,
+    "sample": "run_demand_reduction-default"
+  },
+  {
+    "command": "run_demand_reduction",
+    "configuration": {
+      "SXM_BASELINE_RUN": "baseline__20261211T132900583653Z_f29ae8c4652f41808ef08e3bb0d92239",
+      "ARROW_IO_THREADS": "1",
+      "SXM_DEMAND_REDUCTIONS": "[0.2]"
+    },
+    "timeout_s": 75,
+    "timed_out": false,
+    "exit_status": 0,
+    "wall_s": 12.155920911000067,
+    "real_s": 12.09,
+    "user_s": 11.83,
+    "sys_s": 0.32,
+    "max_rss_bytes": 202399744,
+    "native_stack_excerpt": [],
+    "published_experiments": [
+      "baseline",
+      "demand_reduction"
+    ],
+    "private_journals": 0,
+    "sample": "run_demand_reduction-1"
+  }
+]

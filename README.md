@@ -96,6 +96,8 @@ uv run --no-sync python scripts/ci_smoke.py
 
 Use [runtime configuration](docs/implementation/phase-2c/03-configuration-management.md) for the `SXM_*` settings and the [security assessment](docs/implementation/phase-2c/05-security-and-advisory-triage.md) for current exposure and deployment restrictions. For local use, bind both the dashboard and API to `127.0.0.1` and use a trusted research data root. The full test suite adds an offline replay of the pinned July OSM fixture. See the [implementation summary](docs/implementation/phase-2c/12-implementation-summary.md) for the verification record.
 
+Run performance benchmarks separately from ordinary tests, using the locked environment, an isolated output root and a comparable synthetic fixture. [Phase 2F benchmark method](docs/implementation/phase-2f/02-benchmark-workloads-and-methodology.md) · [Phase 2F performance results](docs/implementation/phase-2f/09-performance-comparison.md)
+
 
 Install extras via:
 

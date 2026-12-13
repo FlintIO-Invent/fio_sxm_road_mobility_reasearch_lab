@@ -1,0 +1,249 @@
+{
+  "measurements": {
+    "capacity mutation": [
+      {
+        "wall_s": 0.021046052001111093,
+        "cpu_s": 0.020802000000000653
+      },
+      {
+        "wall_s": 0.021764721001090948,
+        "cpu_s": 0.021276000000000295
+      },
+      {
+        "wall_s": 0.02158661000066786,
+        "cpu_s": 0.021364999999999412
+      },
+      {
+        "wall_s": 0.020058628999322536,
+        "cpu_s": 0.019727999999999746
+      },
+      {
+        "wall_s": 0.021065967999675195,
+        "cpu_s": 0.02071999999999985
+      }
+    ],
+    "capacity mutation and extra copy": [
+      {
+        "wall_s": 0.04296664699904795,
+        "cpu_s": 0.04239300000000057
+      },
+      {
+        "wall_s": 0.04419297699860181,
+        "cpu_s": 0.043705000000000105
+      },
+      {
+        "wall_s": 0.050591373999850475,
+        "cpu_s": 0.04399900000000034
+      },
+      {
+        "wall_s": 0.04637594199994055,
+        "cpu_s": 0.04553000000000029
+      },
+      {
+        "wall_s": 0.04311577800035593,
+        "cpu_s": 0.04257600000000039
+      }
+    ],
+    "bypass_cache_False": [
+      {
+        "wall_s": 3.5993113379990973,
+        "cpu_s": 3.4398909999999994
+      },
+      {
+        "wall_s": 3.3918844359996,
+        "cpu_s": 3.3174529999999987
+      },
+      {
+        "wall_s": 3.373874184999295,
+        "cpu_s": 3.3052879999999973
+      },
+      {
+        "wall_s": 3.351792507000937,
+        "cpu_s": 3.268891
+      },
+      {
+        "wall_s": 3.3680068220000976,
+        "cpu_s": 3.2874109999999988
+      }
+    ],
+    "bypass_cache_True": [
+      {
+        "wall_s": 1.8850743680013693,
+        "cpu_s": 1.8401750000000003
+      },
+      {
+        "wall_s": 1.8157502760004718,
+        "cpu_s": 1.7868980000000008
+      },
+      {
+        "wall_s": 2.0659453369989933,
+        "cpu_s": 1.9997049999999987
+      },
+      {
+        "wall_s": 1.9737252550003177,
+        "cpu_s": 1.9331980000000009
+      },
+      {
+        "wall_s": 2.1388099899995723,
+        "cpu_s": 1.9311949999999989
+      }
+    ]
+  },
+  "candidate_count": 8,
+  "last_pair": {
+    "false": {
+      "candidates": [
+        {
+          "a": 303291328,
+          "b": 271823368,
+          "length_m": 137.0426707184799,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 271812481,
+          "b": 1760729802,
+          "length_m": 29.329380829465496,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 1033359888,
+          "b": 2970143297,
+          "length_m": 14.326946139284912,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 1033359888,
+          "b": 2970143297,
+          "length_m": 14.326946139284912,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 250656105,
+          "b": 303291459,
+          "length_m": 48.28831690133217,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        }
+      ],
+      "path_searches": 6400
+    },
+    "true": {
+      "candidates": [
+        {
+          "a": 303291328,
+          "b": 271823368,
+          "length_m": 137.0426707184799,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 271812481,
+          "b": 1760729802,
+          "length_m": 29.329380829465496,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 1033359888,
+          "b": 2970143297,
+          "length_m": 14.326946139284912,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 303291325,
+          "b": 3833307959,
+          "length_m": 109.81983387444654,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 1033359888,
+          "b": 2970143297,
+          "length_m": 14.326946139284912,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        },
+        {
+          "a": 250656105,
+          "b": 303291459,
+          "length_m": 48.28831690133217,
+          "speed_kph": 40.0,
+          "lanes": 1.0,
+          "oneway": false,
+          "name": "Proposed connector / bypass"
+        }
+      ],
+      "path_searches": 3453
+    }
+  }
+}

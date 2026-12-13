@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from functools import cache, partial
 from numbers import Integral
 from typing import Any, Literal
 
@@ -95,18 +96,42 @@ def _set_route_costs(routing: nx.DiGraph, active_links: list[LinkRecord]) -> Non
 
 
 def _load_shortest_paths(
-    routing: nx.DiGraph, od: Sequence[ODRow]
+    routing: nx.DiGraph, od: Sequence[ODRow], *, repeated_pairs: set[tuple[Node, Node]]
 ) -> tuple[dict[Link, float], float]:
+    direct = partial(nx.bidirectional_dijkstra, routing, weight="time")
+    search: Callable[[Node, Node], tuple[float, list[Node]]] = direct
+    if repeated_pairs:
+        # The cache belongs to this cost state only. Accumulate in original OD row order.
+        memoized = cache(direct)
+
+        def repeated_search(origin: Node, destination: Node) -> tuple[float, list[Node]]:
+            find = memoized if (origin, destination) in repeated_pairs else direct
+            return find(origin, destination)
+
+        search = repeated_search
     auxiliary: dict[Link, float] = defaultdict(float)
     costs = []
     for origin, destination, demand in od:
         if demand == 0 or origin == destination:
             continue
-        distance, path = nx.bidirectional_dijkstra(routing, origin, destination, weight="time")
+        distance, path = search(origin, destination)
         costs.append(demand * distance)
         for u, v in zip(path, path[1:], strict=False):
             auxiliary[(u, v, routing[u][v]["key"])] += demand
     return dict(auxiliary), math.fsum(costs)
+
+
+def _repeated_pairs(od: Sequence[ODRow]) -> set[tuple[Node, Node]]:
+    seen: set[tuple[Node, Node]] = set()
+    repeated = set()
+    for origin, destination, demand in od:
+        if demand == 0 or origin == destination:
+            continue
+        pair = origin, destination
+        if pair in seen:
+            repeated.add(pair)
+        seen.add(pair)
+    return repeated
 
 
 def all_or_nothing_assignment(graph: nx.MultiDiGraph, od: Sequence[ODRow]) -> dict[Link, float]:
@@ -119,7 +144,7 @@ def all_or_nothing_assignment(graph: nx.MultiDiGraph, od: Sequence[ODRow]) -> di
     routing = _routing_graph(graph, links)
     served, _ = account_demand(graph, routing, od, allow_unserved=False)
     _set_route_costs(routing, links)
-    return _load_shortest_paths(routing, served)[0]
+    return _load_shortest_paths(routing, served, repeated_pairs=_repeated_pairs(served))[0]
 
 
 def relative_gap(system_cost: float, shortest_path_cost: float) -> float:
@@ -185,8 +210,11 @@ def solve_assignment(
         "no_served_demand" if accounting.served_demand_vph == 0 else "iteration_limit"
     )
     if accounting.served_demand_vph > 0:
+        repeated_pairs = _repeated_pairs(served)
         _set_route_costs(routing, active)
-        auxiliary, _ = _load_shortest_paths(routing, served)
+        auxiliary, shortest_cost = _load_shortest_paths(
+            routing, served, repeated_pairs=repeated_pairs
+        )
         for iterations in range(1, config.max_iterations + 1):
             step = 1.0 / iterations
             for u, v, key, attrs in active:
@@ -195,8 +223,12 @@ def solve_assignment(
                 attrs["time"] = travel_time(
                     attrs["t0"], flow, attrs["capacity"], config.alpha, config.beta
                 )
-            _set_route_costs(routing, active)
-            auxiliary, shortest_cost = _load_shortest_paths(routing, served)
+            # With alpha zero, BPR returns the initial free-flow cost at every iteration.
+            if config.alpha:
+                _set_route_costs(routing, active)
+                auxiliary, shortest_cost = _load_shortest_paths(
+                    routing, served, repeated_pairs=repeated_pairs
+                )
             system_cost = math.fsum(attrs["flow"] * attrs["time"] for *_, attrs in active)
             gap = relative_gap(system_cost, shortest_cost)
             if config.tolerance is not None and gap <= config.tolerance:

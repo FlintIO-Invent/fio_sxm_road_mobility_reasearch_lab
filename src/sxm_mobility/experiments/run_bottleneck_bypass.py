@@ -176,8 +176,7 @@ def _run(publication: RunPublication) -> None:
     bundle = reference.bundle
     if settings.max_to_test < 0:
         raise ValueError("SXM_MAX_TO_TEST must be nonnegative")
-    nodes = publication.repository.graph_nodes(reference.record)
-    edges = publication.repository.graph_edges(reference.record)
+    nodes, edges = publication.repository.graph_frames(reference.record)
     lookup = _build_node_lookup(nodes)
     bottlenecks = publication.repository.table(reference.record, BOTTLENECKS)
 

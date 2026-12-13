@@ -651,9 +651,9 @@ uv run --extra dev pytest
 - Demand is synthetic, not calibrated to observed counts or surveys.
 - Capacity and free-flow time are proxies based on OSM attributes and defaults.
 - Intersection delay, signals, turns, and priority rules are not modeled.
-- `run_scenarios.py` uses the first graph edges/nodes for generic scenarios, not the highest-impact bottlenecks.
-- `run_demand_reduction.py` requires a baseline run but does not explicitly guard against no baseline existing.
-- `all_or_nothing_assignment` skips missing OD endpoints but does not catch all no-path routing failures.
+- Generic scenarios use ranked baseline bottlenecks by default or consume explicit scenario definitions.
+- Demand reduction requires a compatible sealed baseline. A missing or incompatible input stops the experiment before publication.
+- All-or-nothing assignment rejects invalid endpoints and unreachable positive demand. Matched scenarios retain row-level diagnostics for unserved demand.
 - Some configured settings are declared but not currently used by runners.
 - The API and future jobs/database dependencies are scaffolds, not implemented platform features.
 
@@ -670,3 +670,9 @@ Network Performance and Network Improvements default to **Local map**. This SVG 
 ## Locked dependency security baseline
 
 Use `uv sync --locked` with the extras for your profile and run compatibility checks against that profile's Python interpreter. Keep services on loopback and use an owner-controlled artifact root. The Phase 2E.1 reports record the verified lock, advisory results, application checks, and the paired rollback to Phase 2E. [Environment and application verification](../docs/implementation/phase-2e-1/05-scientific-and-application-verification.md) · [Security assessment](../docs/implementation/phase-2e-1/06-final-security-assessment.md) · [Rollback procedure](../docs/implementation/phase-2e-1/04-dependency-change-register.md)
+
+## Simulation and research workflow performance
+
+The assignment reuses repeated bidirectional paths within one link-cost state. It applies demand in the original row order and keeps the original OD fingerprint. A zero-alpha solve can reuse its initial free-flow routes while applying the configured MSA iterations and diagnostics. [Routing and tie handling](../docs/implementation/phase-2f/03-routing-optimization.md) · [Demand and solver evaluation](../docs/implementation/phase-2f/04-demand-and-solver-optimization.md)
+
+Matched runs use the graph and OD decoded by baseline validation. The bypass runner reads paired graph frames after a single graph verification. Independent reads validate again. [Artifact verification and reuse](../docs/implementation/phase-2f/06-artifact-and-presentation-efficiency.md)

@@ -11,6 +11,7 @@ import pytest
 
 from sxm_mobility.config import settings
 from sxm_mobility.experiments import publication, run_baseline, run_demand_reduction, run_scenarios
+from sxm_mobility.experiments import repository as repository_module
 from sxm_mobility.experiments.artifact_schema import (
     BASELINE_KPI,
     CASES,
@@ -58,6 +59,53 @@ def _manifest(path, update):
     manifest = json.loads(filename.read_text())
     update(manifest)
     filename.write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_latest_baseline_inputs_validate_once_and_recheck_replacement(store, baseline, monkeypatch):
+    run_baseline.main()
+    newest = store.published("baseline")[0]
+    calls = []
+    original = repository_module.load_graph_bundle
+
+    def read_graph(path, **kwargs):
+        calls.append(path)
+        return original(path, **kwargs)
+
+    monkeypatch.setattr(repository_module, "load_graph_bundle", read_graph)
+    record, graph, od = store.baseline_inputs()
+    assert record == newest
+    assert graph.graph_id == record.manifest.inputs.graph.graph_id
+    assert len(od) == record.manifest.n_pairs
+    assert calls == [newest.path / "graph"]
+
+    demand = newest.path / "od.parquet"
+    replacement = newest.path / "replacement.parquet"
+    replacement.write_bytes(b"different contents")
+    replacement.replace(demand)
+    with pytest.raises(ArtifactContractError, match="Checksum or size mismatch"):
+        store.baseline_inputs(newest.run_id)
+    assert store.baseline_inputs()[0] == baseline
+    demand.unlink()
+    demand.symlink_to(baseline.path / "od.parquet")
+    with pytest.raises(ArtifactContractError, match="symlink"):
+        store.baseline_inputs(newest.run_id)
+
+
+def test_paired_graph_frames_remain_fresh(store, baseline, monkeypatch):
+    calls = []
+    original = store.graph_for
+
+    def read_graph(record):
+        calls.append(record)
+        return original(record)
+
+    monkeypatch.setattr(store, "graph_for", read_graph)
+    nodes, edges = store.graph_frames(baseline)
+    assert len(nodes) == len(edges) == 3
+    assert calls == [baseline]
+    (baseline.path / "graph" / "edges.parquet").write_bytes(b"changed")
+    with pytest.raises(ArtifactContractError, match="Checksum or size mismatch"):
+        store.graph_frames(baseline)
 
 
 def test_same_second_and_concurrent_creation(store):

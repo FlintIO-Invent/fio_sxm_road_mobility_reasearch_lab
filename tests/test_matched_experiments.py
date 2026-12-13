@@ -178,3 +178,24 @@ def test_ranked_scenario_settings_are_applied_and_sealed(reference, monkeypatch)
         "capacity_fraction": 1.25,
         "close_top_edge": True,
     }
+
+
+def test_matched_case_order_preserves_parent_and_results(reference, monkeypatch):
+    definitions = [
+        {"type": "IncreaseCapacity", "name": "invalid", "u": 1, "v": 2, "key": 0, "pct": -1},
+        {"type": "Closure", "name": "closure", "u": 1, "v": 2, "key": 0},
+        {"type": "IncreaseCapacity", "name": "capacity", "u": 1, "v": 2, "key": 0, "pct": 0.25},
+    ]
+    outputs = []
+    for cases in (definitions, list(reversed(definitions))):
+        monkeypatch.setattr(settings, "scenarios_json", json.dumps(cases))
+        run_scenarios.main()
+        run = latest_run("scenarios")
+        assert run
+        outputs.append(pd.read_parquet(scenarios_path(run)).sort_values("scenario_name"))
+    pd.testing.assert_frame_equal(
+        outputs[0].reset_index(drop=True), outputs[1].reset_index(drop=True), check_exact=True
+    )
+    loaded = load_baseline_reference(reference, solver_from_settings())
+    assert loaded.bundle.graph_id == reference.graph_id
+    assert not any(attrs.get("closed") for *_, attrs in loaded.bundle.graph.edges(data=True))

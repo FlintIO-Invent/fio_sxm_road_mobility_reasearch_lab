@@ -79,6 +79,10 @@ class RunRecord:
         return self.manifest.run_name
 
 
+type BaselineInputs = tuple[RunRecord, GraphBundle, list[ODRow]]
+type BaselineData = tuple[GraphBundle, list[ODRow]]
+
+
 @dataclass(frozen=True)
 class ArtifactEntry:
     run_id: str
@@ -206,9 +210,14 @@ class ArtifactRepository:
             raise ArtifactContractError(f"Checksum or size mismatch for {name}")
         return data
 
-    def _read_demand(self, record: RunRecord, graph: GraphBundle) -> tuple[list[ODRow], str]:
+    def _read_demand(
+        self, record: RunRecord, graph: GraphBundle, *, verified: bytes | None = None
+    ) -> tuple[list[ODRow], str]:
         return read_bound_od(
-            record.path / OD, graph.graph, graph.graph_id, data=self._verified_bytes(record, OD)
+            record.path / OD,
+            graph.graph,
+            graph.graph_id,
+            data=self._verified_bytes(record, OD) if verified is None else verified,
         )
 
     def table(self, record: RunRecord, name: str) -> pd.DataFrame:
@@ -222,12 +231,21 @@ class ArtifactRepository:
 
     def graph_edges(self, baseline: RunRecord) -> pd.DataFrame:
         self.graph_for(baseline)
-        data = self._verified_bytes(baseline, f"{GRAPH_SNAPSHOT}/edges.parquet")
-        return pq.read_table(pa.BufferReader(data)).to_pandas()
+        return self._graph_frame(baseline, "edges.parquet")
 
     def graph_nodes(self, baseline: RunRecord) -> pd.DataFrame:
         self.graph_for(baseline)
-        data = self._verified_bytes(baseline, f"{GRAPH_SNAPSHOT}/nodes.parquet")
+        return self._graph_frame(baseline, "nodes.parquet")
+
+    def graph_frames(self, baseline: RunRecord) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """Read nodes and edges after a single graph snapshot validation."""
+        self.graph_for(baseline)
+        return self._graph_frame(baseline, "nodes.parquet"), self._graph_frame(
+            baseline, "edges.parquet"
+        )
+
+    def _graph_frame(self, baseline: RunRecord, name: str) -> pd.DataFrame:
+        data = self._verified_bytes(baseline, f"{GRAPH_SNAPSHOT}/{name}")
         return pq.read_table(pa.BufferReader(data)).to_pandas()
 
     def _validate(
@@ -235,8 +253,8 @@ class ArtifactRepository:
         path: Path,
         run_id: str,
         *,
-        parent_data: tuple[RunRecord, GraphBundle, list[ODRow]] | None = None,
-    ) -> RunRecord:
+        parent_data: BaselineInputs | None = None,
+    ) -> tuple[RunRecord, BaselineData | None]:
         manifest_path = safe_path(path, MANIFEST)
         raw = read_regular_file(manifest_path)
         payload = json.loads(raw)
@@ -276,10 +294,13 @@ class ArtifactRepository:
         )
         record = RunRecord(manifest, hashlib.sha256(raw).hexdigest(), path)
         tables = {}
+        od_bytes = None
         for name in manifest.artifacts:
             data = self._verified_bytes(record, name)
             if name in TABLES:
                 tables[name] = read_table(path / name, data=data)
+            if name == OD:
+                od_bytes = data
         if (
             type(manifest.inputs.graph.schema_version) is not int
             or manifest.inputs.graph.schema_version != 1
@@ -296,45 +317,64 @@ class ArtifactRepository:
                 describe_graph(graph) == manifest.inputs.graph,
                 "Baseline graph snapshot provenance mismatch",
             )
-            od, od_id = self._read_demand(record, graph)
+            od, od_id = self._read_demand(record, graph, verified=od_bytes)
             require(od_id == manifest.inputs.od_id, "Baseline OD identity mismatch")
             validate_baseline(manifest, tables, graph, od)
-        else:
-            parent_id = checked_id(manifest.inputs.parent_baseline_id or "")
-            require(parent_id.startswith("baseline__"), "Comparison parent must be a baseline")
-            if parent_data is None:
-                parent = self.load(parent_id)
-                graph = self.graph_for(parent)
-                od, _ = self.demand_for(parent, graph)
-            else:
-                parent, graph, od = parent_data
+            return record, (graph, od)
+        parent_id = checked_id(manifest.inputs.parent_baseline_id or "")
+        require(parent_id.startswith("baseline__"), "Comparison parent must be a baseline")
+        if parent_data is None:
+            parent_data = self._load_baseline(parent_id)
+        parent, graph, od = parent_data
+        require(
+            parent.run_id == parent_id
+            and parent.manifest_sha256 == manifest.inputs.parent_manifest_sha256,
+            "Parent baseline is missing or its manifest digest changed",
+        )
+        if manifest.experiment == SCENARIOS:
+            _, od_id = self._read_demand(record, graph, verified=od_bytes)
             require(
-                parent.run_id == parent_id
-                and parent.manifest_sha256 == manifest.inputs.parent_manifest_sha256,
-                "Parent baseline is missing or its manifest digest changed",
+                od_id == parent.manifest.inputs.od_id,
+                "Generic scenario batch OD differs from its baseline",
             )
-            if manifest.experiment == SCENARIOS:
-                _, od_id = self._read_demand(record, graph)
-                require(
-                    od_id == parent.manifest.inputs.od_id,
-                    "Generic scenario batch OD differs from its baseline",
-                )
-            validate_cases(manifest, tables, parent.manifest, od, graph)
-        return record
+        validate_cases(manifest, tables, parent.manifest, od, graph)
+        return record, None
 
     def validate_staged(self, run_id: str, path: Path) -> RunRecord:
         expected = safe_path(self.staging_path, f"{checked_id(run_id)}/artifacts")
         require(path == expected, "Publication stage is outside the repository")
-        return self._validate(path, run_id)
+        return self._validate(path, run_id)[0]
 
     def load(self, run_id: str) -> RunRecord:
-        path = safe_path(self.runs_path, checked_id(run_id))
+        return self._load(run_id)[0]
+
+    def _load(self, run_id: str) -> tuple[RunRecord, BaselineData | None]:
         try:
+            path = safe_path(self.runs_path, checked_id(run_id))
             return self._validate(path, run_id)
         except UnsupportedSchema:
             raise
         except _READ_ERRORS as error:
             raise ArtifactContractError(f"{run_id}: {error}") from error
+
+    def _load_baseline(self, run_id: str) -> BaselineInputs:
+        record, inputs = self._load(run_id)
+        if inputs is None:
+            raise ArtifactContractError("Selected run must be a baseline")
+        graph, od = inputs
+        return record, graph, od
+
+    def baseline_inputs(self, run_id: str | None = None) -> BaselineInputs:
+        """Validate and read the selected baseline in one operation."""
+        if run_id is not None:
+            return self._load_baseline(run_id)
+        # Validated IDs encode the full UTC creation timestamp used for ordering.
+        for path in self._paths(BASELINE):
+            try:
+                return self._load_baseline(path.name)
+            except ArtifactContractError:
+                continue
+        raise ArtifactContractError("Publish a Phase 2B baseline or set SXM_BASELINE_RUN.")
 
     def _classify(self, path: Path, parent_data=None) -> ArtifactEntry:
         run_id = checked_id(path.name)
@@ -369,7 +409,7 @@ class ArtifactRepository:
                     ArtifactStatus.LEGACY,
                     "Historical/unsealed run. Publication and lineage are unverifiable.",
                 )
-            record = self._validate(path, run_id, parent_data=parent_data)
+            record, _ = self._validate(path, run_id, parent_data=parent_data)
             return ArtifactEntry(run_id, experiment, ArtifactStatus.PUBLISHED, record=record)
         except UnsupportedSchema as error:
             return entry(ArtifactStatus.UNSUPPORTED, str(error))

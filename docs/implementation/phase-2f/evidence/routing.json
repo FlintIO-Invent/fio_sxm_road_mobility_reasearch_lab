@@ -1,0 +1,2113 @@
+{
+  "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+  "reference_od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+  "equal_cost_fixture": {
+    "individual": [
+      3.0,
+      [
+        1,
+        3,
+        5
+      ]
+    ],
+    "memoized": [
+      3.0,
+      [
+        1,
+        3,
+        5
+      ]
+    ],
+    "targeted": [
+      3,
+      [
+        1,
+        2,
+        4,
+        5
+      ]
+    ],
+    "workload-aware": [
+      3,
+      [
+        1,
+        2,
+        4,
+        5
+      ]
+    ],
+    "full-source": [
+      3,
+      [
+        1,
+        2,
+        4,
+        5
+      ]
+    ]
+  },
+  "workloads": {
+    "canonical-250": {
+      "rows": 250,
+      "unique_pairs": 250,
+      "unique_origins": 229,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.5639033440002095,
+              "cpu_s": 0.45330700000000057,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.40448724899943045,
+              "cpu_s": 0.3956179999999989,
+              "process_peak_rss": 204431360
+            },
+            {
+              "wall_s": 0.9452006720002828,
+              "cpu_s": 0.5762129999999992,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.7198269720011012,
+              "cpu_s": 0.49299299999999846,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.40258900499975425,
+              "cpu_s": 0.3968990000000012,
+              "process_peak_rss": 205357056
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.5262872500006779,
+              "cpu_s": 0.44340899999999994,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.4408618439993006,
+              "cpu_s": 0.4239040000000003,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.611115472000165,
+              "cpu_s": 0.45000700000000293,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.5315116000001581,
+              "cpu_s": 0.4179150000000007,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.39583025600040855,
+              "cpu_s": 0.39077699999999993,
+              "process_peak_rss": 205357056
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 229,
+          "different_paths": 0,
+          "different_distances": 164,
+          "samples": [
+            {
+              "wall_s": 0.6579711310005223,
+              "cpu_s": 0.6443149999999997,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 1.398474724001062,
+              "cpu_s": 0.8579819999999998,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.6369267800000671,
+              "cpu_s": 0.6293170000000003,
+              "process_peak_rss": 204431360
+            },
+            {
+              "wall_s": 0.6572595189991262,
+              "cpu_s": 0.633151999999999,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.6572990020013094,
+              "cpu_s": 0.6447890000000029,
+              "process_peak_rss": 205357056
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.40088811200075725,
+              "cpu_s": 0.39176900000000003,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.5751459110015276,
+              "cpu_s": 0.48196300000000036,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 0.424546726000699,
+              "cpu_s": 0.38875300000000124,
+              "process_peak_rss": 204431360
+            },
+            {
+              "wall_s": 0.51763882799969,
+              "cpu_s": 0.4485810000000008,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 0.4251989450003748,
+              "cpu_s": 0.41362099999999913,
+              "process_peak_rss": 205357056
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 229,
+          "different_paths": 0,
+          "different_distances": 164,
+          "samples": [
+            {
+              "wall_s": 2.2796880949990737,
+              "cpu_s": 2.1115639999999996,
+              "process_peak_rss": 204374016
+            },
+            {
+              "wall_s": 2.130285848999847,
+              "cpu_s": 2.075774000000001,
+              "process_peak_rss": 204431360
+            },
+            {
+              "wall_s": 2.404327252999792,
+              "cpu_s": 2.1765609999999995,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 2.444747436000398,
+              "cpu_s": 2.1789350000000027,
+              "process_peak_rss": 205266944
+            },
+            {
+              "wall_s": 2.6637137399993662,
+              "cpu_s": 2.217299999999998,
+              "process_peak_rss": 205357056
+            }
+          ]
+        }
+      }
+    },
+    "mostly-unique-250": {
+      "rows": 250,
+      "unique_pairs": 250,
+      "unique_origins": 250,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.7659872450003604,
+              "cpu_s": 0.4979219999999991,
+              "process_peak_rss": 205357056
+            },
+            {
+              "wall_s": 0.4438433579998673,
+              "cpu_s": 0.43203599999999653,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.4878283339985501,
+              "cpu_s": 0.442340999999999,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.5720767180009716,
+              "cpu_s": 0.4656009999999995,
+              "process_peak_rss": 205852672
+            },
+            {
+              "wall_s": 0.7186027449988615,
+              "cpu_s": 0.5295520000000025,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.5490238870006579,
+              "cpu_s": 0.4757130000000025,
+              "process_peak_rss": 205357056
+            },
+            {
+              "wall_s": 0.4487169570002152,
+              "cpu_s": 0.4273769999999999,
+              "process_peak_rss": 205709312
+            },
+            {
+              "wall_s": 0.4339802200011036,
+              "cpu_s": 0.4174459999999982,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.4309447649993672,
+              "cpu_s": 0.41247200000000106,
+              "process_peak_rss": 205852672
+            },
+            {
+              "wall_s": 0.5233011130003433,
+              "cpu_s": 0.46177800000000246,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 169,
+          "samples": [
+            {
+              "wall_s": 0.7453748360003374,
+              "cpu_s": 0.7165140000000001,
+              "process_peak_rss": 205357056
+            },
+            {
+              "wall_s": 1.3046532770003978,
+              "cpu_s": 0.9358619999999966,
+              "process_peak_rss": 205709312
+            },
+            {
+              "wall_s": 1.4552492579987302,
+              "cpu_s": 0.9507089999999963,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.691519898999104,
+              "cpu_s": 0.6840420000000051,
+              "process_peak_rss": 205852672
+            },
+            {
+              "wall_s": 1.0901109549995454,
+              "cpu_s": 0.7962419999999995,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.7209646200008137,
+              "cpu_s": 0.5068449999999984,
+              "process_peak_rss": 205357056
+            },
+            {
+              "wall_s": 0.645284520000132,
+              "cpu_s": 0.4625920000000008,
+              "process_peak_rss": 205709312
+            },
+            {
+              "wall_s": 0.7604428680006095,
+              "cpu_s": 0.5609180000000009,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.4141075539992016,
+              "cpu_s": 0.40642300000000375,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 0.443616665999798,
+              "cpu_s": 0.4242589999999993,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 169,
+          "samples": [
+            {
+              "wall_s": 3.598603082999034,
+              "cpu_s": 2.6959420000000023,
+              "process_peak_rss": 205709312
+            },
+            {
+              "wall_s": 2.4542212759988615,
+              "cpu_s": 2.2895850000000024,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 3.3036529419987346,
+              "cpu_s": 2.5598469999999978,
+              "process_peak_rss": 205713408
+            },
+            {
+              "wall_s": 2.456635495000228,
+              "cpu_s": 2.2912859999999995,
+              "process_peak_rss": 205852672
+            },
+            {
+              "wall_s": 2.5617506619983033,
+              "cpu_s": 2.362077999999997,
+              "process_peak_rss": 205893632
+            }
+          ]
+        }
+      }
+    },
+    "shared-origin-250": {
+      "rows": 250,
+      "unique_pairs": 250,
+      "unique_origins": 8,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.42237034600111656,
+              "cpu_s": 0.4066299999999998,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 1.1361207989994,
+              "cpu_s": 0.6699860000000015,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.5499094429997058,
+              "cpu_s": 0.4619900000000001,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.42401251400042383,
+              "cpu_s": 0.40818500000000313,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.6242507030001434,
+              "cpu_s": 0.4806519999999992,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.6150293460013927,
+              "cpu_s": 0.43732200000000176,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.5214100389985106,
+              "cpu_s": 0.4259500000000003,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.43373381099991093,
+              "cpu_s": 0.41748400000000174,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.5743386469985126,
+              "cpu_s": 0.45936999999999983,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.40367008999965037,
+              "cpu_s": 0.38410999999999973,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 172,
+          "samples": [
+            {
+              "wall_s": 0.05010629699972924,
+              "cpu_s": 0.04798100000000005,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.04863898099938524,
+              "cpu_s": 0.04791699999999821,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.05645655199987232,
+              "cpu_s": 0.05240699999999521,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.049375610000424786,
+              "cpu_s": 0.047277000000001124,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.04864924300090934,
+              "cpu_s": 0.04693299999999567,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 172,
+          "samples": [
+            {
+              "wall_s": 0.050739594000333454,
+              "cpu_s": 0.048901999999998225,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.04831364599886001,
+              "cpu_s": 0.047383000000003506,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.05131146900021122,
+              "cpu_s": 0.04845399999999955,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.057793529998889426,
+              "cpu_s": 0.04894999999999783,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.05970483200144372,
+              "cpu_s": 0.05194500000000346,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 172,
+          "samples": [
+            {
+              "wall_s": 0.06463031200109981,
+              "cpu_s": 0.0621319999999983,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.0967088639990834,
+              "cpu_s": 0.09515900000000244,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.06351413600168598,
+              "cpu_s": 0.061295999999998685,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.07779877199936891,
+              "cpu_s": 0.07267299999999466,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.10203648999959114,
+              "cpu_s": 0.09861799999999477,
+              "process_peak_rss": 205893632
+            }
+          ]
+        }
+      }
+    },
+    "duplicate-250": {
+      "rows": 250,
+      "unique_pairs": 25,
+      "unique_origins": 25,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 250,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.7897811829989223,
+              "cpu_s": 0.4956199999999953,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.35871989500083146,
+              "cpu_s": 0.34942900000000066,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.33908012800020515,
+              "cpu_s": 0.3326759999999993,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.5257524810003815,
+              "cpu_s": 0.42274399999999446,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.37791871599984006,
+              "cpu_s": 0.35120299999999816,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.04256756600079825,
+              "cpu_s": 0.03891199999999628,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.16373609099900932,
+              "cpu_s": 0.06782700000000119,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.03282413300075859,
+              "cpu_s": 0.03217700000000434,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.039136266999776126,
+              "cpu_s": 0.037535000000005425,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.03581895000024815,
+              "cpu_s": 0.03478600000000398,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 180,
+          "samples": [
+            {
+              "wall_s": 0.06423098999948706,
+              "cpu_s": 0.06104299999999796,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.217818465000164,
+              "cpu_s": 0.1281579999999991,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.06632341200020164,
+              "cpu_s": 0.05980199999999769,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.06652427200060629,
+              "cpu_s": 0.06296099999999427,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.06550725899978715,
+              "cpu_s": 0.06285700000000105,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.03397172400036652,
+              "cpu_s": 0.03290499999999952,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.11264350999954331,
+              "cpu_s": 0.062005999999996675,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.03592348500023945,
+              "cpu_s": 0.034544000000003905,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.033084713000789634,
+              "cpu_s": 0.03221200000000124,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.042283102999135735,
+              "cpu_s": 0.036661000000002275,
+              "process_peak_rss": 205893632
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 180,
+          "samples": [
+            {
+              "wall_s": 0.36037968100026774,
+              "cpu_s": 0.24071499999999446,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.6185142060003272,
+              "cpu_s": 0.40923000000000087,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.23053645099935238,
+              "cpu_s": 0.22174400000000105,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.23099819799972465,
+              "cpu_s": 0.2257630000000006,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 0.3268771620005282,
+              "cpu_s": 0.2596589999999992,
+              "process_peak_rss": 205893632
+            }
+          ]
+        }
+      }
+    },
+    "mostly-unique-500": {
+      "rows": 500,
+      "unique_pairs": 500,
+      "unique_origins": 500,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.932451086000583,
+              "cpu_s": 0.861532000000004,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 1.2082380629999534,
+              "cpu_s": 0.9528879999999873,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.1110240609996254,
+              "cpu_s": 0.9561410000000024,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.7789932679988851,
+              "cpu_s": 1.018544999999989,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.9600197340005252,
+              "cpu_s": 0.882953999999998,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.8375882220007043,
+              "cpu_s": 0.8177899999999951,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 1.1212687989991537,
+              "cpu_s": 0.9192800000000005,
+              "process_peak_rss": 206168064
+            },
+            {
+              "wall_s": 1.1703315129998373,
+              "cpu_s": 0.9890380000000079,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.137737475000904,
+              "cpu_s": 0.9650849999999878,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.2978693320001184,
+              "cpu_s": 1.0102550000000008,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 333,
+          "samples": [
+            {
+              "wall_s": 2.1444799060009245,
+              "cpu_s": 1.6263259999999988,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 2.823349321000933,
+              "cpu_s": 1.8229690000000005,
+              "process_peak_rss": 206168064
+            },
+            {
+              "wall_s": 2.1015024469998025,
+              "cpu_s": 1.6638310000000018,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 2.0961936859985144,
+              "cpu_s": 1.6364319999999992,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.8091182200005278,
+              "cpu_s": 1.5828289999999896,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.5327959130008821,
+              "cpu_s": 1.0705430000000007,
+              "process_peak_rss": 205893632
+            },
+            {
+              "wall_s": 1.336764461999337,
+              "cpu_s": 0.9952809999999914,
+              "process_peak_rss": 206168064
+            },
+            {
+              "wall_s": 1.0403321769990725,
+              "cpu_s": 0.936081999999999,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.9825903529999778,
+              "cpu_s": 0.9015199999999908,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.771553791999395,
+              "cpu_s": 1.1120730000000094,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 333,
+          "samples": [
+            {
+              "wall_s": 7.662086160000399,
+              "cpu_s": 5.489831999999993,
+              "process_peak_rss": 206168064
+            },
+            {
+              "wall_s": 6.507745058999717,
+              "cpu_s": 5.409711999999999,
+              "process_peak_rss": 206553088
+            }
+          ]
+        }
+      }
+    },
+    "shared-origin-500": {
+      "rows": 500,
+      "unique_pairs": 495,
+      "unique_origins": 8,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.8447204409985716,
+              "cpu_s": 1.049810000000008,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.9495614990009926,
+              "cpu_s": 0.876419999999996,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.195688899999368,
+              "cpu_s": 0.986936,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.963548632000311,
+              "cpu_s": 0.8752119999999906,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.2309268810004141,
+              "cpu_s": 1.0026110000000017,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 495,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.0892840270007582,
+              "cpu_s": 0.9567230000000109,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.4548710600010963,
+              "cpu_s": 1.012978000000004,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.1606179859991244,
+              "cpu_s": 0.9684790000000021,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.1214988250012539,
+              "cpu_s": 0.9284940000000006,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.0376322920001257,
+              "cpu_s": 0.8834789999999941,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 338,
+          "samples": [
+            {
+              "wall_s": 0.064778854000906,
+              "cpu_s": 0.05931700000000717,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06174830700001621,
+              "cpu_s": 0.0559859999999901,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06493638600113627,
+              "cpu_s": 0.05878299999999115,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.08188568300101906,
+              "cpu_s": 0.06614700000000084,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.07057838800028549,
+              "cpu_s": 0.057737000000003036,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 338,
+          "samples": [
+            {
+              "wall_s": 0.06864062500062573,
+              "cpu_s": 0.06292499999999279,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06543862400030775,
+              "cpu_s": 0.059150999999999954,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06272777900085202,
+              "cpu_s": 0.05591700000000799,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.059769776000393904,
+              "cpu_s": 0.055329000000000406,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.05957934599973669,
+              "cpu_s": 0.055260000000004084,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 338,
+          "samples": [
+            {
+              "wall_s": 0.10005099599948153,
+              "cpu_s": 0.08483700000000738,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.11818816800041532,
+              "cpu_s": 0.109572,
+              "process_peak_rss": 206553088
+            }
+          ]
+        }
+      }
+    },
+    "duplicate-500": {
+      "rows": 500,
+      "unique_pairs": 25,
+      "unique_origins": 25,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.214067597000394,
+              "cpu_s": 0.8882100000000008,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.0488101970004209,
+              "cpu_s": 0.8550989999999956,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.0105436850008118,
+              "cpu_s": 0.7583139999999986,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.7098861840004247,
+              "cpu_s": 0.6870779999999996,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.7630302449997544,
+              "cpu_s": 0.7183009999999967,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.05472091699994053,
+              "cpu_s": 0.046325000000010164,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.05500559299980523,
+              "cpu_s": 0.04667299999999841,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.03493568300109473,
+              "cpu_s": 0.034458000000000766,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.03538693100017554,
+              "cpu_s": 0.034339000000002784,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.03301357499913138,
+              "cpu_s": 0.03267900000000168,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 360,
+          "samples": [
+            {
+              "wall_s": 0.09507810499962943,
+              "cpu_s": 0.07009299999999996,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.15216975600014848,
+              "cpu_s": 0.08577300000000321,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.08878159599953506,
+              "cpu_s": 0.07105200000000877,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06613920299969323,
+              "cpu_s": 0.06319000000000585,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.06561314900136495,
+              "cpu_s": 0.0626710000000088,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.09224399999948218,
+              "cpu_s": 0.047848999999999364,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.07979376099865476,
+              "cpu_s": 0.059814999999986185,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.05847939100021904,
+              "cpu_s": 0.04379199999999628,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.03477657999974326,
+              "cpu_s": 0.033901999999997656,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.0332742419996066,
+              "cpu_s": 0.03249599999999475,
+              "process_peak_rss": 206553088
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 360,
+          "samples": [
+            {
+              "wall_s": 0.4944335729996965,
+              "cpu_s": 0.2939879999999988,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 0.565438739999081,
+              "cpu_s": 0.3181319999999914,
+              "process_peak_rss": 206553088
+            }
+          ]
+        }
+      }
+    },
+    "mostly-unique-1000": {
+      "rows": 1000,
+      "unique_pairs": 1000,
+      "unique_origins": 1000,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.6365334879992588,
+              "cpu_s": 1.601500999999999,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.6190046980009356,
+              "cpu_s": 1.5830530000000067,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.5998205910000252,
+              "cpu_s": 1.5680120000000102,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.5870863439995446,
+              "cpu_s": 1.559426000000002,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6460595219996321,
+              "cpu_s": 1.6005580000000066,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 2.0244324909999705,
+              "cpu_s": 1.6922139999999928,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.6388554450004449,
+              "cpu_s": 1.6064990000000137,
+              "process_peak_rss": 208326656
+            },
+            {
+              "wall_s": 1.9173498799991648,
+              "cpu_s": 1.640814000000006,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6044938279992493,
+              "cpu_s": 1.5663090000000182,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6077143430011347,
+              "cpu_s": 1.577812999999992,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 637,
+          "samples": [
+            {
+              "wall_s": 2.9916170190008415,
+              "cpu_s": 2.840600000000009,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 2.799210025999855,
+              "cpu_s": 2.7456870000000038,
+              "process_peak_rss": 208326656
+            },
+            {
+              "wall_s": 2.7870457400003943,
+              "cpu_s": 2.7340289999999925,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 2.80255152600148,
+              "cpu_s": 2.7441530000000114,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 2.855070080000587,
+              "cpu_s": 2.7774110000000007,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.7079554129995813,
+              "cpu_s": 1.662778000000003,
+              "process_peak_rss": 206553088
+            },
+            {
+              "wall_s": 1.6452220769988344,
+              "cpu_s": 1.5979170000000238,
+              "process_peak_rss": 208326656
+            },
+            {
+              "wall_s": 1.6612048900005902,
+              "cpu_s": 1.6233670000000018,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6336453830008395,
+              "cpu_s": 1.5939199999999971,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.655760437999561,
+              "cpu_s": 1.6183580000000006,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 637,
+          "samples": [
+            {
+              "wall_s": 9.638257516999147,
+              "cpu_s": 9.387238999999994,
+              "process_peak_rss": 208326656
+            },
+            {
+              "wall_s": 10.187564579000536,
+              "cpu_s": 9.648545000000013,
+              "process_peak_rss": 209010688
+            }
+          ]
+        }
+      }
+    },
+    "shared-origin-1000": {
+      "rows": 1000,
+      "unique_pairs": 979,
+      "unique_origins": 8,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.6527636169994366,
+              "cpu_s": 1.6095940000000155,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6067315530017368,
+              "cpu_s": 1.5683410000000038,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.5962965680009802,
+              "cpu_s": 1.5658540000000016,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.5925784470000508,
+              "cpu_s": 1.5647539999999935,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6342257329997665,
+              "cpu_s": 1.578994999999992,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 979,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.5756590550008696,
+              "cpu_s": 1.5399089999999944,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6289195560002554,
+              "cpu_s": 1.572997000000015,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6355831600012607,
+              "cpu_s": 1.59616299999999,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6140571139985695,
+              "cpu_s": 1.5723179999999957,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.6554118290005135,
+              "cpu_s": 1.6006909999999834,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 689,
+          "samples": [
+            {
+              "wall_s": 0.05891935600084253,
+              "cpu_s": 0.05609499999999912,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.054749394999817014,
+              "cpu_s": 0.05436199999999758,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.05791580500044802,
+              "cpu_s": 0.056848999999999705,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.056061066999973264,
+              "cpu_s": 0.05520899999999074,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.056951353000840754,
+              "cpu_s": 0.056213000000013835,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 689,
+          "samples": [
+            {
+              "wall_s": 0.06008371499956411,
+              "cpu_s": 0.05773800000000051,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.059472720000485424,
+              "cpu_s": 0.05755400000001032,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.05660934800107498,
+              "cpu_s": 0.05581899999998541,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.05876641699978791,
+              "cpu_s": 0.05713900000000649,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.05671419000100286,
+              "cpu_s": 0.05557100000001469,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 689,
+          "samples": [
+            {
+              "wall_s": 0.10365761299908627,
+              "cpu_s": 0.09969100000000708,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.06637142099862103,
+              "cpu_s": 0.06438299999999231,
+              "process_peak_rss": 209010688
+            }
+          ]
+        }
+      }
+    },
+    "duplicate-1000": {
+      "rows": 1000,
+      "unique_pairs": 25,
+      "unique_origins": 25,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 1000,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 1.3786506480009848,
+              "cpu_s": 1.3415390000000116,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.3610973810009455,
+              "cpu_s": 1.337048999999979,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.5789712860005238,
+              "cpu_s": 1.4436159999999916,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.3560086659999797,
+              "cpu_s": 1.3288110000000017,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 1.39703548199941,
+              "cpu_s": 1.3671910000000196,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.03304257699892332,
+              "cpu_s": 0.03253799999998819,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.03740528499838547,
+              "cpu_s": 0.03607699999997749,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.03552628800025559,
+              "cpu_s": 0.034910000000024866,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.03471768999952474,
+              "cpu_s": 0.03393399999998792,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.03564843800086237,
+              "cpu_s": 0.03503900000001181,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 720,
+          "samples": [
+            {
+              "wall_s": 0.06031895900014206,
+              "cpu_s": 0.05974300000002586,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.06252812500133587,
+              "cpu_s": 0.06064599999999132,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.05929833699883602,
+              "cpu_s": 0.05868899999998689,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.060862112000904744,
+              "cpu_s": 0.06002000000000862,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.06245411799864087,
+              "cpu_s": 0.06149899999999775,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.03327134400024079,
+              "cpu_s": 0.032761999999991076,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.03652654199868266,
+              "cpu_s": 0.03549899999998729,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.0359228270008316,
+              "cpu_s": 0.03544700000000489,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.034297566999157425,
+              "cpu_s": 0.03381900000002247,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.0339705309997953,
+              "cpu_s": 0.033770000000004075,
+              "process_peak_rss": 209010688
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 720,
+          "samples": [
+            {
+              "wall_s": 0.21699583400004485,
+              "cpu_s": 0.2144739999999956,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 0.22287347100063926,
+              "cpu_s": 0.21835100000001262,
+              "process_peak_rss": 209010688
+            }
+          ]
+        }
+      }
+    },
+    "mostly-unique-2500": {
+      "rows": 2500,
+      "unique_pairs": 2500,
+      "unique_origins": 1961,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 2500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 4.176426739999442,
+              "cpu_s": 4.059780999999987,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 4.348529675000464,
+              "cpu_s": 4.138367000000017,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.824963188999391,
+              "cpu_s": 4.425558000000024,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.6159856939993915,
+              "cpu_s": 4.183111999999994,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.5234391700014385,
+              "cpu_s": 4.304736999999989,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 2500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 4.234710837999955,
+              "cpu_s": 4.108848999999992,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 4.233142883000255,
+              "cpu_s": 4.124610000000018,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.2607077680004295,
+              "cpu_s": 4.14957499999997,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.523587490000864,
+              "cpu_s": 4.205338999999981,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.345698272998561,
+              "cpu_s": 4.223574000000042,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 1961,
+          "different_paths": 0,
+          "different_distances": 1692,
+          "samples": [
+            {
+              "wall_s": 6.402816817999337,
+              "cpu_s": 6.1083189999999945,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 6.291706310999871,
+              "cpu_s": 6.102838999999989,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 6.303259087000697,
+              "cpu_s": 6.084476999999993,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 6.514579472999685,
+              "cpu_s": 6.125356000000011,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 6.330848000001424,
+              "cpu_s": 6.164107000000001,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 2500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 4.232784730998901,
+              "cpu_s": 4.097219000000024,
+              "process_peak_rss": 209010688
+            },
+            {
+              "wall_s": 4.243164783998509,
+              "cpu_s": 4.145146000000011,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.297142729999905,
+              "cpu_s": 4.1773959999999875,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.533284969000306,
+              "cpu_s": 4.307499000000007,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.394073832001595,
+              "cpu_s": 4.264786000000015,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 1961,
+          "different_paths": 0,
+          "different_distances": 1692,
+          "samples": [
+            {
+              "wall_s": 19.959125522998875,
+              "cpu_s": 19.078621,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 19.24631881300047,
+              "cpu_s": 18.711840000000024,
+              "process_peak_rss": 210468864
+            }
+          ]
+        }
+      }
+    },
+    "shared-origin-2500": {
+      "rows": 2500,
+      "unique_pairs": 2309,
+      "unique_origins": 8,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 2500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 4.067727149998973,
+              "cpu_s": 3.9651119999999764,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.285799003999273,
+              "cpu_s": 4.065987000000007,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.254694154999015,
+              "cpu_s": 4.071501000000012,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.210134557000856,
+              "cpu_s": 4.092769999999973,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.267760880000424,
+              "cpu_s": 4.020458000000019,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 2309,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 3.9000975799990556,
+              "cpu_s": 3.772469000000001,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.3299416700010624,
+              "cpu_s": 3.862492999999972,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 4.020192320000206,
+              "cpu_s": 3.7569760000000088,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.8877299380001205,
+              "cpu_s": 3.7760860000000207,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.823431606999293,
+              "cpu_s": 3.715783999999985,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 1709,
+          "samples": [
+            {
+              "wall_s": 0.07448711399956665,
+              "cpu_s": 0.07321699999999964,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.07076575799874263,
+              "cpu_s": 0.06925499999999829,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.08748343300067063,
+              "cpu_s": 0.08184899999997697,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.07565026100019168,
+              "cpu_s": 0.07458100000002332,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.0763461959995766,
+              "cpu_s": 0.07404500000001235,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 1709,
+          "samples": [
+            {
+              "wall_s": 0.07919905400012794,
+              "cpu_s": 0.07711899999998195,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.09614583199982007,
+              "cpu_s": 0.08810600000003888,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.07259149300080026,
+              "cpu_s": 0.07072099999999182,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.07142969599954085,
+              "cpu_s": 0.07095800000001873,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.08179803100028948,
+              "cpu_s": 0.07573300000001382,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 8,
+          "different_paths": 0,
+          "different_distances": 1709,
+          "samples": [
+            {
+              "wall_s": 0.0758540480001102,
+              "cpu_s": 0.07049900000004072,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.14177905199903762,
+              "cpu_s": 0.13352300000002515,
+              "process_peak_rss": 210468864
+            }
+          ]
+        }
+      }
+    },
+    "duplicate-2500": {
+      "rows": 2500,
+      "unique_pairs": 25,
+      "unique_origins": 25,
+      "requested_vph": 25000.0,
+      "served_vph": 25000.0,
+      "strategies": {
+        "individual": {
+          "searches": 2500,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 3.710016271999848,
+              "cpu_s": 3.5434379999999805,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.765412931001265,
+              "cpu_s": 3.5832039999999665,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.6286710990007123,
+              "cpu_s": 3.528566000000012,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.6710598089994164,
+              "cpu_s": 3.554013999999995,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 3.6926954760001536,
+              "cpu_s": 3.5646449999999845,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "memoized": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.04650829800084466,
+              "cpu_s": 0.038812000000007174,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.0335357740004838,
+              "cpu_s": 0.03315700000001698,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.03746692099957727,
+              "cpu_s": 0.03595799999999372,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.036405753999133594,
+              "cpu_s": 0.03605699999997114,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.05011801300133811,
+              "cpu_s": 0.04667699999998831,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "targeted": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 1800,
+          "samples": [
+            {
+              "wall_s": 0.06097869000041101,
+              "cpu_s": 0.06026499999995849,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.06185210900002858,
+              "cpu_s": 0.06132900000000063,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.06561750700166158,
+              "cpu_s": 0.0640730000000076,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.06259884399878501,
+              "cpu_s": 0.06125400000001946,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.08308994399885705,
+              "cpu_s": 0.07813700000002655,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "workload-aware": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 0,
+          "samples": [
+            {
+              "wall_s": 0.0340919459995348,
+              "cpu_s": 0.03383999999999787,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.034259521000421955,
+              "cpu_s": 0.033831000000020595,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.035581135998654645,
+              "cpu_s": 0.03521700000004557,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.0360036450001644,
+              "cpu_s": 0.03516500000000633,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.04906724899956316,
+              "cpu_s": 0.04609999999996717,
+              "process_peak_rss": 210468864
+            }
+          ]
+        },
+        "full-source": {
+          "searches": 25,
+          "different_paths": 0,
+          "different_distances": 1800,
+          "samples": [
+            {
+              "wall_s": 0.25398691999907896,
+              "cpu_s": 0.2295310000000086,
+              "process_peak_rss": 210468864
+            },
+            {
+              "wall_s": 0.22912636500041117,
+              "cpu_s": 0.22524199999998018,
+              "process_peak_rss": 210468864
+            }
+          ]
+        }
+      }
+    }
+  }
+}

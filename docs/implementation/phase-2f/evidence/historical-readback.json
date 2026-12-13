@@ -1,0 +1,66 @@
+{
+  "graph_id": "0c6f92c3be04e73eedda0df58a75eb1ec41baf79e1beec22bbd9d0b7b69d81fc",
+  "od_id": "e1581b0565ac74b89f88195142fb2a42174ba9469dd5b38b59932a9cb20220bb",
+  "cases": [
+    {
+      "experiment": "scenarios",
+      "case": "First ranked capacity link",
+      "status": "comparable",
+      "iterations": 29,
+      "relative_gap": 0.009832747518219071,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "tstt": 8146.0300109683985,
+      "delay": 3677.822788728427
+    },
+    {
+      "experiment": "scenarios",
+      "case": "Only incoming link to a requested destination",
+      "status": "non_comparable_unserved",
+      "iterations": 30,
+      "relative_gap": 0.0095301838719699,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 24803.516370763813,
+      "unserved_demand_vph": 196.48362923618822,
+      "tstt": 8286.178450090638,
+      "delay": 3862.693469895598
+    },
+    {
+      "experiment": "scenarios",
+      "case": "Synthetic directed connector",
+      "status": "comparable",
+      "iterations": 28,
+      "relative_gap": 0.009814710494797487,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "tstt": 8452.665660583985,
+      "delay": 3983.6633638369
+    },
+    {
+      "experiment": "demand_reduction",
+      "case": 20.0,
+      "status": "comparable_with_demand_change",
+      "iterations": 18,
+      "relative_gap": 0.00953313106435513,
+      "requested_demand_vph": 20000.0,
+      "served_demand_vph": 20000.0,
+      "unserved_demand_vph": 0.0,
+      "tstt": 5004.598504144269,
+      "delay": 1504.7143278528858
+    },
+    {
+      "experiment": "bottleneck_bypass",
+      "case": null,
+      "status": "comparable",
+      "iterations": 30,
+      "relative_gap": 0.0099541578902488,
+      "requested_demand_vph": 25000.0,
+      "served_demand_vph": 25000.0,
+      "unserved_demand_vph": 0.0,
+      "tstt": 8377.779389368638,
+      "delay": 3910.9388009123954
+    }
+  ]
+}
