@@ -2,7 +2,7 @@
 
 The Phase 2E.1 reference demand process published a sealed result and then stalled in the native Arrow thread-pool destructor. The stack shows an exit-time condition. Successful publication and successful CLI termination require separate checks. [Prior native stack](../phase-2e-1/evidence/reference-demand-shutdown.txt)
 
-The isolated probe takes the same sealed 25,000 veh/h inputs, reserves a fresh root for each command and records wall time, exit status, timeout and validated publications. It checks a baseline, generic capacity case and demand reduction under the default process setting, then repeats the demand reduction with a process-scoped one-thread Arrow I/O setting. The harness can terminate its own process group at the deadline and inspects surviving artifacts afterward. The matched replay uses the previously verified scoped setting.
+The isolated probe takes the same sealed 25,000 veh/h inputs, reserves a fresh root for each command and records wall time, exit status, timeout and validated publications. It checks a baseline, a generic invalid-capacity case and a demand reduction under the default process setting, then repeats the demand reduction with a process-scoped one-thread Arrow I/O setting. The harness can terminate its own process group at the deadline and inspects surviving artifacts afterward. The matched replay uses the previously verified scoped setting.
 
 | Probe | Arrow I/O threads | Exit | Verified result |
 |---|---|---:|---|
