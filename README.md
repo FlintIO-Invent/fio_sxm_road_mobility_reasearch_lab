@@ -473,7 +473,9 @@ This makes Streamlit/Django stable.
 
 ---
 
-## A practical growth roadmap (what to build next)
+## Earlier growth ideas
+
+See the [development roadmap](docs/development/ROADMAP.md) for current sequencing and review gates.
 
 ### Phase 1 — Make the baseline “credible”
 
